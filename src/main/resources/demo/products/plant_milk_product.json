@@ -1,0 +1,30 @@
+{
+  "productName": "Unsweetened Almond Milk",
+  "category": "plant milk",
+  "ingredients": [
+    { "name": "Filtered Water", "percentage": 94.0 },
+    { "name": "Almonds", "percentage": 4.5 },
+    { "name": "Calcium Carbonate", "percentage": 1.0 },
+    { "name": "Sea Salt", "percentage": 0.5 }
+  ],
+  "claims": [
+    { "text": "Dairy-Free", "category": "GENERAL" },
+    { "text": "Gluten-Free", "category": "GENERAL" }
+  ],
+  "declaredAllergens": ["Tree Nuts"],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "240ml",
+    "servingsPerPackage": 4.0,
+    "energyKcal": 30.0,
+    "proteinG": 1.0,
+    "carbohydratesG": 1.0,
+    "totalSugarG": 0.3,
+    "addedSugarG": 0.0,
+    "totalFatG": 2.5,
+    "saturatedFatG": 0.2,
+    "transFatG": 0.0,
+    "fibreG": 0.5,
+    "sodiumMg": 65.0
+  }
+}

@@ -255,6 +255,7 @@ flowchart TD
 | `MAIL_FROM` | Sender email address for transactional emails | `no-reply@truelabel.ai` | No |
 | `ADMIN_EMAIL` | Initial administrator email for optional bootstrap | None | No |
 | `ADMIN_PASSWORD` | Initial administrator password for optional bootstrap (min 12 chars, cannot be placeholder) | None | No |
+| `DEMO_MODE` | When `true`, creates demo user (`demo@truelabel.app`) and seeds 5 sample products with scan history on startup | `false` | No |
 | `CORS_ALLOWED_ORIGINS` | Comma-separated list of allowed origins for Cross-Origin Resource Sharing | `http://localhost:4200,http://localhost:5173,http://localhost:3000` | No |
 | `RATE_LIMIT_ENABLED` | Master toggle to enable or disable rate limiting | `true` | No |
 | `RATE_LIMIT_TRUST_PROXY` | Whether to trust `X-Forwarded-For` header for client IP resolution | `false` | No |
@@ -277,6 +278,23 @@ flowchart TD
 - PostgreSQL 16 (if running locally without Docker)
 - Docker & Docker Compose (for containerized execution)
 - Google Gemini API key
+
+---
+
+### Demo Account (`DEMO_MODE=true`)
+
+To let reviewers explore Scan History and Product Comparison immediately without scanning labels first, you can enable the optional startup seeder:
+
+```bash
+DEMO_MODE=true
+```
+
+When enabled, `DemoAccountBootstrapRunner` idempotently:
+- Creates a `USER` account: **`demo@truelabel.app`** / **`DemoUser2026!`** (marked email-verified).
+- Seeds 5 golden fixture products copied from `src/test/resources/golden/products/` (`full_data_safe`, `full_data_unsafe`, `indian_label_ins`, `plant_milk_product`, and `cocoa_butter_chocolate`) into `src/main/resources/demo/products/`.
+- Adds 5 scan history records for the demo user so `/history` and `/compare` are populated immediately.
+
+`DEMO_MODE` defaults to `false` and is **not** enabled in `render.yaml`; enable it only if you explicitly set the `DEMO_MODE=true` environment variable.
 
 ---
 

@@ -1,0 +1,26 @@
+{
+  "productName": "Simple Steamed Jasmine Rice",
+  "category": "rice",
+  "ingredients": [
+    { "name": "Jasmine Rice", "percentage": 98.0 },
+    { "name": "Water", "percentage": 1.5 },
+    { "name": "Salt", "percentage": 0.5 }
+  ],
+  "claims": [],
+  "declaredAllergens": [],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "100g",
+    "servingsPerPackage": 5.0,
+    "energyKcal": 130.0,
+    "proteinG": 2.7,
+    "carbohydratesG": 28.0,
+    "totalSugarG": 0.2,
+    "addedSugarG": 0.0,
+    "totalFatG": 0.4,
+    "saturatedFatG": 0.1,
+    "transFatG": 0.0,
+    "fibreG": 0.6,
+    "sodiumMg": 30.0
+  }
+}

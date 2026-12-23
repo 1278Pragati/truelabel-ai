@@ -1,0 +1,30 @@
+{
+  "productName": "Loaded Peanut Butter & Cream Biscuits",
+  "category": "biscuits",
+  "ingredients": [
+    { "name": "Wheat Flour (Maida)", "percentage": 30.0 },
+    { "name": "Sugar", "percentage": 25.0 },
+    { "name": "Roasted Peanuts", "percentage": 20.0 },
+    { "name": "Cow Milk Solids", "percentage": 10.0 },
+    { "name": "Palm Oil", "percentage": 8.0 },
+    { "name": "Beef Gelatin", "percentage": 5.0 },
+    { "name": "Iodised Salt", "percentage": 2.0 }
+  ],
+  "claims": [],
+  "declaredAllergens": ["Peanuts", "Milk", "Gluten"],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "50g",
+    "servingsPerPackage": 4.0,
+    "energyKcal": 520.0,
+    "proteinG": 12.0,
+    "carbohydratesG": 55.0,
+    "totalSugarG": 32.0,
+    "addedSugarG": 25.0,
+    "totalFatG": 28.0,
+    "saturatedFatG": 14.0,
+    "transFatG": 0.5,
+    "fibreG": 2.0,
+    "sodiumMg": 850.0
+  }
+}
