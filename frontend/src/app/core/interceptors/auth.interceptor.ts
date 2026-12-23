@@ -35,7 +35,7 @@ export const authInterceptor: HttpInterceptorFn = (
   const router = inject(Router);
 
   const apiBaseUrl = configService.apiBaseUrl;
-  const isApiRequest = req.url.startsWith(apiBaseUrl);
+  const isApiRequest = apiBaseUrl ? req.url.startsWith(apiBaseUrl) : req.url.startsWith('/api/');
 
   const isAuthEndpoint =
     req.url.includes('/api/v1/auth/login') ||

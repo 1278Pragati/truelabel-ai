@@ -144,6 +144,30 @@ describe('authInterceptor', () => {
     expect(res3Count).toBe(1);
   });
 
+  it('should support same-origin empty apiBaseUrl without leaking tokens to external or non-api URLs', () => {
+    mockConfigService.apiBaseUrl = '';
+
+    http.get('/api/v1/users/me').subscribe();
+    const apiReq = httpMock.expectOne('/api/v1/users/me');
+    expect(apiReq.request.headers.get('Authorization')).toBe('Bearer valid-access-token');
+    expect(apiReq.request.withCredentials).toBe(true);
+    apiReq.flush({});
+
+    http.get('/config.json').subscribe();
+    const configReq = httpMock.expectOne('/config.json');
+    expect(configReq.request.headers.has('Authorization')).toBe(false);
+    expect(configReq.request.withCredentials).toBe(false);
+    configReq.flush({});
+
+    http.get('https://external-service.com/api/data').subscribe();
+    const externalReq = httpMock.expectOne('https://external-service.com/api/data');
+    expect(externalReq.request.headers.has('Authorization')).toBe(false);
+    expect(externalReq.request.withCredentials).toBe(false);
+    externalReq.flush({});
+
+    mockConfigService.apiBaseUrl = 'http://localhost:8080';
+  });
+
   it('should clear session and redirect to /login with returnUrl when refresh fails', () => {
     mockAuthService.refreshSession.mockReturnValue(throwError(() => new Error('Refresh token expired')));
 

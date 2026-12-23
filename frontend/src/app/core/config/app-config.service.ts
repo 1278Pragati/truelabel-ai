@@ -29,7 +29,11 @@ export class AppConfigService {
   }
 
   loadConfig(loaded: Partial<AppConfig> | null | undefined): void {
-    const apiBaseUrl = loaded?.apiBaseUrl?.trim() || 'http://localhost:8080';
+    const rawApiBaseUrl = loaded?.apiBaseUrl;
+    const apiBaseUrl =
+      typeof rawApiBaseUrl === 'string'
+        ? rawApiBaseUrl.trim().replace(/\/+$/, '')
+        : 'http://localhost:8080';
     const features = {
       urlScan: loaded?.features?.urlScan ?? true,
     };

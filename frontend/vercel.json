@@ -1,10 +1,10 @@
 {
-  "buildCommand": "npm run build -- --configuration=production",
+  "buildCommand": "npm run build -- --configuration=production && printf '{\"apiBaseUrl\":\"\",\"features\":{\"urlScan\":false}}\\n' > dist/truelabel-web/browser/config.json",
   "outputDirectory": "dist/truelabel-web/browser",
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/api/$1"
+      "destination": "https://truelabel-backend.onrender.com/api/$1"
     },
     {
       "source": "/(.*)",
