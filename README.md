@@ -955,4 +955,11 @@ For legal, compliance, and regulatory considerations, see [docs/privacy-notes.md
 
 ## Known Limitations
 
-*(None at this time)*
+- **Single-instance in-memory state:** Rate limiting (`CaffeineRateLimiter`), per-account failed login throttling (`AuthServiceImpl`), and the JWT token-version cache (`TokenVersionValidator`) are stored in-memory using Caffeine. They are not shared across multiple instances and reset on restart.
+- **In-memory RAG index with local hash embeddings:** The RAG retriever builds an in-memory index at startup using `LocalHashEmbeddingProvider` by default (384-dim local hash vectors, not neural embeddings). There is no external vector database.
+- **URL scanning disabled in production:** The Vercel production config (`frontend/vercel.json`) sets `features.urlScan: false`, so web-page URL ingestion is turned off in the deployed frontend.
+- **Email delivery off by default:** `MAIL_ENABLED` defaults to `false`; password reset and email verification links are logged via `LoggingMailSender` instead of sent via SMTP unless explicitly configured.
+- **No admin UI:** `ADMIN` endpoints (`PATCH`/`DELETE` on products) exist on the API and product detail modal actions exist, but there is no dedicated admin dashboard or user-management UI.
+- **Render free-tier cold starts and DB limits:** The free-tier deployment in `render.yaml` experiences cold starts after inactivity and free PostgreSQL storage/lifetime limits.
+- **No browser E2E tests:** Automated tests cover backend JUnit/Testcontainers suites and frontend Vitest specs, but there are no Playwright/Cypress end-to-end browser tests.
+- **No demo-less public view:** Browsing product results, history, and comparisons requires authentication; without `DEMO_MODE=true` enabled, visitors must register an account first.
