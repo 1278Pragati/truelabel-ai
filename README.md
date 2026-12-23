@@ -1,6 +1,6 @@
 # TrueLabel AI
 
-[![CI](https://github.com/1278Pragati/TrueShande/actions/workflows/ci.yml/badge.svg)](https://github.com/1278Pragati/TrueShande/actions/workflows/ci.yml)
+[![CI](https://github.com/1278Pragati/truelabel-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/1278Pragati/truelabel-ai/actions/workflows/ci.yml)
 
 TrueLabel AI is an intelligent food-label transparency backend built with Spring Boot 4.1.1 and Java 20/21. The platform enables consumers to submit photos of food packaging labels or scan barcodes to receive detailed ingredient breakdowns, verified marketing claims, nutritional analyses, rule-based dietary/safety insights, and AI-driven health evaluations.
 
