@@ -142,6 +142,7 @@
 					<excludes>
 						<exclude>**/*IT.java</exclude>
 					</excludes>
+					<excludedGroups>network</excludedGroups>
 				</configuration>
 			</plugin>
 			<plugin>

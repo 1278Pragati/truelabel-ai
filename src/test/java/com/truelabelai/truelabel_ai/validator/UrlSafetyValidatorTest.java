@@ -3,6 +3,7 @@ package com.truelabelai.truelabel_ai.validator;
 import com.truelabelai.truelabel_ai.exception.UrlNotAllowedException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -22,8 +23,16 @@ class UrlSafetyValidatorTest {
     }
 
     @Test
-    @DisplayName("Valid public HTTPS URL passes validation")
+    @DisplayName("Valid public HTTPS URL passes validation (hermetic DNS)")
     void testValidPublicUrl() {
+        validator.setDnsResolver(host -> new InetAddress[]{InetAddress.getByName("93.184.216.34")});
+        assertDoesNotThrow(() -> validator.validateUrl("https://example.com/product/oats?id=123"));
+    }
+
+    @Test
+    @Tag("network")
+    @DisplayName("Valid public HTTPS URL passes validation with real DNS")
+    void testValidPublicUrlRealDns() {
         assertDoesNotThrow(() -> validator.validateUrl("https://example.com/product/oats?id=123"));
     }
 

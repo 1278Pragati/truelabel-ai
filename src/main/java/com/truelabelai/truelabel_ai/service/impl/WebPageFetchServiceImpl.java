@@ -57,6 +57,24 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
     private boolean hostRateLimitingEnabled = true;
     private boolean robotsTxtEnabled = true;
 
+    @FunctionalInterface
+    public interface HttpClientFactory {
+        CloseableHttpClient create(DnsResolver dnsResolver, RequestConfig requestConfig);
+    }
+
+    private HttpClientFactory httpClientFactory = WebPageFetchServiceImpl::defaultHttpClient;
+
+    private static CloseableHttpClient defaultHttpClient(DnsResolver dnsResolver, RequestConfig requestConfig) {
+        PoolingHttpClientConnectionManager cm = PoolingHttpClientConnectionManagerBuilder.create()
+                .setDnsResolver(dnsResolver)
+                .build();
+        return HttpClients.custom()
+                .setConnectionManager(cm)
+                .setDefaultRequestConfig(requestConfig)
+                .disableCookieManagement()
+                .build();
+    }
+
     // Per-host rate limiting: max 5 fetches per host per minute across all users
     private final Cache<String, TokenBucket> hostRateLimiterCache = Caffeine.newBuilder()
             .expireAfterAccess(Duration.ofMinutes(5))
@@ -118,6 +136,10 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
 
     public void setRobotsTxtEnabled(boolean enabled) {
         this.robotsTxtEnabled = enabled;
+    }
+
+    public void setHttpClientFactory(HttpClientFactory httpClientFactory) {
+        this.httpClientFactory = (httpClientFactory != null) ? httpClientFactory : WebPageFetchServiceImpl::defaultHttpClient;
     }
 
     public void clearHostRateLimits() {
@@ -202,10 +224,6 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
                     }
                 };
 
-                PoolingHttpClientConnectionManager cm = PoolingHttpClientConnectionManagerBuilder.create()
-                        .setDnsResolver(dnsResolver)
-                        .build();
-
                 int remainingMs = (int) Math.max(1, (deadlineNanos - System.nanoTime()) / 1_000_000);
                 int connectTimeout = Math.min(CONNECT_TIMEOUT_MS, remainingMs);
                 int responseTimeout = Math.min(READ_TIMEOUT_MS, remainingMs);
@@ -217,11 +235,7 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
                         .build();
 
                 HopResult result;
-                try (CloseableHttpClient httpClient = HttpClients.custom()
-                        .setConnectionManager(cm)
-                        .setDefaultRequestConfig(requestConfig)
-                        .disableCookieManagement()
-                        .build()) {
+                try (CloseableHttpClient httpClient = httpClientFactory.create(dnsResolver, requestConfig)) {
 
                     HttpGet httpGet = new HttpGet(uri);
                     httpGet.setHeader("User-Agent", "Mozilla/5.0 (compatible; TrueLabelAI/1.0; +" + contactEmail + ")");
@@ -382,10 +396,6 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
                     }
                 };
 
-                PoolingHttpClientConnectionManager cm = PoolingHttpClientConnectionManagerBuilder.create()
-                        .setDnsResolver(dnsResolver)
-                        .build();
-
                 int remainingMs = (int) Math.max(1, (deadlineNanos - System.nanoTime()) / 1_000_000);
                 RequestConfig requestConfig = RequestConfig.custom()
                         .setConnectTimeout(Timeout.ofMilliseconds(Math.min(CONNECT_TIMEOUT_MS, remainingMs)))
@@ -394,11 +404,7 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
                         .build();
 
                 HopResult hop;
-                try (CloseableHttpClient httpClient = HttpClients.custom()
-                        .setConnectionManager(cm)
-                        .setDefaultRequestConfig(requestConfig)
-                        .disableCookieManagement()
-                        .build()) {
+                try (CloseableHttpClient httpClient = httpClientFactory.create(dnsResolver, requestConfig)) {
                     HttpGet httpGet = new HttpGet(uri);
                     httpGet.setHeader("User-Agent", "Mozilla/5.0 (compatible; TrueLabelAI/1.0; +" + contactEmail + ")");
                     httpGet.setHeader("Accept", "application/json,text/plain;q=0.9,*/*;q=0.8");
@@ -524,10 +530,6 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
                     }
                 };
 
-                PoolingHttpClientConnectionManager cm = PoolingHttpClientConnectionManagerBuilder.create()
-                        .setDnsResolver(dnsResolver)
-                        .build();
-
                 int remainingMs = (int) Math.max(1, (deadlineNanos - System.nanoTime()) / 1_000_000);
                 RequestConfig requestConfig = RequestConfig.custom()
                         .setConnectTimeout(Timeout.ofMilliseconds(Math.min(CONNECT_TIMEOUT_MS, remainingMs)))
@@ -537,11 +539,7 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
 
                 record ImageHop(int statusCode, String location, FetchedImage image) {}
                 ImageHop hop;
-                try (CloseableHttpClient httpClient = HttpClients.custom()
-                        .setConnectionManager(cm)
-                        .setDefaultRequestConfig(requestConfig)
-                        .disableCookieManagement()
-                        .build()) {
+                try (CloseableHttpClient httpClient = httpClientFactory.create(dnsResolver, requestConfig)) {
                     HttpGet httpGet = new HttpGet(uri);
                     httpGet.setHeader("User-Agent", "Mozilla/5.0 (compatible; TrueLabelAI/1.0; +" + contactEmail + ")");
                     httpGet.setHeader("Accept", "image/jpeg,image/png,image/webp,*/*;q=0.8");
@@ -684,21 +682,13 @@ public class WebPageFetchServiceImpl implements WebPageFetchService {
                 }
             };
 
-            PoolingHttpClientConnectionManager cm = PoolingHttpClientConnectionManagerBuilder.create()
-                    .setDnsResolver(dnsResolver)
-                    .build();
-
             RequestConfig config = RequestConfig.custom()
                     .setConnectTimeout(Timeout.ofMilliseconds(2000))
                     .setResponseTimeout(Timeout.ofMilliseconds(3000))
                     .setRedirectsEnabled(false)
                     .build();
 
-            try (CloseableHttpClient client = HttpClients.custom()
-                    .setConnectionManager(cm)
-                    .setDefaultRequestConfig(config)
-                    .disableCookieManagement()
-                    .build()) {
+            try (CloseableHttpClient client = httpClientFactory.create(dnsResolver, config)) {
 
                 HttpGet get = new HttpGet(new URI(robotsUrl));
                 get.setHeader("User-Agent", "TrueLabelAI/0.1 (" + contactEmail + ")");

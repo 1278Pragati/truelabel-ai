@@ -1,11 +1,20 @@
 package com.truelabelai.truelabel_ai.service;
 
-import com.sun.net.httpserver.HttpServer;
 import com.truelabelai.truelabel_ai.exception.ExternalServiceException;
+import com.truelabelai.truelabel_ai.exception.RateLimitExceededException;
+import com.truelabelai.truelabel_ai.exception.RobotsDisallowedException;
 import com.truelabelai.truelabel_ai.exception.UrlNotAllowedException;
 import com.truelabelai.truelabel_ai.service.impl.WebPageFetchServiceImpl;
 import com.truelabelai.truelabel_ai.validator.UrlSafetyValidator;
-import org.junit.jupiter.api.AfterEach;
+import org.apache.hc.client5.http.DnsResolver;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.core5.http.ClassicHttpRequest;
+import org.apache.hc.core5.http.ClassicHttpResponse;
+import org.apache.hc.core5.http.ContentType;
+import org.apache.hc.core5.http.io.HttpClientResponseHandler;
+import org.apache.hc.core5.http.io.entity.BasicHttpEntity;
+import org.apache.hc.core5.http.io.entity.ByteArrayEntity;
+import org.apache.hc.core5.http.message.BasicClassicHttpResponse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,14 +23,22 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.net.InetAddress;
-import java.net.InetSocketAddress;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Supplier;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
@@ -32,40 +49,71 @@ class WebPageFetchServiceTest {
     private UrlSafetyValidator urlSafetyValidator;
 
     private WebPageFetchServiceImpl fetchService;
-    private HttpServer server;
-    private int port;
+    private Map<String, Supplier<ClassicHttpResponse>> routes;
+    private AtomicReference<DnsResolver> lastCapturedDnsResolver;
 
     @BeforeEach
-    void setUp() throws IOException {
+    void setUp() throws Exception {
+        routes = new ConcurrentHashMap<>();
+        lastCapturedDnsResolver = new AtomicReference<>();
+
+        lenient().when(urlSafetyValidator.getLastValidatedAddresses(anyString()))
+                .thenReturn(new InetAddress[]{InetAddress.getByName("93.184.216.34")});
+
         fetchService = new WebPageFetchServiceImpl(urlSafetyValidator);
         ReflectionTestUtils.setField(fetchService, "contactEmail", "test@truelabel.ai");
-
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.start();
-        port = server.getAddress().getPort();
-        fetchService.setAllowedCustomPorts(java.util.Set.of(port));
+        fetchService.setHttpClientFactory(createMockHttpClientFactory());
     }
 
-    @AfterEach
-    void tearDown() {
-        if (server != null) {
-            server.stop(0);
-        }
+    private WebPageFetchServiceImpl.HttpClientFactory createMockHttpClientFactory() {
+        return (dnsResolver, requestConfig) -> {
+            lastCapturedDnsResolver.set(dnsResolver);
+            CloseableHttpClient client = mock(CloseableHttpClient.class);
+            try {
+                when(client.execute(any(ClassicHttpRequest.class), any(HttpClientResponseHandler.class)))
+                        .thenAnswer(invocation -> {
+                            ClassicHttpRequest request = invocation.getArgument(0);
+                            HttpClientResponseHandler<?> handler = invocation.getArgument(1);
+                            URI uri = request.getUri();
+                            Supplier<ClassicHttpResponse> route = routes.get(uri.toString());
+                            if (route == null) {
+                                route = routes.get(uri.getRawPath());
+                            }
+                            if (route == null) {
+                                return handler.handleResponse(new BasicClassicHttpResponse(404));
+                            }
+                            try (ClassicHttpResponse response = route.get()) {
+                                return handler.handleResponse(response);
+                            }
+                        });
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            return client;
+        };
+    }
+
+    private ClassicHttpResponse htmlResponse(int status, String body) {
+        BasicClassicHttpResponse response = new BasicClassicHttpResponse(status);
+        response.setEntity(new ByteArrayEntity(
+                body.getBytes(StandardCharsets.UTF_8),
+                ContentType.create("text/html", StandardCharsets.UTF_8)
+        ));
+        return response;
+    }
+
+    private ClassicHttpResponse redirectResponse(int status, String location) {
+        BasicClassicHttpResponse response = new BasicClassicHttpResponse(status);
+        response.setHeader("Location", location);
+        return response;
     }
 
     @Test
     @DisplayName("Successfully fetches HTML content when status is 200 and Content-Type is text/html")
     void testSuccessfulHtmlFetch() {
-        server.createContext("/product", exchange -> {
-            byte[] response = "<html><body><h1>Organic Rolled Oats</h1></body></html>".getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/html; charset=UTF-8");
-            exchange.sendResponseHeaders(200, response.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(response);
-            }
-        });
+        String url = "https://example.com/product";
+        routes.put(url, () -> htmlResponse(200, "<html><body><h1>Organic Rolled Oats</h1></body></html>"));
 
-        String url = "http://127.0.0.1:" + port + "/product";
         String html = fetchService.fetchHtml(url);
 
         assertNotNull(html);
@@ -76,42 +124,21 @@ class WebPageFetchServiceTest {
     @Test
     @DisplayName("Follows redirects up to 3 hops and re-validates URL on every hop")
     void testFollowRedirectsRevalidatesEveryHop() {
-        server.createContext("/hop1", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://127.0.0.1:" + port + "/hop2");
-            exchange.sendResponseHeaders(302, -1);
-        });
+        routes.put("https://example.com/hop1", () -> redirectResponse(302, "https://example.com/hop2"));
+        routes.put("https://example.com/hop2", () -> redirectResponse(301, "https://example.com/final"));
+        routes.put("https://example.com/final", () -> htmlResponse(200, "<html><body>Final Content</body></html>"));
 
-        server.createContext("/hop2", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://127.0.0.1:" + port + "/final");
-            exchange.sendResponseHeaders(301, -1);
-        });
-
-        server.createContext("/final", exchange -> {
-            byte[] response = "<html><body>Final Content</body></html>".getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/html");
-            exchange.sendResponseHeaders(200, response.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(response);
-            }
-        });
-
-        String initialUrl = "http://127.0.0.1:" + port + "/hop1";
-        String html = fetchService.fetchHtml(initialUrl);
+        String html = fetchService.fetchHtml("https://example.com/hop1");
 
         assertEquals("<html><body>Final Content</body></html>", html);
-        // Verified 3 hops: initial, hop2, and final
         verify(urlSafetyValidator, times(3)).validateUrl(anyString());
     }
 
     @Test
     @DisplayName("Redirect pointing to private IP or disallowed target is rejected during hop validation")
     void testRedirectToUnsafeTargetRejected() {
-        server.createContext("/redirect-to-metadata", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://169.254.169.254/latest/meta-data");
-            exchange.sendResponseHeaders(302, -1);
-        });
-
-        String initialUrl = "http://127.0.0.1:" + port + "/redirect-to-metadata";
+        String initialUrl = "https://example.com/redirect-to-metadata";
+        routes.put(initialUrl, () -> redirectResponse(302, "http://169.254.169.254/latest/meta-data"));
 
         doNothing().when(urlSafetyValidator).validateUrl(initialUrl);
         doThrow(new UrlNotAllowedException("Access to target IP address is prohibited"))
@@ -125,128 +152,94 @@ class WebPageFetchServiceTest {
     @Test
     @DisplayName("Exceeding maximum 3 redirects throws UrlNotAllowedException")
     void testTooManyRedirectsThrows() {
-        server.createContext("/loop1", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://127.0.0.1:" + port + "/loop2");
-            exchange.sendResponseHeaders(302, -1);
-        });
-        server.createContext("/loop2", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://127.0.0.1:" + port + "/loop3");
-            exchange.sendResponseHeaders(302, -1);
-        });
-        server.createContext("/loop3", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://127.0.0.1:" + port + "/loop4");
-            exchange.sendResponseHeaders(302, -1);
-        });
-        server.createContext("/loop4", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://127.0.0.1:" + port + "/loop5");
-            exchange.sendResponseHeaders(302, -1);
-        });
+        routes.put("https://example.com/loop1", () -> redirectResponse(302, "https://example.com/loop2"));
+        routes.put("https://example.com/loop2", () -> redirectResponse(302, "https://example.com/loop3"));
+        routes.put("https://example.com/loop3", () -> redirectResponse(302, "https://example.com/loop4"));
+        routes.put("https://example.com/loop4", () -> redirectResponse(302, "https://example.com/loop5"));
 
-        String initialUrl = "http://127.0.0.1:" + port + "/loop1";
-        assertThrows(UrlNotAllowedException.class, () -> fetchService.fetchHtml(initialUrl));
+        assertThrows(UrlNotAllowedException.class, () -> fetchService.fetchHtml("https://example.com/loop1"));
     }
 
     @Test
     @DisplayName("Non-HTML Content-Type (e.g. application/pdf, image/png) is rejected with UrlNotAllowedException")
     void testNonHtmlContentTypeRejected() {
-        server.createContext("/file.pdf", exchange -> {
-            byte[] response = "%PDF-1.5".getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "application/pdf");
-            exchange.sendResponseHeaders(200, response.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(response);
-            }
+        String url = "https://example.com/file.pdf";
+        routes.put(url, () -> {
+            BasicClassicHttpResponse response = new BasicClassicHttpResponse(200);
+            response.setEntity(new ByteArrayEntity(
+                    "%PDF-1.5".getBytes(StandardCharsets.UTF_8),
+                    ContentType.APPLICATION_PDF
+            ));
+            return response;
         });
 
-        String url = "http://127.0.0.1:" + port + "/file.pdf";
         assertThrows(UrlNotAllowedException.class, () -> fetchService.fetchHtml(url));
     }
 
     @Test
     @DisplayName("HTTP 500 error on target server throws ExternalServiceException (mapped to 502)")
     void testHttp500ThrowsExternalServiceException() {
-        server.createContext("/server-error", exchange -> {
-            exchange.sendResponseHeaders(500, -1);
-        });
+        String url = "https://example.com/server-error";
+        routes.put(url, () -> new BasicClassicHttpResponse(500));
 
-        String url = "http://127.0.0.1:" + port + "/server-error";
         assertThrows(ExternalServiceException.class, () -> fetchService.fetchHtml(url));
     }
 
     @Test
-    @DisplayName("SSRF DNS-rebinding TOCTOU: fetchHtml resolves DNS once and connects using validated address")
-    void testDnsRebindingToctouPrevention() {
-        java.util.concurrent.atomic.AtomicInteger callCount = new java.util.concurrent.atomic.AtomicInteger(0);
+    @DisplayName("SSRF DNS-rebinding TOCTOU: fetchHtml resolves DNS once and pins validated address")
+    void testDnsRebindingToctouPrevention() throws Exception {
+        AtomicInteger callCount = new AtomicInteger(0);
+        routes.put("https://rebind.example.com/rebind-product",
+                () -> htmlResponse(200, "<html><body>Safe Content</body></html>"));
 
-        server.createContext("/rebind-product", exchange -> {
-            byte[] response = "<html><body>Safe Content</body></html>".getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/html");
-            exchange.sendResponseHeaders(200, response.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(response);
-            }
-        });
-
-        UrlSafetyValidator testValidator = new UrlSafetyValidator() {
-            @Override
-            public void validateAddress(InetAddress address) {
-                if ("169.254.169.254".equals(address.getHostAddress())) {
-                    throw new UrlNotAllowedException("Access to target IP address is prohibited");
-                }
-            }
-        };
-
+        UrlSafetyValidator testValidator = new UrlSafetyValidator();
+        InetAddress publicIp = InetAddress.getByName("93.184.216.34");
+        InetAddress metadataIp = InetAddress.getByName("169.254.169.254");
         testValidator.setDnsResolver(host -> {
             if ("rebind.example.com".equals(host)) {
                 int count = callCount.getAndIncrement();
-                if (count == 0) {
-                    return new InetAddress[]{InetAddress.getByName("127.0.0.1")};
-                } else {
-                    return new InetAddress[]{InetAddress.getByName("169.254.169.254")};
-                }
+                return new InetAddress[]{count == 0 ? publicIp : metadataIp};
             }
-            return InetAddress.getAllByName(host);
+            return new InetAddress[]{publicIp};
         });
-
-        testValidator.setAllowedCustomPorts(java.util.Set.of(port));
 
         WebPageFetchServiceImpl service = new WebPageFetchServiceImpl(testValidator);
         ReflectionTestUtils.setField(service, "contactEmail", "test@truelabel.ai");
-        service.setAllowedCustomPorts(java.util.Set.of(port));
+        service.setHttpClientFactory(createMockHttpClientFactory());
 
-        String html = service.fetchHtml("http://rebind.example.com:" + port + "/rebind-product");
+        String html = service.fetchHtml("https://rebind.example.com/rebind-product");
         assertEquals("<html><body>Safe Content</body></html>", html);
         assertEquals(1, callCount.get(), "DNS resolver must be invoked exactly once per hop, preventing TOCTOU rebinding");
+        assertNotNull(lastCapturedDnsResolver.get());
+        InetAddress[] pinned = lastCapturedDnsResolver.get().resolve("rebind.example.com");
+        assertEquals(1, pinned.length);
+        assertEquals("93.184.216.34", pinned[0].getHostAddress());
     }
 
     @Test
     @DisplayName("Fake DNS resolver returning public IP first and 127.0.0.1 second is rejected")
-    void testFakeDnsResolverReturningPublicAndPrivateThrows() {
+    void testFakeDnsResolverReturningPublicAndPrivateThrows() throws Exception {
         UrlSafetyValidator realValidator = new UrlSafetyValidator();
+        InetAddress publicIp = InetAddress.getByName("93.184.216.34");
+        InetAddress loopbackIp = InetAddress.getByName("127.0.0.1");
         realValidator.setDnsResolver(host -> {
             if ("dual.example.com".equals(host)) {
-                return new InetAddress[]{
-                        InetAddress.getByName("93.184.216.34"),
-                        InetAddress.getByName("127.0.0.1")
-                };
+                return new InetAddress[]{publicIp, loopbackIp};
             }
-            return InetAddress.getAllByName(host);
+            return new InetAddress[]{publicIp};
         });
 
         WebPageFetchServiceImpl service = new WebPageFetchServiceImpl(realValidator);
+        service.setHttpClientFactory(createMockHttpClientFactory());
         assertThrows(UrlNotAllowedException.class,
-                () -> service.fetchHtml("http://dual.example.com/product"));
+                () -> service.fetchHtml("https://dual.example.com/product"));
     }
 
     @Test
     @DisplayName("Redirect to private IP address is rejected during hop validation")
     void testRedirectToPrivateIpRejected() {
-        server.createContext("/redirect-to-private", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://10.0.0.1/admin");
-            exchange.sendResponseHeaders(302, -1);
-        });
-
-        String initialUrl = "http://127.0.0.1:" + port + "/redirect-to-private";
+        String initialUrl = "https://example.com/redirect-to-private";
+        routes.put(initialUrl, () -> redirectResponse(302, "http://10.0.0.1/admin"));
 
         doNothing().when(urlSafetyValidator).validateUrl(initialUrl);
         doThrow(new UrlNotAllowedException("Access to target IP address is prohibited: 10.0.0.1"))
@@ -260,12 +253,9 @@ class WebPageFetchServiceTest {
     @Test
     @DisplayName("Immediate redirect loop to the same URL is rejected with UrlNotAllowedException")
     void testRedirectLoopImmediateRejected() {
-        server.createContext("/loop-self", exchange -> {
-            exchange.getResponseHeaders().set("Location", "http://127.0.0.1:" + port + "/loop-self");
-            exchange.sendResponseHeaders(302, -1);
-        });
+        String initialUrl = "https://example.com/loop-self";
+        routes.put(initialUrl, () -> redirectResponse(302, initialUrl));
 
-        String initialUrl = "http://127.0.0.1:" + port + "/loop-self";
         UrlNotAllowedException ex = assertThrows(UrlNotAllowedException.class,
                 () -> fetchService.fetchHtml(initialUrl));
         assertTrue(ex.getMessage().contains("Redirect loop detected"));
@@ -274,20 +264,18 @@ class WebPageFetchServiceTest {
     @Test
     @DisplayName("Response body exceeding 2MB is rejected with UrlNotAllowedException")
     void testOversizedBodyRejected() {
-        server.createContext("/oversized", exchange -> {
-            byte[] chunk = "A".repeat(64 * 1024).getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/html");
-            exchange.sendResponseHeaders(200, 0); // chunked
-            try (OutputStream os = exchange.getResponseBody()) {
-                // write 35 chunks = 2.24 MB (> 2MB)
-                for (int i = 0; i < 35; i++) {
-                    os.write(chunk);
-                    os.flush();
-                }
-            }
+        String url = "https://example.com/oversized";
+        byte[] oversized = "A".repeat(2 * 1024 * 1024 + 64 * 1024).getBytes(StandardCharsets.UTF_8);
+        routes.put(url, () -> {
+            BasicClassicHttpResponse response = new BasicClassicHttpResponse(200);
+            response.setEntity(new BasicHttpEntity(
+                    new ByteArrayInputStream(oversized),
+                    -1, // simulate chunked transfer without Content-Length
+                    ContentType.TEXT_HTML
+            ));
+            return response;
         });
 
-        String url = "http://127.0.0.1:" + port + "/oversized";
         UrlNotAllowedException ex = assertThrows(UrlNotAllowedException.class,
                 () -> fetchService.fetchHtml(url));
         assertTrue(ex.getMessage().contains("exceeds maximum limit"));
@@ -295,26 +283,32 @@ class WebPageFetchServiceTest {
 
     @Test
     @DisplayName("Gzip bomb with decompressed size exceeding 2MB is capped and rejected")
-    void testGzipBombRejected() {
-        server.createContext("/gzip-bomb", exchange -> {
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            try (java.util.zip.GZIPOutputStream gzos = new java.util.zip.GZIPOutputStream(baos)) {
-                byte[] zeros = new byte[64 * 1024];
-                for (int i = 0; i < 48; i++) { // 48 * 64KB = 3 MB decompressed
-                    gzos.write(zeros);
-                }
+    void testGzipBombRejected() throws IOException {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        try (GZIPOutputStream gzos = new GZIPOutputStream(baos)) {
+            byte[] zeros = new byte[64 * 1024];
+            for (int i = 0; i < 48; i++) { // 48 * 64KB = 3 MB decompressed
+                gzos.write(zeros);
             }
-            byte[] compressed = baos.toByteArray();
+        }
+        byte[] compressed = baos.toByteArray();
 
-            exchange.getResponseHeaders().set("Content-Type", "text/html");
-            exchange.getResponseHeaders().set("Content-Encoding", "gzip");
-            exchange.sendResponseHeaders(200, compressed.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(compressed);
+        String url = "https://example.com/gzip-bomb";
+        routes.put(url, () -> {
+            BasicClassicHttpResponse response = new BasicClassicHttpResponse(200);
+            response.setHeader("Content-Encoding", "gzip");
+            try {
+                response.setEntity(new BasicHttpEntity(
+                        new GZIPInputStream(new ByteArrayInputStream(compressed)),
+                        -1,
+                        ContentType.TEXT_HTML
+                ));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
+            return response;
         });
 
-        String url = "http://127.0.0.1:" + port + "/gzip-bomb";
         UrlNotAllowedException ex = assertThrows(UrlNotAllowedException.class,
                 () -> fetchService.fetchHtml(url));
         assertTrue(ex.getMessage().contains("exceeds maximum limit"));
@@ -323,58 +317,38 @@ class WebPageFetchServiceTest {
     @Test
     @DisplayName("Host rate limiter allows 5 fetches per host per minute and blocks the 6th fetch")
     void testHostRateLimiterBlocksSixthFetch() {
-        server.createContext("/rate-limited-endpoint", exchange -> {
-            byte[] response = "<html><body>Rate Limit Test</body></html>".getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/html");
-            exchange.sendResponseHeaders(200, response.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(response);
-            }
-        });
+        String url = "https://example.com/rate-limited-endpoint";
+        routes.put(url, () -> htmlResponse(200, "<html><body>Rate Limit Test</body></html>"));
 
         fetchService.clearHostRateLimits();
-        String url = "http://127.0.0.1:" + port + "/rate-limited-endpoint";
 
-        // First 5 requests must succeed
         for (int i = 0; i < 5; i++) {
             assertNotNull(fetchService.fetchHtml(url));
         }
 
-        // 6th request must throw RateLimitExceededException
-        com.truelabelai.truelabel_ai.exception.RateLimitExceededException ex =
-                assertThrows(com.truelabelai.truelabel_ai.exception.RateLimitExceededException.class,
-                        () -> fetchService.fetchHtml(url));
+        RateLimitExceededException ex = assertThrows(RateLimitExceededException.class,
+                () -> fetchService.fetchHtml(url));
         assertEquals("HOST_RATE_LIMITED", ex.getErrorCode());
     }
 
     @Test
     @DisplayName("Robots.txt disallow for TrueLabelAI blocks fetch with RobotsDisallowedException")
     void testRobotsTxtDisallowRejected() {
-        server.createContext("/robots.txt", exchange -> {
-            String robotsContent = "User-agent: TrueLabelAI\nDisallow: /disallowed-product\n";
-            byte[] bytes = robotsContent.getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/plain");
-            exchange.sendResponseHeaders(200, bytes.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(bytes);
-            }
+        routes.put("https://example.com/robots.txt", () -> {
+            BasicClassicHttpResponse response = new BasicClassicHttpResponse(200);
+            response.setEntity(new ByteArrayEntity(
+                    "User-agent: TrueLabelAI\nDisallow: /disallowed-product\n".getBytes(StandardCharsets.UTF_8),
+                    ContentType.TEXT_PLAIN
+            ));
+            return response;
         });
-
-        server.createContext("/disallowed-product", exchange -> {
-            byte[] response = "<html><body>Disallowed</body></html>".getBytes(StandardCharsets.UTF_8);
-            exchange.getResponseHeaders().set("Content-Type", "text/html");
-            exchange.sendResponseHeaders(200, response.length);
-            try (OutputStream os = exchange.getResponseBody()) {
-                os.write(response);
-            }
-        });
+        routes.put("https://example.com/disallowed-product",
+                () -> htmlResponse(200, "<html><body>Disallowed</body></html>"));
 
         fetchService.clearRobotsCache();
-        String url = "http://127.0.0.1:" + port + "/disallowed-product";
 
-        com.truelabelai.truelabel_ai.exception.RobotsDisallowedException ex =
-                assertThrows(com.truelabelai.truelabel_ai.exception.RobotsDisallowedException.class,
-                        () -> fetchService.fetchHtml(url));
+        RobotsDisallowedException ex = assertThrows(RobotsDisallowedException.class,
+                () -> fetchService.fetchHtml("https://example.com/disallowed-product"));
         assertEquals("ROBOTS_DISALLOWED", ex.getErrorCode());
     }
 
@@ -383,6 +357,7 @@ class WebPageFetchServiceTest {
     void testNonStandardPortRejected() {
         UrlSafetyValidator realValidator = new UrlSafetyValidator();
         WebPageFetchServiceImpl service = new WebPageFetchServiceImpl(realValidator);
+        service.setHttpClientFactory(createMockHttpClientFactory());
         assertThrows(UrlNotAllowedException.class,
                 () -> service.fetchHtml("http://example.com:8080/product"));
     }
