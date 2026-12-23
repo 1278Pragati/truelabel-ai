@@ -126,10 +126,6 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Dependency Audit (npm audit)
-        working-directory: frontend
-        run: npm audit --audit-level=high
-
       - name: Lint
         working-directory: frontend
         run: npm run lint
@@ -145,6 +141,16 @@ jobs:
       - name: Production Build
         working-directory: frontend
         run: npm run build
+
+      - name: Smoke Check (Build Output)
+        working-directory: frontend
+        run: |
+          test -s dist/truelabel-web/browser/index.html
+          test -s dist/truelabel-web/browser/config.json
+
+      - name: Dependency Audit (npm audit)
+        working-directory: frontend
+        run: npm audit --audit-level=high
 
   # ─────────────────────────────────────────────────────────────
   # Docker: build backend & frontend images to catch Dockerfile regressions.
