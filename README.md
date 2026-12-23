@@ -6,6 +6,19 @@ TrueLabel AI is an intelligent food-label transparency backend built with Spring
 
 ---
 
+## Screenshots
+
+Screenshots live in [`docs/screenshots/`](docs/screenshots/) (placeholders below — add the PNG files to populate):
+
+| View | Image |
+|---|---|
+| Scan | ![Scan page](docs/screenshots/scan.png) |
+| Product Result | ![Product result](docs/screenshots/product-result.png) |
+| AI Report | ![AI report](docs/screenshots/ai-report.png) |
+| Chat | ![Product AI chat](docs/screenshots/chat.png) |
+
+---
+
 ## Architecture Overview
 
 ```mermaid
