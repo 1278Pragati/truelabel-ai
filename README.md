@@ -100,7 +100,7 @@ flowchart TD
   - Cross-source deduplication: attaches the barcode to existing hash-matched image products if a duplicate already exists without a barcode.
   - Partial unique index on PostgreSQL (`products(barcode) WHERE barcode IS NOT NULL`) with graceful concurrency collision handling.
   - Real-time computed `dataCompleteness` on every product response (`status: COMPLETE|PARTIAL`, `missingFields`, `hint`).
-- **Smart Catalog Deduplication:** Employs SHA-256 normalized content hashing to prevent duplicate product records.
+- **SHA-256 Content-Hash Deduplication:** Computes a SHA-256 hash over normalized product name, ingredients, and key nutrition fields to avoid duplicate product records.
 - **Rule-Based Safety & Dietary Insights:**
   - **Allergen & Cross-Contamination Detection:** Flags 14 major allergen groups in ingredients and normalises "may contain / traces of" declarations to canonical allergen categories (`mayContainAllergens`). Supports FSSAI/EU "Contains: ..." and "May contain: ..." clause parsing directly from ingredient text.
   - **Plant-Based Phrase Exclusion Layer:** Dynamically configurable phrase neutralization layer (`src/main/resources/data/diet-exclusions.json`) applied before dairy, egg, and meat keyword matching, eliminating false positives for plant milks ("coconut milk", "soy milk", "almond/oat/rice/cashew milk"), plant butters ("cocoa butter", "shea butter", "peanut butter"), and vegetables ("eggplant", "butternut").
@@ -887,7 +887,7 @@ Accessible via top navigation with three primary modes using keyboard-accessible
 - **Data Completeness Banner:** Displays missing nutritional fields and offers an interactive modal dialog for consumers to supply missing label information.
 - **Nutritional Facts Table:** Per-100g and per-serving breakdown of energy, macronutrients, sugars, fiber, and sodium.
 - **Safety & Ingredient Insights:** Additive toxicity ratings, 50+ disguised hidden sugars, allergens, and cross-contamination declarations.
-- **On-Demand AI Health Report:** Generates an exhaustive Gemini evaluation with personalized recommendations; automatically cached in PostgreSQL.
+- **On-Demand AI Health Report:** Generates a Gemini-based evaluation grounded in label facts and hybrid RAG context; automatically cached in PostgreSQL.
 - **Healthier Alternatives:** Displays catalog products within the same category having at least a +5 point higher nutrition score, detailing precise nutritional advantages.
 - **Admin Management:** In-place edit modal for admins (`PATCH /products/{id}`) and delete action (`DELETE /products/{id}`).
 
@@ -947,7 +947,7 @@ docker compose up -d --build frontend
 
 ## Privacy & Data Management
 
-TrueLabel AI is designed with privacy-by-design and GDPR/CCPA self-service data management principles:
+TrueLabel AI includes self-service data export and account deletion features intended to support good data-handling practices. **This project does not claim GDPR, CCPA, or other legal compliance**, and [docs/privacy-notes.md](docs/privacy-notes.md) is an engineering draft only—not legal advice or a compliance assessment.
 
 - **What is Stored:**
   - **Account Credentials:** Email address, display name, user role, verification status, and a salted BCrypt password hash. Plaintext passwords are never stored or logged.
@@ -966,7 +966,7 @@ TrueLabel AI is designed with privacy-by-design and GDPR/CCPA self-service data 
   - Product audit logs are preserved for catalog integrity but are strictly anonymized by setting `product_audit.user_id = NULL`.
   - All active user sessions, refresh tokens, and JWT validation caches are revoked immediately.
 
-For legal, compliance, and regulatory considerations, see [docs/privacy-notes.md](docs/privacy-notes.md).
+For draft technical notes and open items requiring legal review (not legal compliance), see [docs/privacy-notes.md](docs/privacy-notes.md).
 
 ---
 

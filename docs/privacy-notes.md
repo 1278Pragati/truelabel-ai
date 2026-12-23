@@ -1,16 +1,14 @@
 # TrueLabel AI — Privacy Notes & Compliance Architecture
 
 > [!WARNING]
-> **DRAFT — NEEDS LEGAL REVIEW**  
-> This document describes the technical architecture and personal data handling mechanisms implemented in TrueLabel AI. It is intended for software engineers, product managers, and legal counsel. It does not constitute formal legal advice and must be reviewed and approved by qualified legal counsel prior to commercial deployment.
+> **DRAFT — NOT LEGAL COMPLIANCE**  
+> This document is an internal draft describing the technical architecture and personal data handling implemented in TrueLabel AI. It does **not** constitute legal advice, a privacy policy, or confirmation of GDPR/CCPA/CPRA compliance, and must be reviewed and approved by qualified legal counsel prior to any commercial or public deployment.
 
 ---
 
 ## 1. Overview & Data Minimization Principles
 
-TrueLabel AI is designed according to **privacy-by-design** and **data minimization** principles under the European Union General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA/CPRA), and related global privacy frameworks.
-
-Personal data is collected only to the extent necessary to deliver transparency insights on food product packaging labels, dietary compatibility checks, and health assessments.
+TrueLabel AI attempts to limit personal data collection to the fields needed for food-label analysis, dietary checks, and account management. The references to privacy frameworks (such as GDPR or CCPA/CPRA) below are design notes only and do **not** indicate legal compliance or certification.
 
 ---
 
