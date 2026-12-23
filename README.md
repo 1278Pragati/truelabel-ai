@@ -1011,3 +1011,7 @@ For draft technical notes and open items requiring legal review (not legal compl
 - **Render free-tier cold starts and DB limits:** The free-tier deployment in `render.yaml` experiences cold starts after inactivity and free PostgreSQL storage/lifetime limits.
 - **No browser E2E tests:** Automated tests cover backend JUnit/Testcontainers suites and frontend Vitest specs, but there are no Playwright/Cypress end-to-end browser tests.
 - **No demo-less public view:** Browsing product results, history, and comparisons requires authentication; without `DEMO_MODE=true` enabled, visitors must register an account first.
+
+### Future Improvements
+
+- **Redis-backed distributed state:** Replace the in-memory Caffeine `RateLimiter` implementation, per-account login throttling cache, and JWT token-version cache with Redis-backed stores to support multi-instance horizontal scaling.

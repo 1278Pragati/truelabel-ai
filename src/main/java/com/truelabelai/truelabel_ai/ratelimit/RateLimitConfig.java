@@ -1,10 +1,12 @@
 package com.truelabelai.truelabel_ai.ratelimit;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+@Slf4j
 @Configuration
 public class RateLimitConfig {
 
@@ -20,6 +22,7 @@ public class RateLimitConfig {
 
     @Bean
     public RateLimiter rateLimiter(RateLimitProperties properties) {
+        log.warn("Rate limiting and per-account login throttling use in-memory Caffeine caches (single-instance only; state is not shared across multiple replicas and resets on restart). Configure a Redis-backed implementation for multi-instance deployments.");
         return new CaffeineRateLimiter(properties);
     }
 
