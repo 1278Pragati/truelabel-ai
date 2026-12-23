@@ -60,7 +60,7 @@ The regression suite is designed to prevent regressions across core safety and s
 | `AuthorizationRegressionTest` | Verifies all protected `/api/v1` routes return 401 without Bearer JWT, admin-only endpoints (`PATCH`/`DELETE` on products) return 403 for `ROLE_USER`, and user data isolation across all `UserController` endpoints. |
 | `InputAbuseRegressionTest` | Rejects file uploads $>10$MB with HTTP 413, disguised files (PDF magic bytes `%PDF` with `.jpg`) with HTTP 400, SSRF payload list with HTTP 400, escapes SQL LIKE wildcards (`%`, `_`), and rejects sort injection with HTTP 400. |
 | `ErrorContractRegressionTest` | Verifies every error response adheres to `{timestamp, status, error, message, path}` and never leaks stack traces (`at com.truelabelai`), raw upstream error bodies, or JWT/password tokens. |
-| `RateLimitingRegressionTest` | Verifies token bucket exhaustion on EXPENSIVE (5/min) and AUTH (10/min) tiers, 5-attempt per-account login lockout, and checks that forged `X-Forwarded-For` headers cannot bypass limits. |
+| `RateLimitingRegressionTest` | Verifies token bucket exhaustion on EXPENSIVE (10/min and 100/day) and AUTH (10/min) tiers, 5-attempt per-account login lockout, and checks that forged `X-Forwarded-For` headers cannot bypass limits. |
 
 ---
 

@@ -166,6 +166,16 @@ flowchart TD
   - Marketing claim verification verdicts (Verified, Misleading, False, Unverified).
   - Red flags highlighting high sugar, trans fats, sodium, or harmful additives.
   - Built-in caching with optional `force=true` regeneration.
+- **Hybrid RAG Retrieval (`ai/rag`):**
+  - Loads **337 knowledge chunks** into an in-memory index at startup: 16 food-label guideline chunks (`knowledge/food-label-guidelines.json`), 307 additive entries (`data/additives.json`), and 14 allergen groups (`data/allergens.json`).
+  - Combines three retrieval channels fused with Reciprocal Rank Fusion (RRF, `k = 60`):
+    1. **Exact lookup:** Word-boundary dictionary matching for additive E/INS codes, ingredient aliases, and regional allergen terms (highest priority).
+    2. **BM25 lexical scoring:** Tokenized TF-IDF ranking (`k1 = 1.5`, `b = 0.75`, weight `1.0`).
+    3. **Vector cosine similarity:** Dense embeddings (weight `0.85`, min similarity `0.08`) via `HybridEmbeddingProvider`, defaulting to offline 384-dim `LocalHashEmbeddingProvider` (`RAG_EMBEDDING_PROVIDER=local`) with optional Gemini `batchEmbedContents` (`RAG_EMBEDDING_PROVIDER=gemini`) and automatic fallback to local hash vectors on error.
+  - Injects top-K retrieved chunks inside `<RETRIEVED_KNOWLEDGE>` delimiters with `[SRC:<id>]` citations for AI reports and product chat.
+- **Guardrails Layer (`ai/guardrails`):**
+  - `InputGuardrailService` validates chat questions and sanitizes untrusted label fields: strips control characters and delimiter tags, blocks prompt-injection/role-override attempts, blocks clinical diagnosis/prescribing requests, and intercepts medical emergency queries with a refusal directing users to seek immediate help.
+  - `OutputGuardrailService` checks chat replies and report text: blocks credential/secret-like patterns and prompt delimiter leakage, blocks prohibited medical/cure/dosing claims, catches allergen denials contradicting deterministic `InsightsService` detections, strips fabricated `[SRC:...]` citations not in the retrieved context, and flags unknown E/INS additive codes.
 - **Production Foundations:**
   - Spring Boot Actuator with liveness and readiness health probes.
   - OpenAPI 3.0 / Swagger UI documentation at `/swagger-ui.html` with Bearer token authorization support.
@@ -195,6 +205,9 @@ flowchart TD
 | `POST` | `/api/v1/auth/verify-email` | Public | Verify email address | Marks user email verified using a single-use verification token. |
 | `POST` | `/api/v1/auth/resend-verification` | Authenticated | Resend verification email | Dispatches a fresh verification email if the user is not yet verified. |
 | `GET` | `/api/v1/users/me` | Authenticated | Current user | Retrieves authenticated user profile and assigned role. |
+| `GET` | `/api/v1/users/me/export` | Authenticated | Export user data | Exports account details, health profile, and scan history as JSON (password hash excluded). |
+| `DELETE` | `/api/v1/users/me` | Authenticated | Delete account | Permanently deletes user account, profile, scans, and tokens, and anonymizes audit logs (requires current password). |
+| `POST` | `/api/v1/users/me/password` | Authenticated | Change password | Validates current password, updates password hash, increments token version, and revokes refresh tokens. |
 | `GET` | `/api/v1/users/me/profile` | Authenticated | User health profile | Retrieves dietary preferences, declared allergens, conditions, and custom nutrient thresholds (returns defaults if none exists). |
 | `PUT` | `/api/v1/users/me/profile` | Authenticated | Update health profile | Updates or creates user dietary preferences, declared allergens (validated against `allergens.json`), conditions, and thresholds. |
 | `GET` | `/api/v1/users/me/scans` | Authenticated | User scan history | Paginated list of products scanned by current user (`page`, `size`), newest first. |
@@ -203,6 +216,8 @@ flowchart TD
 | `POST` | `/api/v1/products/upload-image` | Authenticated | Upload label image | Uploads food label photo (field: `image`), runs Gemini Vision OCR, and saves product. |
 | `POST` | `/api/v1/products/barcode/{code}` | Authenticated | Process barcode | Fetches product from Open Food Facts by barcode and saves/deduplicates product. |
 | `POST` | `/api/v1/products/barcode/{code}/label-image` | Authenticated | Complete barcode via label image | Submits label image for missing/partial barcode product, non-destructively merges or creates product. |
+| `POST` | `/api/v1/products/{id}/label-images` | Authenticated | Supplement product label images | Uploads 1 to 5 food label photos and merges extracted ingredients, claims, allergens, and nutrition facts into an existing product. |
+| `POST` | `/api/v1/products/url` | Authenticated | Create product from URL | Fetches a product web page with SSRF protection, extracts product data using Gemini, and saves or deduplicates it. |
 | `GET` | `/api/v1/products/compare` | Authenticated | Compare products | Compares 2 to 4 products side-by-side with normalized nutrition, deterministic score, nutrient winners, and overall ranking. |
 | `GET` | `/api/v1/products` | Authenticated | List products | Paginated and filtered search of catalogued products (`name`, `inputType`, `page`, `size`, `sort`). |
 | `GET` | `/api/v1/products/{id}` | Authenticated | Get product | Retrieves complete product details by ID. |
@@ -213,6 +228,7 @@ flowchart TD
 | `DELETE` | `/api/v1/products/{id}` | **ADMIN only** | Delete product | Permanently deletes a product and associated AI reports. |
 | `POST` | `/api/v1/products/{productId}/report` | Authenticated | Generate report | Generates or returns cached AI health assessment report. |
 | `GET` | `/api/v1/products/{productId}/report` | Authenticated | Get report | Retrieves existing AI health assessment report for product. |
+| `POST` | `/api/v1/products/{productId}/chat` | Authenticated | Product AI chat | Answers a user's question about a product using label facts, hybrid RAG context, and input/output guardrails. |
 | `GET` | `/actuator/health` | Public | Health status | Application health status (`UP`), probes (`/liveness`, `/readiness`). |
 | `GET` | `/actuator/info` | Configurable | App info | Application metadata and build info (Public when `app.docs.public=true`, else Authenticated). |
 | `GET` | `/swagger-ui.html` | Configurable | Swagger UI | Interactive API documentation (Public when `app.docs.public=true`, else Authenticated). |
@@ -247,7 +263,7 @@ flowchart TD
 | `GEMINI_API_KEY` | Google Gemini API key for OCR and reports | None | Yes |
 | `GEMINI_API_URL` | Google Gemini API endpoint | `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent` | No |
 | `gemini.api.connect-timeout-ms` | Connect timeout for Gemini API calls in ms | `5000` | No |
-| `gemini.api.read-timeout-ms` | Read timeout for Gemini API calls in ms | `30000` | No |
+| `gemini.api.read-timeout-ms` | Read timeout for Gemini API calls in ms | `60000` | No |
 | `OFF_CONTACT` | Contact header sent in requests to Open Food Facts | `support@truelabel.ai` | No |
 | `openfoodfacts.connect-timeout-ms` | Connect timeout for Open Food Facts API calls in ms | `3000` | No |
 | `openfoodfacts.read-timeout-ms` | Read timeout for Open Food Facts API calls in ms | `8000` | No |
@@ -635,7 +651,7 @@ Generates an on-demand AI transparency and marketing claim evaluation using Gemi
 - **Role & Scope:** Gemini acts as an objective food-label analyst (not a clinician), evaluating claims strictly against declared nutritional facts and ingredients. Medical advice, treatments, and diagnoses are strictly forbidden.
 - **Deterministic Grounding:** Verified facts (automated deterministic `NutritionScore`, flagged additives, hidden sugars, declared allergens, and missing data gaps) are injected into the prompt as ground truth that the model cannot contradict.
 - **Untrusted Label Isolation:** Raw label text is stripped of non-printable control characters, length-capped, and wrapped in strict `<UNTRUSTED_LABEL_DATA>` boundaries with instructions to ignore prompt injection directives.
-- **Strict Output Validation:** Response is strictly validated (`healthScore` integer 0–100, `novaClass` integer 1–4, `transparencySummary` &le; 600 characters, `redFlags` &le; 8 items of &le; 160 characters, and verdicts in `VERIFIED`, `MISLEADING`, `FALSE`, `UNVERIFIABLE`). Invalid responses trigger one automatic retry before raising `AiServiceException`.
+- **Strict Output Validation:** Response is strictly validated (`healthScore` integer 0–100, `novaClass` integer 1–4, `transparencySummary` &le; 1600 characters, `redFlags` &le; 10 items of &le; 280 characters, and verdicts in `VERIFIED`, `MISLEADING`, `FALSE`, `UNVERIFIABLE`). Invalid responses trigger one automatic retry before raising `AiServiceException`.
 - **Informational Disclaimer:** Every response includes `"disclaimer": "AI-generated, informational only, not medical advice."`, prominently displayed in the frontend.
 - **Force Regeneration Rate Limiting:** `POST /products/{id}/report?force=true` permits regeneration at most once per 10 minutes per user per product. Subsequent force calls within the 10-minute window return the existing cached report with header `X-Report-Regeneration-Throttled: true` and payload field `"regenerationThrottled": true`.
 - **UI Labeling:** The UI separates the deterministic nutrition score from the AI health score, labeling the latter as "AI estimate".
@@ -843,12 +859,13 @@ npm start
 - `npm run typecheck`: Performs strict TypeScript compiler verification without emitting (`tsc --noEmit -p tsconfig.app.json`).
 - `npm run gen:api`: Generates TypeScript interfaces from backend OpenAPI spec (`openapi-typescript http://localhost:8080/v3/api-docs -o src/app/api/generated/schema.d.ts`). Requires the Spring Boot backend to be running.
 
-### Runtime Configuration
+### Runtime Configuration & Vercel Proxy
 The frontend uses dynamic runtime configuration loaded before bootstrap via `provideAppInitializer`:
 - A static `config.json` is served from the public web root (`public/config.json`).
 - Exposed via `AppConfigService`.
 - If the file cannot be loaded, it falls back to `http://localhost:8080`.
 - In Docker, `docker-entrypoint.sh` writes `/usr/share/nginx/html/config.json` using the `API_BASE_URL` environment variable at container boot, avoiding rebuilding images for different environments.
+- **Vercel `/api` proxy to Render (`frontend/vercel.json`):** In production, the Angular app is built with `apiBaseUrl: ""` and `features.urlScan: false`, and Vercel rewrites `/api/(.*)` to `https://truelabel-backend.onrender.com/api/$1`. Keeping API calls same-origin through Vercel is required because the backend issues the HttpOnly refresh token cookie with `SameSite=Strict` (`path=/api/v1/auth`); cross-origin browser requests directly to Render would not send that cookie.
 
 ### User Guide & Key Features
 
