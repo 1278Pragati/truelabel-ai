@@ -17,11 +17,22 @@ TrueLabel AI maintains three layers of test verification:
 ## 2. Running Tests
 
 ### Backend Tests
-```bash
-# Run all unit tests
-./mvnw test -Djacoco.skip=true
 
-# Run the dedicated regression suite
+Tests fall into four groups based on external dependencies:
+
+| Group | Command | External Requirements |
+|---|---|---|
+| **Pure unit, slice & regression tests** | See exclude command below | None (offline, no Docker, no Postgres) |
+| **Spring Boot integration tests** (`*IntegrationTest`, `ActuatorAndOpenApiTest`, `AdminBootstrapTest`, `PublicSurfaceSecurityTest`, `TruelabelAiApplicationTests`) | `./mvnw test -Djacoco.skip=true` | Running PostgreSQL (`DB_URL`, defaults to `localhost:5432/truelabel_db`) |
+| **End-to-end Testcontainers tests** (`*IT.java` extending `BaseIT`) | `./mvnw verify` | Docker daemon (uses Testcontainers PostgreSQL; CI also provides a fallback Postgres service) |
+| **Live network tests** (`@Tag("network")`) | `./mvnw test -Dgroups=network -Djacoco.skip=true` | Internet / DNS access (excluded from default builds) |
+
+```bash
+# Run unit, slice, and regression tests only (no Docker or Postgres required)
+./mvnw test -Djacoco.skip=true \
+  -Dtest='!*IT,!*IntegrationTest,!ActuatorAndOpenApiTest,!AdminBootstrapTest,!PublicSurfaceSecurityTest,!TruelabelAiApplicationTests'
+
+# Run the dedicated regression suite (no Docker or Postgres required)
 ./mvnw test -Dtest="*RegressionTest" -Djacoco.skip=true
 
 # Run a specific regression test class
@@ -31,9 +42,43 @@ TrueLabel AI maintains three layers of test verification:
 ./mvnw test -Dtest=ErrorContractRegressionTest -Djacoco.skip=true
 ./mvnw test -Dtest=RateLimitingRegressionTest -Djacoco.skip=true
 
-# Run full Maven verify lifecycle (unit + integration + jacoco)
+# Run full unit + Spring Boot integration suite (requires PostgreSQL)
+./mvnw test -Djacoco.skip=true
+
+# Run full Maven verify lifecycle (unit + integration + Testcontainers *IT + JaCoCo; requires Docker and PostgreSQL)
 ./mvnw verify
+
+# Run opt-in live network / DNS tests (excluded by default)
+./mvnw test -Dgroups=network -Djacoco.skip=true
 ```
+
+#### Tests Requiring PostgreSQL (Surefire)
+- `ActuatorAndOpenApiTest`
+- `AdminBootstrapTest`
+- `AuthIntegrationTest`
+- `PublicSurfaceSecurityTest`
+- `TruelabelAiApplicationTests`
+- `controller/AlternativesIntegrationTest`
+- `controller/BarcodeLabelImageIntegrationTest`
+- `controller/PersonalizedInsightsIntegrationTest`
+- `controller/ProductCatalogIntegrationTest`
+- `controller/ProductComparisonIntegrationTest`
+- `controller/ProductUrlIntegrationTest`
+- `controller/UserScanIntegrationTest`
+- `ratelimit/RateLimitingAndCorsIntegrationTest`
+
+#### Tests Requiring Docker / Testcontainers (Failsafe)
+- `AiReportLifecycleE2EIT`
+- `FlywayMigrationIT`
+- `PersonalizedInsightsE2EIT`
+- `ProductComparisonAndAlternativesE2EIT`
+- `ProductLifecycleE2EIT`
+- `ProductUrlIngestionE2EIT`
+- `RateLimiterE2EIT`
+- `TestcontainersServiceConnectionIT`
+
+> [!NOTE]
+> `WebPageFetchServiceTest` and `UrlSafetyValidatorTest` are hermetic and pass offline with mocked HTTP clients and DNS resolvers. Only `@Tag("network")` tests perform live DNS resolution.
 
 ### Frontend Tests
 ```bash
