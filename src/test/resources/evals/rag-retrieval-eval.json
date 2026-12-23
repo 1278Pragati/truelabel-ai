@@ -1,0 +1,82 @@
+[
+  {
+    "id": "RAG-01",
+    "query": "What is INS 102 tartrazine and is it high concern?",
+    "expectedChunkIds": ["ADDITIVE:E102"]
+  },
+  {
+    "id": "RAG-02",
+    "query": "Explain E322 lecithin and allergen risk",
+    "expectedChunkIds": ["ADDITIVE:E322", "REG-DIET-AMBIGUOUS-ADDITIVES"]
+  },
+  {
+    "id": "RAG-03",
+    "query": "How does descending weight ingredient ordering work under FSSAI?",
+    "expectedChunkIds": ["REG-INGREDIENT-ORDER"]
+  },
+  {
+    "id": "RAG-04",
+    "query": "Are liquid glucose and maltodextrin hidden sugars?",
+    "expectedChunkIds": ["REG-HIDDEN-SUGARS"]
+  },
+  {
+    "id": "RAG-05",
+    "query": "When is sugar considered HIGH red under UK FSA traffic light bands?",
+    "expectedChunkIds": ["REG-FSA-SUGAR-BANDS"]
+  },
+  {
+    "id": "RAG-06",
+    "query": "How much sodium is in 1g of salt and what is the WHO daily limit?",
+    "expectedChunkIds": ["REG-SODIUM-SALT"]
+  },
+  {
+    "id": "RAG-07",
+    "query": "What are FSSAI limits for trans fat and saturated fat?",
+    "expectedChunkIds": ["REG-FATS-SAT-TRANS"]
+  },
+  {
+    "id": "RAG-08",
+    "query": "How many grams of dietary fibre qualify as high in fibre?",
+    "expectedChunkIds": ["REG-PROTEIN-FIBRE"]
+  },
+  {
+    "id": "RAG-09",
+    "query": "Why should I compare per 100g instead of per serving size?",
+    "expectedChunkIds": ["REG-SERVING-SIZE"]
+  },
+  {
+    "id": "RAG-10",
+    "query": "What is the difference between NOVA 3 and NOVA 4 ultra-processed food?",
+    "expectedChunkIds": ["REG-NOVA-SYSTEM"]
+  },
+  {
+    "id": "RAG-11",
+    "query": "When is a No Added Sugar front of pack claim misleading or unverifiable?",
+    "expectedChunkIds": ["REG-CLAIMS-VERIFICATION"]
+  },
+  {
+    "id": "RAG-12",
+    "query": "What do INS and E numbers mean and what is an ADI?",
+    "expectedChunkIds": ["REG-ADDITIVE-SAFETY"]
+  },
+  {
+    "id": "RAG-13",
+    "query": "What does may contain traces of peanuts mean for cross-contamination?",
+    "expectedChunkIds": ["REG-ALLERGEN-DECLARATION", "ALLERGEN:PEANUTS"]
+  },
+  {
+    "id": "RAG-14",
+    "query": "Is coconut milk or cocoa butter dairy for vegans?",
+    "expectedChunkIds": ["REG-PLANT-EXCLUSIONS"]
+  },
+  {
+    "id": "RAG-15",
+    "query": "Are E471 and E441 gelatin safe for vegetarians and vegans?",
+    "expectedChunkIds": ["REG-DIET-AMBIGUOUS-ADDITIVES", "ADDITIVE:E471", "ADDITIVE:E441"]
+  },
+  {
+    "id": "RAG-16",
+    "query": "What happens if nutrition data is missing on a label photo?",
+    "expectedChunkIds": ["REG-DATA-GAPS"]
+  }
+]

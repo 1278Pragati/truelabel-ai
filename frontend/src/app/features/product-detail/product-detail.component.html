@@ -1,0 +1,883 @@
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-8">
+      <!-- Top Navigation & Back Button -->
+      <div class="flex items-center justify-between border-b border-stone-300 dark:border-slate-800 pb-3">
+        <a
+          routerLink="/scan"
+          class="inline-flex items-center gap-1.5 font-mono-data text-[11px] font-bold uppercase tracking-wider text-stone-700 dark:text-slate-300 hover:text-stone-950 dark:hover:text-amber-300 focus-visible:outline focus-visible:outline-2"
+        >
+          ← Back to Scan
+        </a>
+
+        @if (isAdmin()) {
+          <div class="flex items-center gap-2">
+            <span class="rounded-full bg-purple-100 text-purple-800 text-2xs font-bold px-2.5 py-0.5">
+              ADMIN MODE
+            </span>
+            <button
+              type="button"
+              (click)="showDeleteConfirm.set(true)"
+              class="rounded-lg border border-red-200 bg-white px-3 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 focus-visible:outline focus-visible:outline-2"
+            >
+              Delete Product
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- SECTION 1: PRODUCT HEADER & DATA COMPLETENESS -->
+      @if (productService.isProductLoading()) {
+        <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-200 space-y-4">
+          <app-skeleton className="h-8 w-1/2" />
+          <app-skeleton className="h-4 w-1/4" />
+        </div>
+      } @else if (productService.productError()) {
+        <app-error-state
+          title="Could not load product"
+          [message]="productService.productError()!"
+          (retry)="reloadAll()"
+        />
+      } @else if (product()) {
+        <div class="manga-box-lg bg-[#FFFDF5] dark:bg-[#261836] p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span
+                  class="px-2 py-0.5 font-mono-data text-[10px] font-bold uppercase tracking-widest border"
+                  [class]="sourceBadgeClass(product()!.inputType)"
+                >
+                  Source: {{ product()!.inputType }}
+                </span>
+                @if (product()!.barcode) {
+                  <span class="font-mono-data text-[10px] border border-stone-300 dark:border-slate-700 text-stone-700 dark:text-slate-300 px-2 py-0.5">
+                    GTIN: {{ product()!.barcode }}
+                  </span>
+                }
+                @if (product()!.category) {
+                  <span class="font-mono-data text-[10px] uppercase tracking-wider border border-stone-900 dark:border-slate-600 text-stone-900 dark:text-slate-200 px-2 py-0.5">
+                    Category: {{ product()!.category }}
+                  </span>
+                }
+              </div>
+
+              <h1 class="font-editorial text-3xl sm:text-5xl font-bold tracking-tight text-stone-950 dark:text-[#f3efe6] leading-[1.08]">
+                {{ product()!.productName }}
+              </h1>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-data text-[11px] text-stone-500 dark:text-slate-400 pt-1">
+                <span>Published {{ product()!.createdAt | date: 'mediumDate' }}</span>
+                @if (product()!.sourceUrl) {
+                  <a
+                    [href]="product()!.sourceUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-primary-600 dark:text-primary-400 hover:underline truncate max-w-xs sm:max-w-md inline-flex items-center gap-1"
+                  >
+                    View Source Page <span class="text-2xs">↗</span>
+                  </a>
+                }
+              </div>
+              @if (product()!.attribution) {
+                <div class="mt-2 text-xs text-gray-500 dark:text-slate-400 flex items-center gap-1.5" data-testid="data-source-attribution">
+                  <span>Data source:</span>
+                  <a
+                    [href]="product()!.barcode ? 'https://world.openfoodfacts.org/product/' + product()!.barcode : 'https://world.openfoodfacts.org'"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-medium text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 underline inline-flex items-center gap-1"
+                  >
+                    {{ product()!.attribution }}
+                    <span class="text-2xs">↗</span>
+                  </a>
+                </div>
+              }
+            </div>
+          </div>
+
+          @if (product()!.claims && product()!.claims.length > 0) {
+            <div class="pt-3 border-t border-gray-100 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+              <span class="text-2xs font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 mr-1">
+                Declared Claims:
+              </span>
+              @for (claim of product()!.claims; track claim.text) {
+                <span class="rounded-full bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-slate-700 px-2.5 py-0.5 text-2xs font-medium">
+                  {{ claim.text }}
+                </span>
+              }
+            </div>
+          }
+
+          <!-- Data Completeness Warning Banner -->
+          @if (product()!.dataCompleteness?.status === 'PARTIAL') {
+            <div
+              role="alert"
+              class="rounded-xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/35 p-4 space-y-3"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-200">
+                    <span>⚠️ Incomplete Product Information</span>
+                  </div>
+                  <p class="text-xs text-amber-800 dark:text-amber-300/90">
+                    Missing:
+                    <span class="font-semibold">{{ product()!.dataCompleteness!.missingFields.join(', ') }}</span>.
+                    Upload photos of the missing package panels (front, ingredients, or nutrition facts) to complete this product.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    (click)="toggleSupplementUploader()"
+                    class="rounded-lg bg-amber-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 focus-visible:outline focus-visible:outline-2"
+                  >
+                    {{ showSupplementUploader() ? 'Hide Uploader' : 'Add Label Photos' }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="navigateToCompleteWithPhoto()"
+                    class="rounded-lg border border-amber-400 dark:border-amber-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-100/60 dark:hover:bg-slate-800"
+                  >
+                    Upload Photos
+                  </button>
+                </div>
+              </div>
+
+              @if (showSupplementUploader()) {
+                <div class="pt-3 border-t border-amber-200 dark:border-amber-800/50 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-medium text-amber-900 dark:text-amber-200">
+                      Select 1–5 photos of the back/front label to merge into "{{ product()!.productName }}"
+                    </span>
+                    <label class="cursor-pointer rounded-lg border border-amber-400 dark:border-amber-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-amber-900 dark:text-amber-200 hover:bg-amber-50 dark:hover:bg-slate-800">
+                      + Choose Photos
+                      <input
+                        type="file"
+                        multiple
+                        accept="image/jpeg,image/png,image/webp"
+                        class="hidden"
+                        (change)="onSupplementFilesSelected($event)"
+                      />
+                    </label>
+                  </div>
+
+                  @if (supplementPhotos().length > 0) {
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                      @for (photo of supplementPhotos(); track photo.id) {
+                        <div class="relative rounded-lg border border-amber-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1.5">
+                          <img [src]="photo.previewUrl" [alt]="photo.fileName" class="h-20 w-full rounded object-cover" />
+                          <button
+                            type="button"
+                            (click)="removeSupplementPhoto(photo.id)"
+                            [disabled]="isSupplementing()"
+                            class="absolute top-1 right-1 h-5 w-5 rounded-full bg-black/70 text-white text-3xs flex items-center justify-center hover:bg-red-600"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      }
+                    </div>
+                  }
+
+                  @if (supplementError()) {
+                    <p class="text-xs text-red-700 dark:text-red-300 font-medium">{{ supplementError() }}</p>
+                  }
+
+                  @if (supplementPhotos().length > 0) {
+                    <div class="flex justify-end">
+                      <button
+                        type="button"
+                        (click)="submitSupplementPhotos()"
+                        [disabled]="isSupplementing()"
+                        class="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-xs font-semibold text-white hover:bg-primary-700 disabled:opacity-50"
+                      >
+                        @if (isSupplementing()) {
+                          <app-spinner size="sm" label="Merging..." />
+                          <span>Extracting & Merging...</span>
+                        } @else {
+                          <span>Merge {{ supplementPhotos().length }} Photo(s) into Product</span>
+                        }
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- SECTION 2: PERSONALIZED VERDICT BANNER -->
+      @if (productService.isPersonalizedLoading()) {
+        <app-skeleton className="h-28 w-full rounded-2xl" />
+      } @else if (productService.personalized()) {
+        <app-verdict-banner
+          [verdict]="productService.personalized()!.verdict"
+          [confidence]="productService.personalized()!.confidence"
+          [dataGaps]="productService.personalized()!.dataGaps || []"
+          [reasons]="productService.personalized()!.reasons"
+          [disclaimer]="productService.personalized()!.disclaimer"
+          [hasProfile]="true"
+        />
+      }
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <!-- SECTION 3: INGREDIENTS LIST & CHIPS -->
+        <div class="h-full flex flex-col justify-between manga-box bg-[#FFFDF5] dark:bg-[#261836] overflow-hidden">
+          <div>
+            <div class="bg-[#FF557C] text-[#21162B] border-b-[2.5px] border-[#21162B] px-5 py-4 flex items-center justify-between">
+              <div>
+                <span class="font-mono-data text-[9px] font-bold uppercase tracking-[0.2em] block opacity-85">
+                  LABEL BREAKDOWN
+                </span>
+                <h2 class="font-display text-3xl leading-none tracking-wide">INGREDIENTS</h2>
+              </div>
+              <span class="bg-[#FFE58A] text-[#21162B] border-2 border-[#21162B] shadow-[2px_2px_0_#21162B] px-2.5 py-1 font-mono-data text-[10px] font-bold uppercase -rotate-2">
+                {{ ingredientsList().length }} item(s)
+              </span>
+            </div>
+            <div class="p-5 space-y-4">
+
+            <!-- Ingredients Chips List -->
+            @if (ingredientsList().length === 0) {
+              <div class="border-2 border-dashed border-[#21162B]/35 dark:border-[#FFF5DC]/30 bg-[#FFF5DC] dark:bg-[#191024] p-5 text-center space-y-1">
+                <p class="font-display text-xl tracking-wide text-[#21162B] dark:text-[#FFF5DC]">No ingredient information declared yet.</p>
+                <p class="font-mono-data text-[11px] text-[#5C434B] dark:text-[#C9B7DE]">
+                  Upload a photo of the ingredients panel to verify allergens, additives, and claims.
+                </p>
+              </div>
+            } @else {
+              <div class="flex flex-wrap gap-2 pt-1">
+                @for (ing of ingredientsWithInsights(); track ing.name) {
+                  <app-ingredient-chip
+                    [name]="ing.name"
+                    [type]="ing.type"
+                    [additive]="ing.additive"
+                    [percentage]="ing.percentage"
+                  />
+                }
+              </div>
+            }
+
+            <!-- Cross-contamination May Contain Warnings -->
+            @if (product()?.mayContain && product()!.mayContain!.length > 0) {
+              <div class="pt-3 border-t-2 border-dashed border-[#21162B]/25 dark:border-[#FFF5DC]/20">
+                <h3 class="font-mono-data text-[10px] font-bold uppercase text-[#21162B] dark:text-[#FFE58A] tracking-widest mb-2">
+                  Cross-Contamination &amp; Traces
+                </h3>
+                <div class="flex flex-wrap gap-1.5">
+                  @for (item of product()!.mayContain!; track item) {
+                    <span class="inline-flex items-center gap-1 bg-[#FFE58A] text-[#21162B] border-2 border-[#21162B] shadow-[2px_2px_0_#21162B] px-2.5 py-0.5 font-mono-data text-[11px] font-bold">
+                      ⚡ May contain: {{ item }}
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+          </div>
+
+          <!-- Ingredient Chip Legend -->
+          <div class="px-5 pb-5 pt-3 border-t-2 border-dashed border-[#21162B]/25 dark:border-[#FFF5DC]/20 bg-[#FFF5DC]/60 dark:bg-[#191024]/70">
+            <h4 class="font-mono-data text-[10px] font-bold uppercase text-[#21162B] dark:text-[#FFE58A] tracking-widest mb-2">Legend</h4>
+            <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono-data text-[10px] font-bold text-[#3F2B50] dark:text-[#E4D4F7]">
+              <span class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 border border-[#21162B] bg-[#FF557C]"></span> Declared Allergen
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 border border-[#21162B] bg-[#FFE58A]"></span> Trace / May Contain
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 border border-[#21162B] bg-[#FF873D]"></span> Hidden Sugar
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 border border-[#21162B] bg-[#54DCE0]"></span> Additive (with risk level)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: NUTRITION FACTS TABLE -->
+        <app-nutrition-table [composition]="product()?.composition" />
+      </div>
+
+      <!-- SECTION 5: DIET SUITABILITY TAGS -->
+      <app-diet-tag-list [dietTags]="productService.insights()?.dietTags" />
+
+      <!-- SECTION 6: AI EDUCATIONAL LABEL EDITION (7-CHAPTER INTERACTIVE POP-MAGAZINE EDITION) -->
+      <div class="manga-box-lg bg-[#FFFDF5] dark:bg-[#261836] p-6 sm:p-9 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b-[3px] border-[#21162B] dark:border-[#FFE58A]">
+          <div class="space-y-1.5">
+            <span class="manga-box-sm bg-[#FFE58A] text-[#21162B] px-3 py-0.5 font-mono-data text-[10px] font-bold uppercase tracking-[0.16em] inline-block -rotate-1">
+              7-CHAPTER FOOD SCIENCE EDITION
+            </span>
+            <h2 class="font-display text-4xl sm:text-5xl text-[#21162B] dark:text-[#FFF5DC] leading-none">
+              THE TRUElabel <span class="font-editorial italic text-[#8528E8] dark:text-[#FF557C]">AI report</span>
+            </h2>
+            <p class="font-masthead text-sm text-[#3F2B50] dark:text-[#E4D4F7]">
+              Navigate chapter by chapter to learn how to read and judge this exact food label.
+            </p>
+          </div>
+
+          @if (!productService.report() && !productService.isReportGenerating()) {
+            <button
+              type="button"
+              (click)="onGenerateReport(false)"
+              class="manga-btn bg-[#FF557C] text-[#21162B] px-6 py-2.5 font-display text-2xl tracking-wide uppercase shrink-0"
+            >
+              Generate Label Edition ★
+            </button>
+          } @else if (productService.report()) {
+            <button
+              type="button"
+              (click)="showRegenerateConfirm.set(true)"
+              [disabled]="productService.isReportGenerating()"
+              class="manga-btn bg-[#FFE58A] text-[#21162B] px-4 py-2 font-mono-data text-[10px] font-bold uppercase tracking-wider shrink-0"
+            >
+              Regenerate Edition
+            </button>
+          }
+        </div>
+
+        <!-- Report Generation Progress State -->
+        @if (productService.isReportGenerating()) {
+          <div class="py-12 flex flex-col items-center justify-center gap-3 text-center">
+            <app-spinner size="lg" label="Generating Educational Report..." />
+            <h3 class="text-sm font-bold text-gray-900 dark:text-slate-100">Building your step-by-step label-reading guide...</h3>
+            <p class="text-xs text-gray-500 dark:text-slate-400 max-w-md">
+              Ordering ingredients by weight, decoding every INS/E-number separately, computing nutrition benchmarks, checking claims, and breaking down the NOVA &amp; nutrition scores. This may take up to 30 seconds.
+            </p>
+          </div>
+        }
+
+        <!-- Report Error State -->
+        @if (productService.reportError()) {
+          <div role="alert" class="rounded-xl bg-red-50 dark:bg-red-950/35 p-4 border border-red-200 dark:border-red-900/60 space-y-2">
+            <p class="text-xs font-semibold text-red-800 dark:text-red-300">{{ productService.reportError() }}</p>
+            <button
+              type="button"
+              (click)="onGenerateReport(true)"
+              class="rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white hover:bg-red-700"
+            >
+              Retry Report Generation
+            </button>
+          </div>
+        }
+
+        <!-- Render Loaded AI Report -->
+        @if (productService.report()) {
+          @let rep = productService.report()!;
+          @let detScore = rep.deterministicNutritionScore || rep.nutritionScore;
+          <div class="space-y-10">
+            @if (rep.regenerationThrottled) {
+              <div class="rounded-lg bg-amber-50 dark:bg-amber-950/30 p-3 text-xs text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800/50 flex items-center gap-2">
+                <span>⏱️</span>
+                <span>Report regeneration is limited to once every 10 minutes per product. Showing cached report.</span>
+              </div>
+            }
+
+            <!-- Disclaimer Banner -->
+            <div data-testid="ai-report-disclaimer" class="rounded-xl bg-amber-50/70 dark:bg-amber-950/30 p-2.5 text-center text-xs text-amber-900 dark:text-amber-200 font-medium border border-amber-200 dark:border-amber-800/50">
+              <span class="font-bold">Disclaimer:</span> {{ rep.disclaimer || 'AI-generated, informational only, not medical advice.' }}
+            </div>
+
+            @if (rep.educationalGuide) {
+              <!-- V2 INTERACTIVE 7-CHAPTER BROADSHEET REPORT -->
+              <app-editorial-report-shell
+                [report]="rep"
+                [productName]="product()?.productName || 'Scanned Product'"
+              />
+            } @else {
+              <!-- LEGACY CACHED V1 REPORT FALLBACK WITH UPGRADE CTA -->
+              <div class="rounded-xl border border-primary-300/70 dark:border-primary-700/60 bg-primary-50/50 dark:bg-primary-950/30 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <p class="text-xs font-bold text-primary-900 dark:text-primary-200">
+                    Viewing a previous summary report
+                  </p>
+                  <p class="text-xs text-primary-800 dark:text-primary-300/90">
+                    Regenerate to unlock the full visual label-reading guide with descending ingredient hierarchy, individual additive decoder, nutrition benchmarks, and NOVA spectrum.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  (click)="onGenerateReport(true)"
+                  [disabled]="productService.isReportGenerating()"
+                  class="shrink-0 rounded-lg bg-primary-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-primary-700 disabled:opacity-50"
+                >
+                  Upgrade Report
+                </button>
+              </div>
+
+              <!-- Legacy At-a-Glance Hero -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch bg-gray-50 dark:bg-slate-950/60 p-4 rounded-xl border border-gray-200/70 dark:border-slate-800">
+                <div class="flex h-full flex-col items-center justify-between p-4 bg-white dark:bg-slate-800/90 rounded-xl border border-gray-200 dark:border-slate-700 shadow-2xs w-full text-center">
+                  <span class="text-2xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400 mb-2">
+                    Overall Nutrition Score
+                  </span>
+                  <div class="my-auto">
+                    <app-health-gauge
+                      [score]="detScore?.score ?? rep.healthScore"
+                      [confidence]="detScore?.confidence"
+                      [missingNutrients]="detScore?.missingNutrients"
+                    />
+                  </div>
+                  <p class="mt-3 pt-2 border-t border-gray-100 dark:border-slate-700/60 w-full text-2xs text-gray-500 dark:text-slate-400">
+                    Deterministic Score: {{ detScore?.score ?? '--' }} · AI estimate: {{ rep.healthScore ?? '--' }}
+                  </p>
+                </div>
+
+                <div class="md:col-span-2 flex flex-col gap-3 h-full">
+                  <app-nova-badge [novaClass]="rep.novaClass" [reasoning]="rep.novaReasoning" />
+
+                  @if (rep.transparencySummary) {
+                    <div class="rounded-xl border border-primary-100 dark:border-slate-700 bg-primary-50/50 dark:bg-slate-800/70 p-4 space-y-1">
+                      <h3 class="text-2xs font-bold uppercase text-gray-500 dark:text-slate-400 tracking-wider">
+                        In Plain English
+                      </h3>
+                      <p class="text-sm text-gray-800 dark:text-slate-200 leading-relaxed">
+                        {{ rep.transparencySummary }}
+                      </p>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              @if (rep.redFlags.length > 0) {
+                <div class="space-y-2">
+                  <h3 class="text-xs font-bold uppercase text-red-700 dark:text-red-400 tracking-wider">
+                    Things to Watch Out For
+                  </h3>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    @for (flag of rep.redFlags; track $index) {
+                      <li class="flex items-start gap-2.5 text-xs text-red-900 dark:text-red-200 bg-red-50/60 dark:bg-red-950/35 p-3 rounded-xl border border-red-200 dark:border-red-900/60">
+                        <span class="shrink-0 mt-0.5 text-red-600 dark:text-red-400 font-bold" aria-hidden="true">⚠</span>
+                        <span class="leading-relaxed">{{ flag }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              @if (rep.claimVerdicts.length > 0) {
+                <div class="space-y-3">
+                  <h3 class="text-xs font-bold uppercase text-gray-500 dark:text-slate-400 tracking-wider">
+                    Are the Front-of-Pack Claims True?
+                  </h3>
+                  <div class="grid gap-3" [class]="rep.claimVerdicts.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'">
+                    @for (verdict of rep.claimVerdicts; track verdict.claimText) {
+                      <app-claim-verdict-card [claim]="verdict" />
+                    }
+                  </div>
+                </div>
+              }
+            }
+
+            @if (rep.citations && rep.citations.length > 0) {
+              <div
+                data-testid="ai-report-citations"
+                class="manga-box-sm bg-[#FFF5DC] dark:bg-[#191024] p-4 space-y-2"
+              >
+                <span class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-[#8528E8] dark:text-[#FFE58A] block">
+                  Grounded Sources ({{ rep.citations.length }})
+                </span>
+                <div class="flex flex-wrap gap-2">
+                  @for (cite of rep.citations; track cite.id) {
+                    <span
+                      class="inline-flex items-center gap-1.5 border-2 border-[#21162B] bg-[#FFFDF5] dark:bg-[#261836] px-2.5 py-1 font-mono-data text-[10px] font-bold text-[#21162B] dark:text-[#FFF5DC]"
+                      [title]="cite.snippet || cite.title"
+                    >
+                      <span class="h-2 w-2 border border-[#21162B] shrink-0" [class]="cite.category === 'ADDITIVE' ? 'bg-[#FF557C]' : cite.category === 'ALLERGEN' ? 'bg-[#FF873D]' : 'bg-[#54DCE0]'"></span>
+                      <span>{{ cite.title }}</span>
+                      <span class="opacity-65">({{ cite.source }})</span>
+                      @if (cite.matchType) {
+                        <span
+                          class="border border-[#21162B] px-1 py-0 text-[8px] font-extrabold uppercase tracking-wider text-[#21162B]"
+                          [class]="cite.matchType === 'EXACT' ? 'bg-[#FFE58A]' : cite.matchType === 'VECTOR' ? 'bg-[#B9A5FF]' : 'bg-[#54DCE0]'"
+                        >
+                          {{ cite.matchType }}
+                        </span>
+                      }
+                    </span>
+                  }
+                </div>
+              </div>
+            }
+
+            <div class="flex items-center justify-between text-2xs text-gray-400 dark:text-slate-500 pt-3 border-t border-gray-100 dark:border-slate-800">
+              <span>Report generated: {{ rep.generatedAt | date: 'medium' }}</span>
+              <div class="flex items-center gap-2">
+                @if (rep.reportVersion) {
+                  <span class="rounded bg-primary-100 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300 px-1.5 py-0.5 font-semibold">
+                    Educational Guide v{{ rep.reportVersion }}
+                  </span>
+                }
+                @if (rep.cached) {
+                  <span class="rounded bg-gray-100 dark:bg-slate-800 px-1.5 py-0.5">cached</span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- SECTION 6B: ASK TRUELABEL AI CHAT (SUPPLEMENTARY READER Q&A DESK) -->
+      @if (product()) {
+        <div id="ask-truelabel-desk" class="scroll-mt-20 manga-box-lg bg-[#FFE58A] dark:bg-[#261836] p-6 sm:p-7 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-3 border-b border-stone-200 dark:border-slate-800">
+            <div>
+              <span class="broadsheet-kicker text-stone-500 dark:text-amber-400 block">
+                Supplementary · Reader Q&amp;A Desk
+              </span>
+              <h2 class="font-editorial text-2xl font-bold text-stone-950 dark:text-[#f3efe6]">Ask TrueLabel AI</h2>
+              <p class="font-reading italic text-sm text-stone-600 dark:text-slate-400">
+                Still have a doubt after reading the 7 chapters above? Ask follow-up questions grounded in this label.
+              </p>
+            </div>
+            <span class="self-start sm:self-auto font-mono-data text-[10px] uppercase tracking-wider border border-stone-400 dark:border-slate-600 text-stone-700 dark:text-slate-300 px-2 py-0.5">
+              Label-Grounded
+            </span>
+          </div>
+
+          <!-- Conversation History -->
+          @if (chatMessages().length > 0) {
+            <div class="space-y-3 max-h-96 overflow-y-auto pr-1">
+              @for (msg of chatMessages(); track $index) {
+                <div
+                  class="flex"
+                  [class.justify-end]="msg.role === 'user'"
+                  [class.justify-start]="msg.role === 'assistant'"
+                >
+                  <div
+                    class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-line"
+                    [class]="msg.role === 'user'
+                      ? 'bg-primary-600 text-white rounded-br-xs'
+                      : 'bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-slate-200 border border-gray-200 dark:border-slate-700 rounded-bl-xs'"
+                  >
+                    {{ msg.content }}
+                  </div>
+                </div>
+                @if (msg.role === 'assistant' && msg.citations && msg.citations.length > 0) {
+                  <div class="flex flex-wrap gap-1.5 pl-1 pt-1">
+                    <span class="text-3xs font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 self-center">
+                      Sources:
+                    </span>
+                    @for (cite of msg.citations; track cite.id) {
+                      <span
+                        class="inline-flex items-center rounded border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 px-1.5 py-0.5 text-3xs text-gray-600 dark:text-slate-300"
+                        [title]="cite.snippet || cite.title"
+                      >
+                        {{ cite.title }} ({{ cite.source }})
+                        @if (cite.matchType) {
+                          <span class="ml-1 font-mono-data text-[8px] font-bold uppercase opacity-75">[{{ cite.matchType }}]</span>
+                        }
+                      </span>
+                    }
+                  </div>
+                }
+              }
+
+              @if (isChatSending()) {
+                <div class="flex justify-start">
+                  <div class="inline-flex items-center gap-2 rounded-2xl rounded-bl-xs bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-4 py-2.5 text-xs text-gray-600 dark:text-slate-300">
+                    <app-spinner size="sm" label="Thinking..." />
+                    <span>Reading the label details...</span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- Quick Starter / Follow-up Chips -->
+          <div class="flex flex-wrap gap-2">
+            @for (q of suggestedQuestions(); track q) {
+              <button
+                type="button"
+                (click)="sendChatMessage(q)"
+                [disabled]="isChatSending()"
+                class="rounded-full border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/70 px-3 py-1.5 text-xs font-medium text-gray-700 dark:text-slate-300 hover:border-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors disabled:opacity-50"
+              >
+                {{ q }}
+              </button>
+            }
+          </div>
+
+          @if (chatError()) {
+            <div role="alert" class="rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 p-3 text-xs text-red-800 dark:text-red-300">
+              {{ chatError() }}
+            </div>
+          }
+
+          <!-- Chat Input Bar -->
+          <div class="flex gap-2">
+            <label for="productChatInput" class="sr-only">Ask a question about this product</label>
+            <input
+              id="productChatInput"
+              type="text"
+              [value]="chatInput()"
+              (input)="chatInput.set($any($event.target).value)"
+              (keydown)="onChatKeydown($event)"
+              [disabled]="isChatSending()"
+              placeholder="Ask anything — e.g. 'Is coconut sugar better than white sugar here?'"
+              class="flex-1 rounded-xl border border-gray-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-gray-900 dark:text-slate-100 placeholder-gray-400 dark:placeholder-slate-500 focus:border-primary-500 focus:outline-hidden focus:ring-1 focus:ring-primary-500"
+            />
+            <button
+              type="button"
+              (click)="sendChatMessage()"
+              [disabled]="isChatSending() || !chatInput().trim()"
+              class="inline-flex items-center justify-center rounded-xl bg-primary-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-primary-700 disabled:opacity-50 focus-visible:outline focus-visible:outline-2"
+            >
+              Ask AI
+            </button>
+          </div>
+          <p class="text-2xs text-gray-400 dark:text-slate-500">
+            Informational only, not medical advice. Answers are based strictly on declared product data.
+          </p>
+        </div>
+      }
+
+      <!-- SECTION 8: ADMIN-ONLY PRODUCT EDIT FORM -->
+      @if (isAdmin() && product()) {
+        <div class="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-purple-200 border-2 border-purple-200 space-y-6">
+          <div class="border-b border-purple-100 pb-3">
+            <h2 class="text-lg font-bold text-purple-950 flex items-center gap-2">
+              <span>🛠️</span>
+              <span>Edit Product Metadata (Administrator)</span>
+            </h2>
+            <p class="text-xs text-amber-700 mt-1 font-semibold">
+              ⚠️ Warning: Saving changes to this product will invalidate and delete any existing AI report.
+            </p>
+          </div>
+
+          <form [formGroup]="editForm" (ngSubmit)="onSaveAdminEdit()" class="space-y-6" novalidate>
+            <!-- Product Name -->
+            <div>
+              <label for="editProductName" class="block text-xs font-bold text-gray-700">Product Name</label>
+              <input
+                id="editProductName"
+                type="text"
+                formControlName="productName"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm shadow-xs focus:border-primary-500 focus:outline-hidden focus:ring-1 focus:ring-primary-500"
+              />
+              @if (editForm.controls.productName.invalid && editForm.controls.productName.touched) {
+                <p class="mt-1 text-xs text-red-600">Product name must be between 1 and 255 characters.</p>
+              }
+            </div>
+
+            <!-- Category -->
+            <div>
+              <label for="editCategory" class="block text-xs font-bold text-gray-700">Category</label>
+              <input
+                id="editCategory"
+                type="text"
+                formControlName="category"
+                placeholder="e.g. breakfast cereal, granola"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm shadow-xs focus:border-primary-500 focus:outline-hidden focus:ring-1 focus:ring-primary-500"
+              />
+            </div>
+
+            <!-- Ingredients Editor (Add / Remove / Move) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-700">Ingredients</span>
+                <button
+                  type="button"
+                  (click)="addIngredientRow()"
+                  class="rounded bg-purple-50 px-2.5 py-1 text-xs font-semibold text-purple-700 hover:bg-purple-100"
+                >
+                  + Add Ingredient
+                </button>
+              </div>
+
+              @if (editForm.controls.ingredients.hasError('percentageSumExceeded')) {
+                <p class="text-xs text-red-600 font-semibold" role="alert">
+                  {{ editForm.controls.ingredients.getError('percentageSumExceeded') }}
+                </p>
+              }
+
+              <div formArrayName="ingredients" class="space-y-2">
+                @for (ingCtrl of ingredientsFormArray.controls; track $index; let idx = $index) {
+                  <div [formGroupName]="idx" class="flex items-center gap-2 bg-gray-50 p-2 rounded-lg text-xs">
+                    <input
+                      type="text"
+                      formControlName="name"
+                      placeholder="Ingredient name"
+                      class="flex-1 rounded border border-gray-300 px-2 py-1 text-xs bg-white"
+                    />
+                    <input
+                      type="number"
+                      formControlName="percentage"
+                      placeholder="%"
+                      class="w-16 rounded border border-gray-300 px-2 py-1 text-xs bg-white"
+                    />
+                    <button
+                      type="button"
+                      (click)="moveIngredient(idx, -1)"
+                      [disabled]="idx === 0"
+                      class="px-1.5 py-1 text-gray-600 hover:text-black disabled:opacity-30"
+                      title="Move up"
+                    >
+                      ▲
+                    </button>
+                    <button
+                      type="button"
+                      (click)="moveIngredient(idx, 1)"
+                      [disabled]="idx === ingredientsFormArray.length - 1"
+                      class="px-1.5 py-1 text-gray-600 hover:text-black disabled:opacity-30"
+                      title="Move down"
+                    >
+                      ▼
+                    </button>
+                    <button
+                      type="button"
+                      (click)="removeIngredientRow(idx)"
+                      class="px-2 py-1 text-red-600 hover:text-red-800 font-bold"
+                      title="Remove"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Marketing Claims Editor -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-gray-700">Marketing Claims</span>
+                <button
+                  type="button"
+                  (click)="addClaimRow()"
+                  class="rounded bg-purple-50 px-2.5 py-1 text-xs font-semibold text-purple-700 hover:bg-purple-100"
+                >
+                  + Add Claim
+                </button>
+              </div>
+
+              <div formArrayName="claims" class="space-y-2">
+                @for (claimCtrl of claimsFormArray.controls; track $index; let idx = $index) {
+                  <div [formGroupName]="idx" class="flex items-center gap-2 bg-gray-50 p-2 rounded-lg text-xs">
+                    <input
+                      type="text"
+                      formControlName="text"
+                      placeholder="Claim text (e.g. High in Protein)"
+                      class="flex-1 rounded border border-gray-300 px-2 py-1 text-xs bg-white"
+                    />
+                    <select
+                      formControlName="category"
+                      class="rounded border border-gray-300 px-2 py-1 text-xs bg-white"
+                    >
+                      @for (cat of claimCategories; track cat) {
+                        <option [value]="cat">{{ cat }}</option>
+                      }
+                    </select>
+                    <button
+                      type="button"
+                      (click)="removeClaimRow(idx)"
+                      class="px-2 py-1 text-red-600 hover:text-red-800 font-bold"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Nutritional Composition Form Group -->
+            <div formGroupName="composition" class="space-y-3 pt-2 border-t border-gray-200">
+              <span class="text-xs font-bold text-gray-700 block">Nutritional Values (Composition)</span>
+
+              @if (editForm.controls.composition.hasError('addedSugarExceedsTotal')) {
+                <p class="text-xs text-red-600 font-semibold" role="alert">
+                  Added sugar cannot exceed total sugar.
+                </p>
+              }
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                <div>
+                  <label for="editServingSize" class="block text-2xs text-gray-600">Serving Size</label>
+                  <input id="editServingSize" type="text" formControlName="servingSize" placeholder="e.g. 30g" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editEnergyKcal" class="block text-2xs text-gray-600">Energy (kcal)</label>
+                  <input id="editEnergyKcal" type="number" formControlName="energyKcal" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editTotalFatG" class="block text-2xs text-gray-600">Total Fat (g)</label>
+                  <input id="editTotalFatG" type="number" formControlName="totalFatG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editSaturatedFatG" class="block text-2xs text-gray-600">Saturated Fat (g)</label>
+                  <input id="editSaturatedFatG" type="number" formControlName="saturatedFatG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editTransFatG" class="block text-2xs text-gray-600">Trans Fat (g)</label>
+                  <input id="editTransFatG" type="number" formControlName="transFatG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editCarbohydratesG" class="block text-2xs text-gray-600">Carbohydrates (g)</label>
+                  <input id="editCarbohydratesG" type="number" formControlName="carbohydratesG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editTotalSugarG" class="block text-2xs text-gray-600">Total Sugar (g)</label>
+                  <input id="editTotalSugarG" type="number" formControlName="totalSugarG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editAddedSugarG" class="block text-2xs text-gray-600">Added Sugar (g)</label>
+                  <input id="editAddedSugarG" type="number" formControlName="addedSugarG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editFibreG" class="block text-2xs text-gray-600">Dietary Fibre (g)</label>
+                  <input id="editFibreG" type="number" formControlName="fibreG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editProteinG" class="block text-2xs text-gray-600">Protein (g)</label>
+                  <input id="editProteinG" type="number" formControlName="proteinG" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+                <div>
+                  <label for="editSodiumMg" class="block text-2xs text-gray-600">Sodium (mg)</label>
+                  <input id="editSodiumMg" type="number" formControlName="sodiumMg" class="mt-0.5 w-full rounded border px-2 py-1" />
+                </div>
+              </div>
+            </div>
+
+            @if (adminEditServerError()) {
+              <div role="alert" class="rounded-lg bg-red-50 p-3 text-xs text-red-700">
+                {{ adminEditServerError() }}
+              </div>
+            }
+
+            <div class="flex justify-end gap-3 pt-2">
+              <button
+                type="submit"
+                [disabled]="editForm.invalid || isSavingEdit()"
+                class="rounded-lg bg-purple-700 px-5 py-2 text-xs font-semibold text-white shadow-xs hover:bg-purple-800 disabled:opacity-50"
+              >
+                @if (isSavingEdit()) {
+                  <span>Saving Changes...</span>
+                } @else {
+                  <span>Save Changes</span>
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- Confirm Dialogs -->
+      @if (showRegenerateConfirm()) {
+        <app-confirm-dialog
+          title="Regenerate AI Report"
+          message="Forcing AI re-generation will make a new Gemini request and overwrite the current transparency report. Continue?"
+          confirmText="Regenerate"
+          (confirmed)="onConfirmRegenerate()"
+          (cancelled)="showRegenerateConfirm.set(false)"
+        />
+      }
+
+      @if (showDeleteConfirm()) {
+        <app-confirm-dialog
+          title="Delete Food Product"
+          message="Are you sure you want to permanently delete this product and all associated AI reports and user scans?"
+          confirmText="Delete Product"
+          (confirmed)="onConfirmDelete()"
+          (cancelled)="showDeleteConfirm.set(false)"
+        />
+      }
+    </div>

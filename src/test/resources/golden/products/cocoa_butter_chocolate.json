@@ -1,0 +1,27 @@
+{
+  "productName": "70% Dark Chocolate with Cocoa Butter",
+  "category": "chocolate",
+  "ingredients": [
+    { "name": "Cocoa Mass", "percentage": 50.0 },
+    { "name": "Sugar", "percentage": 30.0 },
+    { "name": "Cocoa Butter", "percentage": 19.5 },
+    { "name": "Vanilla Extract", "percentage": 0.5 }
+  ],
+  "claims": [],
+  "declaredAllergens": [],
+  "mayContain": ["Milk"],
+  "composition": {
+    "servingSize": "40g",
+    "servingsPerPackage": 2.5,
+    "energyKcal": 560.0,
+    "proteinG": 7.0,
+    "carbohydratesG": 48.0,
+    "totalSugarG": 28.0,
+    "addedSugarG": 28.0,
+    "totalFatG": 38.0,
+    "saturatedFatG": 22.0,
+    "transFatG": 0.0,
+    "fibreG": 9.0,
+    "sodiumMg": 15.0
+  }
+}

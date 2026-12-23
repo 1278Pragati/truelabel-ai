@@ -1,0 +1,93 @@
+{
+  "E120": {
+    "allergen": null,
+    "nonVegan": true,
+    "nonVegetarian": true
+  },
+  "E322": {
+    "allergen": "Soybeans",
+    "unlessContains": "sunflower",
+    "nonVegan": false,
+    "nonVegetarian": false
+  },
+  "E441": {
+    "allergen": null,
+    "nonVegan": true,
+    "nonVegetarian": true
+  },
+  "E471": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E472a": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E472b": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E472c": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E472e": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E481": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E482": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E542": {
+    "allergen": null,
+    "nonVegan": true,
+    "nonVegetarian": true
+  },
+  "E627": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E631": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E901": {
+    "allergen": null,
+    "nonVegan": true,
+    "nonVegetarian": false
+  },
+  "E904": {
+    "allergen": null,
+    "nonVegan": true,
+    "nonVegetarian": false
+  },
+  "E920": {
+    "allergen": null,
+    "nonVegan": "MAYBE",
+    "nonVegetarian": "MAYBE"
+  },
+  "E966": {
+    "allergen": "Milk",
+    "nonVegan": true,
+    "nonVegetarian": false
+  },
+  "E1105": {
+    "allergen": "Eggs",
+    "nonVegan": true,
+    "nonVegetarian": false
+  }
+}

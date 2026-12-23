@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+.git/
+.gitignore
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.DS_Store?
+._*
+__MACOSX/
+Thumbs.db
+npm-debug.log*
+yarn-error.log*

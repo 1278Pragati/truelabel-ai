@@ -1,0 +1,182 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ─────────────────────────────────────────────────────────────
+  # Backend: compile, unit tests (surefire), integration tests
+  # (failsafe + Testcontainers PostgreSQL), and JaCoCo report
+  # ─────────────────────────────────────────────────────────────
+  backend:
+    name: Backend – Test & Verify
+    runs-on: ubuntu-latest
+
+    # Testcontainers needs the Docker socket; ubuntu-latest runners
+    # ship with Docker out of the box.
+    services:
+      # Keep a lightweight local Postgres available as a fallback in
+      # case the DynamicPropertySource in BaseIT cannot reach a container.
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: truelabel_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      # Passed through to BaseIT's @DynamicPropertySource so both the
+      # Testcontainers path and the local-Postgres fallback work.
+      DB_URL: jdbc:postgresql://localhost:5432/truelabel_test_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      GEMINI_API_KEY: ci-stub-key
+      JWT_SECRET: ci-stub-secret-must-be-at-least-32-characters-long!
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+          cache: maven
+
+      # Run the full Maven verify lifecycle:
+      #   surefire  → unit tests  (*Test.java)  – fast, no Docker
+      #   failsafe  → IT tests    (*IT.java)    – real DB via Testcontainers
+      #   jacoco    → coverage report
+      - name: Build, Unit Test & Integration Test
+        run: ./mvnw --batch-mode verify
+          -Dapp.rate-limit.enabled=false
+          -Dgemini.retry.base-ms=1
+          -Dspring.jpa.show-sql=false
+
+      # Dedicated regression suite locking in safety matrix, authorization,
+      # input abuse, error contracts, and rate limiting
+      - name: Security & Safety Regression Suite
+        run: ./mvnw --batch-mode test -Dtest="*RegressionTest"
+          -Dgemini.retry.base-ms=1
+
+      - name: Dependency Check (OWASP)
+        run: ./mvnw --batch-mode org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=8 -Dformats=HTML,JSON
+
+      # ── Surefire (unit tests) ──────────────────────────────────
+      - name: Upload Surefire Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          retention-days: 14
+
+      # ── Failsafe (integration tests) ─────────────────────────
+      - name: Upload Failsafe Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failsafe-reports
+          path: target/failsafe-reports/
+          retention-days: 14
+
+      # ── JaCoCo coverage report ────────────────────────────────
+      - name: Upload JaCoCo HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: target/site/jacoco/
+          retention-days: 14
+
+  # ─────────────────────────────────────────────────────────────
+  # Frontend: lint, typecheck, unit tests, and production build
+  # ─────────────────────────────────────────────────────────────
+  frontend:
+    name: Frontend – Lint, Test & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Dependency Audit (npm audit)
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Typecheck
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Unit Tests
+        working-directory: frontend
+        run: npm test -- --watch=false
+
+      - name: Production Build
+        working-directory: frontend
+        run: npm run build
+
+  # ─────────────────────────────────────────────────────────────
+  # Docker: build backend & frontend images to catch Dockerfile regressions.
+  # The images are NOT pushed (no registry credentials required).
+  # ─────────────────────────────────────────────────────────────
+  docker:
+    name: Docker – Build Images
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Backend Docker Image (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: truelabel-ai:ci-${{ github.sha }}
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,mode=max,scope=backend
+
+      - name: Build Frontend Docker Image (no push)
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          file: ./frontend/Dockerfile
+          push: false
+          tags: truelabel-web:ci-${{ github.sha }}
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,mode=max,scope=frontend

@@ -1,0 +1,398 @@
+    <!-- =========================================================
+         TRUElabel — MAGAZINE COVER PHOTO SUBMISSION DESK
+         ========================================================= -->
+    <div class="w-full overflow-hidden">
+      <!-- SECTION 1: FULL-BLEED CREAM × ELECTRIC PURPLE COVER SPREAD -->
+      <section class="relative border-b-[3px] border-[#21162B] bg-[#FFF5DC] dark:bg-[#191024]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-14 relative">
+          <!-- Vertical Magazine Spine Marker (Desktop) -->
+          <div class="hidden xl:flex flex-col items-center gap-3 absolute left-2 top-12 select-none" aria-hidden="true">
+            <span class="vertical-issue-label font-mono-data text-[10px] font-bold uppercase text-[#8528E8] dark:text-[#54DCE0]">
+              ISSUE NO. 01 // PHOTO DESK
+            </span>
+            <span class="w-0.5 h-16 bg-[#21162B] dark:bg-[#FFE58A]"></span>
+          </div>
+
+          <!-- Decorative floating sparkles -->
+          <div class="pointer-events-none absolute right-6 top-6 w-12 h-12 animate-float-sticker hidden sm:block">
+            <app-sparkle-doodle color="#FFE58A" />
+          </div>
+          <div class="pointer-events-none absolute left-[44%] top-8 w-8 h-8 -rotate-12 hidden lg:block">
+            <app-sparkle-doodle color="#54DCE0" />
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- LEFT: Oversized Pop-Magazine Cover Headline + Mascot -->
+            <div class="lg:col-span-5 space-y-6 relative z-10">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="manga-box-sm bg-[#8528E8] text-[#FFF5DC] px-3 py-1 font-mono-data text-[10px] font-bold uppercase tracking-[0.18em] -rotate-1 inline-block">
+                  VOL. 01 · 2026
+                </span>
+                <span class="manga-box-sm bg-[#FF557C] text-[#21162B] px-3 py-1 font-mono-data text-[10px] font-bold uppercase tracking-[0.18em] rotate-2 inline-block">
+                  FOOD SCIENCE ZINE
+                </span>
+              </div>
+
+              <!-- Dramatic Oversized Mixed Typography Headline -->
+              <h1 class="leading-[0.88] select-none">
+                <span class="block font-display text-6xl sm:text-7xl xl:text-[88px] text-[#21162B] dark:text-[#FFF5DC]">
+                  WHAT'S
+                </span>
+                <span class="block font-display text-6xl sm:text-7xl xl:text-[92px] text-outline-ink -my-1">
+                  REALLY
+                </span>
+                <span class="flex flex-wrap items-baseline gap-x-3">
+                  <span class="font-display text-6xl sm:text-7xl xl:text-[84px] text-[#8528E8] dark:text-[#B9A5FF]">
+                    IN YOUR
+                  </span>
+                  <span class="font-editorial italic font-black text-5xl sm:text-6xl xl:text-[72px] text-[#FF557C] underline decoration-[#FFE58A] decoration-[6px] underline-offset-4">
+                    food?
+                  </span>
+                </span>
+              </h1>
+
+              <p class="font-masthead text-base sm:text-lg font-medium text-[#3F2B50] dark:text-[#F0E3FF] max-w-md leading-snug">
+                Snap your snack label and turn tiny fine print into a bold, 7-chapter food breakdown — zero boring spreadsheets.
+              </p>
+
+              <!-- Mascot + Comic Speech Bubble Duo -->
+              <div class="flex items-center gap-4 pt-2">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 sticker-pop">
+                  <app-mascot-snack bgColor="#FFE58A" label="TRUElabel snack detective mascot" />
+                </div>
+                <div class="speech-bubble px-4 py-3 -rotate-1 max-w-[230px]">
+                  <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-[#8528E8] mb-0.5">
+                    Label-Kun says:
+                  </p>
+                  <p class="font-masthead text-sm font-bold leading-tight text-[#21162B]">
+                    Drop front, ingredients &amp; nutrition shots!
+                  </p>
+                </div>
+              </div>
+
+              <!-- 3 Visual Shot Indicators -->
+              <div class="grid grid-cols-3 gap-2.5 pt-2 max-w-md">
+                <div class="manga-box-sm bg-[#FFE58A] text-[#21162B] px-2.5 py-2 -rotate-1">
+                  <span class="font-mono-data text-[9px] font-bold block opacity-75">SHOT 01</span>
+                  <span class="font-masthead text-xs font-extrabold uppercase">Front Pack</span>
+                </div>
+                <div class="manga-box-sm bg-[#54DCE0] text-[#21162B] px-2.5 py-2 rotate-1">
+                  <span class="font-mono-data text-[9px] font-bold block opacity-75">SHOT 02</span>
+                  <span class="font-masthead text-xs font-extrabold uppercase">Ingredients</span>
+                </div>
+                <div class="manga-box-sm bg-[#B9A5FF] text-[#21162B] px-2.5 py-2 -rotate-1">
+                  <span class="font-mono-data text-[9px] font-bold block opacity-75">SHOT 03</span>
+                  <span class="font-masthead text-xs font-extrabold uppercase">Nutrition</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Creatively Framed Scrapbook Photo-Upload Desk -->
+            <div class="lg:col-span-7 relative" role="region" aria-label="Upload label photos">
+              <!-- Magazine Sticker Upload Counter -->
+              <div class="absolute -top-4 -right-2 sm:-right-4 z-20 manga-box bg-[#FF557C] text-[#FFF5DC] px-4 py-2 rotate-3 sticker-pop">
+                <span class="font-mono-data text-[9px] uppercase tracking-widest block leading-none">
+                  PHOTOS
+                </span>
+                <span class="font-display text-3xl leading-none tracking-wide">
+                  {{ selectedPhotos().length }} / {{ maxPhotos }}
+                </span>
+              </div>
+
+              @if (targetProductId()) {
+                <div class="mb-4 manga-box bg-[#54DCE0] text-[#21162B] p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-masthead font-bold">
+                    ★ Adding extra label photos for:
+                    <strong class="underline">{{ targetProductName() || ('Product #' + targetProductId()) }}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    (click)="targetProductId.set(null); targetProductName.set(null)"
+                    class="manga-box-sm bg-[#FFF5DC] px-2.5 py-1 font-mono-data text-[10px] font-bold uppercase"
+                  >
+                    Create New Instead
+                  </button>
+                </div>
+              }
+
+              <!-- Washi-Taped Polaroid Contact Sheet Frame -->
+              <div class="relative halftone-purple p-4 sm:p-6 manga-box-lg">
+                <span class="hidden sm:inline-block absolute -left-3 top-1/2 -translate-y-1/2 bg-[#FFE58A] text-[#21162B] border-2 border-[#21162B] px-1.5 py-2 vertical-issue-label font-mono-data text-[9px] font-bold uppercase z-10">
+                  DROP ZONE
+                </span>
+
+                <div
+                  (dragover)="onDragOver($event)"
+                  (dragleave)="onDragLeave($event)"
+                  (drop)="onFileDrop($event)"
+                  class="washi-tape relative bg-[#FFFDF5] dark:bg-[#261836] border-[3px] border-dashed border-[#21162B] dark:border-[#FFE58A] p-6 sm:p-10 text-center transition-all flex flex-col items-center justify-center min-h-[340px]"
+                  [class.bg-[#FFE58A]]="isDragging()"
+                  [class.scale-[1.01]]="isDragging()"
+                >
+                  <!-- Hidden screen-reader accessible heading text preserved -->
+                  <span class="sr-only">Scan Label Photos</span>
+
+                  @if (selectedPhotos().length > 0 || selectedImagePreview()) {
+                    <div class="w-full space-y-5">
+                      @if (selectedPhotos().length > 0) {
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                          @for (photo of selectedPhotos(); track photo.id; let idx = $index) {
+                            <div class="relative group bg-[#FFF5DC] dark:bg-[#191024] border-2 border-[#21162B] dark:border-[#B9A5FF] shadow-[3px_3px_0_#21162B] p-2 text-left transition-transform hover:-rotate-1">
+                              <span class="absolute -top-2.5 -left-2 bg-[#FFE58A] border-2 border-[#21162B] px-1.5 py-0 font-mono-data text-[9px] font-bold text-[#21162B] z-10">
+                                #0{{ idx + 1 }}
+                              </span>
+                              <img
+                                [src]="photo.previewUrl"
+                                [alt]="'Label photo ' + (idx + 1)"
+                                class="h-32 w-full object-cover border border-[#21162B]"
+                              />
+                              <div class="mt-2 flex items-center justify-between gap-1 text-2xs text-[#21162B] dark:text-[#FFF5DC]">
+                                <span class="truncate font-bold">{{ photo.fileName }}</span>
+                                <span class="shrink-0 font-mono-data text-[#8528E8] dark:text-[#54DCE0]">{{ photo.sizeLabel }}</span>
+                              </div>
+                              <button
+                                type="button"
+                                (click)="removePhoto(photo.id)"
+                                [disabled]="isUploading()"
+                                aria-label="Remove photo"
+                                class="absolute top-1.5 right-1.5 h-6 w-6 bg-[#FF557C] border-2 border-[#21162B] text-[#21162B] text-xs font-black flex items-center justify-center hover:bg-[#21162B] hover:text-[#FFE58A] transition-colors"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          }
+                          @if (selectedPhotos().length < maxPhotos) {
+                            <button
+                              type="button"
+                              (click)="triggerFileInput()"
+                              [disabled]="isUploading()"
+                              class="flex flex-col items-center justify-center gap-1.5 bg-[#FFE58A]/50 dark:bg-[#332147] border-2 border-dashed border-[#21162B] dark:border-[#FFE58A] p-4 text-xs font-bold text-[#21162B] dark:text-[#FFE58A] hover:bg-[#FFE58A] hover:text-[#21162B] min-h-40 transition-colors"
+                            >
+                              <span class="font-display text-4xl leading-none">+</span>
+                              <span class="font-mono-data text-[10px] uppercase">Add Shot</span>
+                            </button>
+                          }
+                        </div>
+                      } @else {
+                        <div class="space-y-4 max-w-sm mx-auto">
+                          <img
+                            [src]="selectedImagePreview()"
+                            alt="Food label preview"
+                            class="max-h-60 mx-auto object-contain border-[3px] border-[#21162B] shadow-[5px_5px_0_#FF557C]"
+                          />
+                          <div class="text-xs text-[#21162B] dark:text-[#FFF5DC] font-mono-data">
+                            <span class="font-bold">{{ selectedFileName() }}</span>
+                            @if (compressedSize()) {
+                              <span class="ml-2 bg-[#FFE58A] text-[#21162B] px-1.5 py-0.5 font-bold">{{ compressedSize() }}</span>
+                            }
+                          </div>
+                        </div>
+                      }
+
+                      <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                        @if (selectedPhotos().length < maxPhotos) {
+                          <button
+                            type="button"
+                            (click)="triggerFileInput()"
+                            [disabled]="isUploading()"
+                            class="manga-btn bg-[#54DCE0] text-[#21162B] px-4 py-1.5 font-mono-data text-[11px] font-bold uppercase"
+                          >
+                            + Add Photos
+                          </button>
+                          <button
+                            type="button"
+                            (click)="triggerCameraCapture()"
+                            [disabled]="isUploading()"
+                            class="manga-btn bg-[#FFE58A] text-[#21162B] px-4 py-1.5 font-mono-data text-[11px] font-bold uppercase"
+                          >
+                            📷 Take Another
+                          </button>
+                        }
+                        <button
+                          type="button"
+                          (click)="clearSelectedImage()"
+                          [disabled]="isUploading()"
+                          class="manga-btn bg-[#FFF5DC] text-[#FF557C] px-4 py-1.5 font-mono-data text-[11px] font-bold uppercase"
+                        >
+                          Clear All
+                        </button>
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="space-y-4 py-3">
+                      <div class="mx-auto flex h-16 w-16 items-center justify-center bg-[#FFE58A] border-[3px] border-[#21162B] shadow-[4px_4px_0_#FF557C] -rotate-3 text-3xl">
+                        <span aria-hidden="true">📸</span>
+                      </div>
+                      <div class="space-y-1.5">
+                        <h2 class="font-display text-4xl sm:text-5xl text-[#21162B] dark:text-[#FFF5DC] tracking-wide leading-none">
+                          DROP YOUR LABEL SHOTS
+                        </h2>
+                        <p class="font-editorial italic text-sm sm:text-base text-[#5c434b] dark:text-[#E9D9CF]">
+                          Upload up to {{ maxPhotos }} crisp photos · JPEG, PNG or WebP (max 10MB each)
+                        </p>
+                      </div>
+
+                      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button
+                          type="button"
+                          (click)="triggerFileInput()"
+                          class="manga-btn bg-[#FF557C] text-[#21162B] px-7 py-3 font-masthead text-sm font-extrabold uppercase tracking-wider"
+                        >
+                          Browse Gallery →
+                        </button>
+                        <button
+                          type="button"
+                          (click)="triggerCameraCapture()"
+                          class="manga-btn bg-[#FFE58A] text-[#21162B] px-6 py-3 font-masthead text-sm font-extrabold uppercase tracking-wider"
+                        >
+                          📷 Take Photo
+                        </button>
+                      </div>
+                    </div>
+                  }
+
+                  <!-- Hidden File Inputs -->
+                  <input
+                    #fileInput
+                    type="file"
+                    multiple
+                    accept="image/jpeg,image/png,image/webp"
+                    class="hidden"
+                    (change)="onFileSelected($event)"
+                  />
+                  <input
+                    #cameraInput
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    capture="environment"
+                    class="hidden"
+                    (change)="onFileSelected($event)"
+                  />
+                </div>
+              </div>
+
+              <!-- Upload Progress Bar (Comic Power Meter) -->
+              @if (isUploading()) {
+                <div class="mt-5 manga-box bg-[#FFFDF5] dark:bg-[#261836] p-5 space-y-3">
+                  <div class="flex items-center justify-between font-mono-data text-xs font-bold uppercase text-[#21162B] dark:text-[#FFE58A]">
+                    <span>{{ uploadStageText() }}</span>
+                    <span class="bg-[#8528E8] text-[#FFF5DC] px-2 py-0.5">{{ uploadProgress() }}%</span>
+                  </div>
+                  <div class="h-4 w-full border-2 border-[#21162B] bg-[#FFF5DC] overflow-hidden">
+                    <div
+                      class="h-full bg-[#FF557C] transition-all duration-300"
+                      [style.width.%]="uploadProgress()"
+                    ></div>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-[#21162B] dark:text-[#FFF5DC]">
+                    <span class="flex items-center gap-2 font-medium">
+                      <app-spinner size="sm" label="Processing..." />
+                      Reading the label... up to 30 seconds!
+                    </span>
+                    <button
+                      type="button"
+                      (click)="cancelUpload()"
+                      class="font-mono-data font-bold uppercase text-[#FF557C] underline"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              }
+
+              <!-- Error Banner -->
+              @if (uploadError()) {
+                <div role="alert" class="mt-5 manga-box bg-[#FF557C] text-[#21162B] p-4 space-y-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="font-display text-2xl leading-none">!</span>
+                    <div class="flex-1 text-xs font-bold leading-relaxed">
+                      {{ uploadError() }}
+                    </div>
+                  </div>
+
+                  @if (retryCountdown() > 0) {
+                    <p class="font-mono-data text-xs font-bold bg-[#21162B] text-[#FFE58A] inline-block px-2.5 py-1">
+                      Rate limit active. Retry in {{ retryCountdown() }}s
+                    </p>
+                  }
+
+                  @if (canRetryUpload()) {
+                    <div>
+                      <button
+                        type="button"
+                        (click)="startImageUpload()"
+                        [disabled]="retryCountdown() > 0"
+                        class="manga-btn bg-[#FFE58A] text-[#21162B] px-5 py-1.5 font-mono-data text-xs font-bold uppercase disabled:opacity-50"
+                      >
+                        Retry Upload
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+
+              <!-- Bold Primary Analyze CTA -->
+              @if ((selectedPhotos().length > 0 || selectedImageBlob()) && !isUploading()) {
+                <button
+                  type="button"
+                  (click)="startImageUpload()"
+                  class="mt-5 w-full manga-btn bg-[#FF873D] text-[#21162B] py-4 font-display text-3xl tracking-wider uppercase"
+                >
+                  @if (targetProductId()) {
+                    MERGE {{ selectedPhotos().length || 1 }} PHOTO(S) INTO PRODUCT ★
+                  } @else if (selectedPhotos().length > 1) {
+                    ANALYZE {{ selectedPhotos().length }} LABEL PHOTOS TOGETHER ★
+                  } @else {
+                    ANALYZE LABEL PHOTO ★
+                  }
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: COLOR-BLOCKED EDITORIAL FEATURE STRIP -->
+      <section class="border-b-[3px] border-[#21162B]">
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y-[3px] md:divide-y-0 md:divide-x-[3px] divide-[#21162B]">
+          <!-- Block 1: Electric Purple -->
+          <div class="halftone-purple text-[#FFF5DC] p-8 sm:p-10 space-y-3">
+            <span class="inline-block bg-[#FFE58A] text-[#21162B] border-2 border-[#21162B] px-2.5 py-0.5 font-mono-data text-[10px] font-bold uppercase -rotate-2">
+              FEATURE 01
+            </span>
+            <h3 class="font-display text-4xl sm:text-5xl leading-none tracking-wide">
+              HIDDEN SUGAR RADAR
+            </h3>
+            <p class="font-masthead text-sm text-[#FFF5DC]/95 max-w-xs leading-relaxed">
+              We spot disguised sweeteners, INS/E-number codes, allergens &amp; trace warnings buried inside tiny ingredient lists.
+            </p>
+          </div>
+
+          <!-- Block 2: Hot Pink -->
+          <div class="halftone-pink text-[#21162B] p-8 sm:p-10 space-y-3">
+            <span class="inline-block bg-[#FFF5DC] text-[#21162B] border-2 border-[#21162B] px-2.5 py-0.5 font-mono-data text-[10px] font-bold uppercase rotate-2">
+              FEATURE 02
+            </span>
+            <h3 class="font-display text-4xl sm:text-5xl leading-none tracking-wide">
+              CLAIMS FACT-CHECKED
+            </h3>
+            <p class="font-masthead text-sm text-[#21162B]/90 max-w-xs leading-relaxed">
+              Grounded by RAG against FSSAI, Codex, WHO, EFSA &amp; JECFA references — with guardrails and real citations.
+            </p>
+          </div>
+
+          <!-- Block 3: Butter Yellow -->
+          <div class="halftone-yellow text-[#21162B] p-8 sm:p-10 space-y-3">
+            <span class="inline-block bg-[#54DCE0] text-[#21162B] border-2 border-[#21162B] px-2.5 py-0.5 font-mono-data text-[10px] font-bold uppercase -rotate-1">
+              FEATURE 03
+            </span>
+            <h3 class="font-display text-4xl sm:text-5xl leading-none tracking-wide">
+              PERSONAL VERDICTS
+            </h3>
+            <p class="font-masthead text-sm text-[#21162B]/90 max-w-xs leading-relaxed">
+              Deterministic diet, allergy &amp; health-threshold safety checks tailored to your exact profile.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>

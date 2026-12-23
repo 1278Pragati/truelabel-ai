@@ -1,0 +1,25 @@
+{
+  "productName": "Simple Boiled Potatoes",
+  "category": "vegetables",
+  "ingredients": [
+    { "name": "Potatoes", "percentage": 95.0 },
+    { "name": "Water", "percentage": 5.0 }
+  ],
+  "claims": [],
+  "declaredAllergens": [],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "100g",
+    "servingsPerPackage": 1.0,
+    "energyKcal": 87.0,
+    "proteinG": 1.9,
+    "carbohydratesG": 20.0,
+    "totalSugarG": 0.9,
+    "addedSugarG": 0.0,
+    "totalFatG": 0.1,
+    "saturatedFatG": 0.03,
+    "transFatG": 0.0,
+    "fibreG": 1.8,
+    "sodiumMg": null
+  }
+}

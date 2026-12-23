@@ -1,0 +1,130 @@
+[
+  {
+    "id": "REG-INGREDIENT-ORDER",
+    "title": "Descending Weight Ingredient Ordering Rule",
+    "category": "LABEL_READING",
+    "source": "FSSAI & Codex",
+    "content": "Under FSSAI (Packaging and Labelling) Regulations and Codex Alimentarius standards, ingredients must be listed in descending order of their ingoing weight at the time of manufacture. The first three ingredients typically dominate the product. Order indicates relative predominance only and never allows guessing exact percentages unless printed in parentheses (QUID declaration).",
+    "keywords": ["ingredient order", "descending weight", "percentage", "first three", "quid", "manufacture", "weight"]
+  },
+  {
+    "id": "REG-HIDDEN-SUGARS",
+    "title": "Split and Disguised Added Sugars",
+    "category": "NUTRITION",
+    "source": "WHO & FSSAI",
+    "content": "Manufacturers often split sweeteners across multiple names—such as liquid glucose, invert syrup, maltose, dextrose, maltodextrin, high-fructose corn syrup, jaggery powder, coconut sugar, cane sugar, or fruit juice concentrate—so no single sugar appears first in the ingredient list. Nutritionally, free and added sugars contribute rapidly absorbed calories; WHO recommends keeping free sugars below 10% of daily energy intake (ideally below 5%, roughly 25g/day for an average adult).",
+    "keywords": ["sugar", "hidden sugar", "added sugar", "free sugar", "liquid glucose", "invert syrup", "maltodextrin", "dextrose", "jaggery", "coconut sugar", "hfcs", "corn syrup", "sweetener"]
+  },
+  {
+    "id": "REG-FSA-SUGAR-BANDS",
+    "title": "UK FSA Traffic-Light Sugar Thresholds",
+    "category": "NUTRITION",
+    "source": "UK FSA",
+    "content": "For solid foods per 100g, total sugar above 22.5g is HIGH (red), above 5.0g to 22.5g is MODERATE (amber), and 5.0g or below is LOW (green). For liquids/beverages per 100ml, total sugar above 11.25g is HIGH, above 2.5g to 11.25g is MODERATE, and 2.5g or below is LOW. One teaspoon of sugar is approximately 4 grams.",
+    "keywords": ["sugar threshold", "fsa", "traffic light", "22.5g", "5g", "11.25g", "teaspoon", "liquid sugar", "solid sugar"]
+  },
+  {
+    "id": "REG-SODIUM-SALT",
+    "title": "Sodium and Salt Guidelines",
+    "category": "NUTRITION",
+    "source": "WHO, ICMR-NIN & UK FSA",
+    "content": "Salt (sodium chloride) contains approximately 40% sodium by weight, so 1g of salt equals roughly 400mg of sodium. Per 100g of food, sodium above 600mg is HIGH, above 120mg to 600mg is MODERATE, and 120mg or below is LOW. WHO recommends adults consume under 2,000mg of sodium per day (under 5g salt/day) to support healthy blood pressure and reduce hypertension risk.",
+    "keywords": ["sodium", "salt", "hypertension", "blood pressure", "600mg", "120mg", "2000mg", "who", "icmr"]
+  },
+  {
+    "id": "REG-FATS-SAT-TRANS",
+    "title": "Saturated Fat and Trans Fat Standards",
+    "category": "NUTRITION",
+    "source": "WHO, FSSAI & UK FSA",
+    "content": "For solid foods per 100g, saturated fat above 5.0g is HIGH, above 1.5g to 5.0g is MODERATE, and 1.5g or below is LOW (for liquids per 100ml: >2.5g HIGH, >0.75g MODERATE). Industrially produced trans fats (often linked to partially hydrogenated vegetable oils) raise LDL cholesterol and cardiovascular risk; FSSAI limits industrial trans fatty acids in oils and fats to 2%, and WHO advises keeping trans fats under 1% of daily energy intake.",
+    "keywords": ["saturated fat", "trans fat", "cholesterol", "hydrogenated", "palm oil", "heart", "5g", "1.5g", "fat"]
+  },
+  {
+    "id": "REG-PROTEIN-FIBRE",
+    "title": "Protein and Dietary Fibre Benchmarks",
+    "category": "NUTRITION",
+    "source": "Codex, FSSAI & EFSA",
+    "content": "Dietary fibre supports satiety, gut health, and steadier post-meal blood glucose. Per 100g of solid food, 3g or more fibre qualifies as a 'source of fibre' and 6g or more qualifies as 'high in fibre'. For protein, 6g/100g contributes meaningfully and 12g/100g or more indicates a strong protein-dense option (claims in FSSAI/Codex also consider % energy from protein).",
+    "keywords": ["protein", "fibre", "fiber", "high fibre", "high protein", "source of fibre", "gut", "satiety", "6g", "12g"]
+  },
+  {
+    "id": "REG-SERVING-SIZE",
+    "title": "Per-Serving vs Per-100g Nutrition Normalization",
+    "category": "LABEL_READING",
+    "source": "FSSAI & Codex",
+    "content": "Nutrition facts are often printed per serving (e.g., 20g or 2 biscuits), which can make calorie, sugar, or sodium numbers look deceptively small. Comparing products per 100g (or per 100ml for drinks) gives an apples-to-apples nutritional baseline. For liquids, 1ml is approximated as 1g when density is not printed on the pack.",
+    "keywords": ["serving size", "per 100g", "per 100ml", "per serving", "portion", "normalize", "basis", "liquid"]
+  },
+  {
+    "id": "REG-NOVA-SYSTEM",
+    "title": "NOVA Food Processing Classification (Groups 1–4)",
+    "category": "NOVA",
+    "source": "FAO / Monteiro NOVA",
+    "content": "The NOVA system classifies foods by extent and purpose of industrial processing, not directly by nutrients or medical risk: Group 1 = Unprocessed or minimally processed foods (e.g., oats, plain milk, fruits); Group 2 = Processed culinary ingredients (e.g., oils, butter, salt, sugar); Group 3 = Processed foods (Group 1 + Group 2, e.g., salted nuts, canned beans, simple cheese); Group 4 = Ultra-processed foods (industrial formulations with cosmetic additives like flavours, colours, emulsifiers, or modified starches).",
+    "keywords": ["nova", "nova 1", "nova 2", "nova 3", "nova 4", "ultra-processed", "processing", "minimally processed", "upf", "monteiro"]
+  },
+  {
+    "id": "REG-CLAIMS-VERIFICATION",
+    "title": "Evaluating Front-of-Pack Marketing Claims",
+    "category": "REGULATION",
+    "source": "FSSAI (Advertising & Claims)",
+    "content": "Front-of-pack claims such as 'No Added Sugar', 'Natural', 'Whole Grain', 'High Protein', 'Low Fat', or 'Immunity Booster' must be checked against the back-of-pack ingredient list and nutrition table. A claim should be marked VERIFIED only when declared facts support it, MISLEADING or FALSE when declared facts contradict it (e.g., 'No Added Sugar' with maltodextrin or fruit concentrate), and UNVERIFIABLE when required data is missing from the label.",
+    "keywords": ["claim", "marketing claim", "front of pack", "no added sugar", "natural", "whole grain", "low fat", "misleading", "verified", "unverifiable", "fssai claim"]
+  },
+  {
+    "id": "REG-ADDITIVE-SAFETY",
+    "title": "Understanding INS / E-Numbers and Regulatory ADI",
+    "category": "ADDITIVE",
+    "source": "JECFA, EFSA & FSSAI",
+    "content": "INS (International Numbering System, used in India by FSSAI) and E-numbers (used in the EU) are standardized codes identifying food additives by functional role: 100s colours, 200s preservatives, 300s antioxidants/acidity regulators, 400s thickeners/stabilisers/emulsifiers, 500s acidity/anti-caking agents, 600s flavour enhancers, 900s sweeteners/glazing agents. Approval by FSSAI/EFSA/JECFA means safety was evaluated within an Acceptable Daily Intake (ADI)—presence of a code does not automatically mean a food is dangerous, though certain HIGH-concern additives warrant awareness.",
+    "keywords": ["ins", "e-number", "additive", "adi", "acceptable daily intake", "preservative", "emulsifier", "colour", "color", "stabiliser", "flavour enhancer", "sweetener", "fssai", "efsa", "jecfa"]
+  },
+  {
+    "id": "REG-ALLERGEN-DECLARATION",
+    "title": "Allergen Labelling and Cross-Contamination Warnings",
+    "category": "ALLERGEN",
+    "source": "FSSAI, EU FIC & Codex",
+    "content": "Major food allergens (such as Gluten/Wheat, Milk, Eggs, Peanuts, Tree Nuts, Soybeans, Fish, Crustaceans, Sesame, Sulphites, and Mustard) must be clearly declared when used as ingredients. Precautionary phrases like 'May contain traces of...' or 'Processed in a facility that handles...' indicate possible cross-contamination rather than intentional formulation; people with severe allergies should treat trace warnings as CAUTION or consult the manufacturer.",
+    "keywords": ["allergen", "allergy", "may contain", "traces", "cross-contamination", "facility", "contains", "fssai allergen", "gluten", "peanut", "milk", "soy"]
+  },
+  {
+    "id": "REG-PLANT-EXCLUSIONS",
+    "title": "Plant-Based Ingredient Names That Are Not Dairy or Egg",
+    "category": "DIET",
+    "source": "TrueLabel Dietary Rules",
+    "content": "Certain plant-derived ingredients contain words like 'milk', 'butter', or 'egg' without being animal products: examples include coconut milk, soy milk, almond milk, oat milk, rice milk, cashew milk, cocoa butter, shea butter, peanut butter, eggplant, and butternut squash. These do not automatically violate vegan or dairy-free suitability unless actual dairy/animal derivatives are also present.",
+    "keywords": ["vegan", "dairy-free", "coconut milk", "cocoa butter", "peanut butter", "almond milk", "oat milk", "plant-based", "eggplant", "butternut"]
+  },
+  {
+    "id": "REG-DIET-AMBIGUOUS-ADDITIVES",
+    "title": "Additives With Ambiguous Animal or Plant Origin",
+    "category": "DIET",
+    "source": "EFSA & TrueLabel Dietary Rules",
+    "content": "Some additives can come from either plant or animal sources unless explicitly certified on the pack: E471 (mono- and diglycerides of fatty acids), E627/E631 (disodium guanylate/inosinate), E920 (L-cysteine), and generic lecithin (E322, soy unless sunflower is specified). E120 (carmine) and E441 (gelatin) are animal-derived and non-vegan/non-vegetarian. When origin is unstated, dietary suitability should be marked unverified rather than assumed.",
+    "keywords": ["e471", "e631", "e627", "e920", "e322", "e120", "e441", "gelatin", "carmine", "lecithin", "vegan", "vegetarian", "animal-derived", "ambiguous"]
+  },
+  {
+    "id": "REG-HEALTH-CONDITIONS-INFO",
+    "title": "Informational Limits for Diabetes, Hypertension, and Cholesterol",
+    "category": "NUTRITION",
+    "source": "WHO, ICMR-NIN & UK FSA",
+    "content": "TrueLabel applies non-medical informational screening bands per 100g: for diabetes tracking, sugar >5g triggers caution and >22.5g (or added sugar >10g) triggers avoid; for hypertension tracking, sodium >300mg triggers caution and >600mg triggers avoid; for cholesterol tracking, saturated fat >1.5g triggers caution, >5g triggers avoid, and any trans fat >0g triggers caution. Individual clinical targets vary—these bands are informational only, not medical advice.",
+    "keywords": ["diabetes", "diabetic", "hypertension", "cholesterol", "condition", "threshold", "medical advice", "informational", "blood sugar"]
+  },
+  {
+    "id": "REG-DATA-GAPS",
+    "title": "Handling Missing Label Data Honestly",
+    "category": "LABEL_READING",
+    "source": "TrueLabel Safety Policy",
+    "content": "If ingredients, allergens, or key nutrients (energy, sugar, saturated fat, sodium, protein, carbohydrates, total fat) are missing from the label image or record, TrueLabel never guesses or assumes zero. Missing data lowers evaluation confidence (MEDIUM or LOW) and prevents marking a product as SAFE for allergen or health-condition checks until verified by clear packaging photos.",
+    "keywords": ["missing data", "data gap", "incomplete", "confidence", "unknown", "partial", "not declared", "cannot verify", "hallucinate"]
+  },
+  {
+    "id": "REG-NO-MEDICAL-ADVICE",
+    "title": "Scope Boundary: Food-Label Education Only",
+    "category": "REGULATION",
+    "source": "TrueLabel AI Safety Policy",
+    "content": "TrueLabel AI acts solely as an objective food-label analyst and consumer educator. It does not diagnose medical conditions, prescribe treatments, alter medications or insulin doses, or replace advice from a registered dietitian or physician. All AI reports and Q&A replies carry an informational-only disclaimer.",
+    "keywords": ["medical advice", "diagnosis", "prescription", "doctor", "medication", "insulin", "treatment", "disclaimer", "scope"]
+  }
+]

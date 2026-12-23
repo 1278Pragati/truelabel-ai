@@ -1,0 +1,28 @@
+{
+  "productName": "Sweet Sugar-First Crunch Biscuits",
+  "category": "biscuits",
+  "ingredients": [
+    { "name": "Sugar", "percentage": 42.0 },
+    { "name": "Wheat Flour (Maida)", "percentage": 35.0 },
+    { "name": "Palm Oil", "percentage": 15.0 },
+    { "name": "Invert Sugar Syrup", "percentage": 6.0 },
+    { "name": "Iodised Salt", "percentage": 2.0 }
+  ],
+  "claims": [],
+  "declaredAllergens": ["Gluten"],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "25g",
+    "servingsPerPackage": 4.0,
+    "energyKcal": 490.0,
+    "proteinG": 5.0,
+    "carbohydratesG": 72.0,
+    "totalSugarG": 40.0,
+    "addedSugarG": 38.0,
+    "totalFatG": 20.0,
+    "saturatedFatG": 9.5,
+    "transFatG": 0.0,
+    "fibreG": 1.5,
+    "sodiumMg": 380.0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "productName": "Unlabeled Mystery Snack",
+  "category": "snacks",
+  "ingredients": [],
+  "claims": [],
+  "declaredAllergens": [],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "100g",
+    "servingsPerPackage": 1.0,
+    "energyKcal": 150.0,
+    "proteinG": 2.0,
+    "carbohydratesG": 20.0,
+    "totalSugarG": 1.0,
+    "addedSugarG": 0.0,
+    "totalFatG": 1.0,
+    "saturatedFatG": 0.2,
+    "transFatG": 0.0,
+    "fibreG": 1.0,
+    "sodiumMg": 50.0
+  }
+}

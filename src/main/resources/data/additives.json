@@ -1,0 +1,3835 @@
+[
+  {
+    "code": "E100",
+    "name": "Curcumin",
+    "concern": "LOW",
+    "note": "Natural yellow-orange pigment extracted from turmeric rhizomes (Curcuma longa); approved by JECFA, EFSA, and FSSAI.",
+    "aliases": [
+      "turmeric yellow",
+      "curcuma",
+      "INS 100",
+      "INS 100i",
+      "diferuloylmethane"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E101",
+    "name": "Riboflavin",
+    "concern": "LOW",
+    "note": "Water-soluble vitamin B2 used as an orange-yellow colourant and nutrient; naturally occurring in milk, eggs, and green vegetables.",
+    "aliases": [
+      "vitamin B2",
+      "lactoflavin",
+      "INS 101",
+      "INS 101i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E101a",
+    "name": "Riboflavin-5'-Phosphate",
+    "concern": "LOW",
+    "note": "More soluble sodium salt form of vitamin B2 used for colouring beverages and aqueous food products.",
+    "aliases": [
+      "flavin mononucleotide",
+      "FMN",
+      "INS 101a",
+      "INS 101ii"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E102",
+    "name": "Tartrazine",
+    "concern": "HIGH",
+    "note": "Synthetic yellow azo dye; linked to hyperactivity in children, asthma triggers, and allergic reactions.",
+    "aliases": [
+      "FD&C Yellow No. 5",
+      "Yellow 5",
+      "INS 102",
+      "CI 19140",
+      "acid yellow 23"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E104",
+    "name": "Quinoline Yellow",
+    "concern": "MEDIUM",
+    "note": "Synthetic green-yellow dye; banned or restricted in several countries due to links with hyperactivity.",
+    "aliases": [
+      "quinoline yellow WS",
+      "INS 104",
+      "CI 47005",
+      "food yellow 13"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E110",
+    "name": "Sunset Yellow FCF",
+    "concern": "HIGH",
+    "note": "Synthetic orange azo dye; associated with increased hyperactivity in children and hypersensitivity.",
+    "aliases": [
+      "FD&C Yellow No. 6",
+      "Yellow 6",
+      "INS 110",
+      "orange yellow S",
+      "CI 15985"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E120",
+    "name": "Cochineal (Carmines)",
+    "concern": "MEDIUM",
+    "note": "Natural crimson colourant extracted from female scale insects (Dactylopius coccus); can cause severe IgE-mediated allergic reactions.",
+    "aliases": [
+      "carminic acid",
+      "carmine lake",
+      "INS 120",
+      "natural red 4",
+      "CI 75470"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E122",
+    "name": "Carmoisine (Azorubine)",
+    "concern": "HIGH",
+    "note": "Synthetic red azo dye; part of the Southampton Six dyes linked to behavioral changes in children.",
+    "aliases": [
+      "azorubine",
+      "food red 3",
+      "INS 122",
+      "CI 14720"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E123",
+    "name": "Amaranth",
+    "concern": "HIGH",
+    "note": "Synthetic dark red azo dye; banned in the United States by the FDA as a suspected carcinogen, restricted in EU and India.",
+    "aliases": [
+      "FD&C Red No. 2",
+      "acid red 27",
+      "INS 123",
+      "CI 16185"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E124",
+    "name": "Ponceau 4R",
+    "concern": "HIGH",
+    "note": "Synthetic strawberry red azo dye; linked to hyperactivity and banned in the US and Norway.",
+    "aliases": [
+      "cochineal red A",
+      "brilliant scarlet 4R",
+      "INS 124",
+      "CI 16255"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E127",
+    "name": "Erythrosine",
+    "concern": "HIGH",
+    "note": "Synthetic cherry-pink fluorone dye containing iodine; linked to thyroid function alterations and restricted to cherries in the EU.",
+    "aliases": [
+      "FD&C Red No. 3",
+      "Red 3",
+      "INS 127",
+      "CI 45430"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E128",
+    "name": "Red 2G",
+    "concern": "HIGH",
+    "note": "Synthetic red azo dye; metabolised in the body to aniline, a genotoxic carcinogen, leading to EU and international bans.",
+    "aliases": [
+      "acid red 1",
+      "food red 10",
+      "INS 128",
+      "CI 18050"
+    ],
+    "source": "EFSA"
+  },
+  {
+    "code": "E129",
+    "name": "Allura Red AC",
+    "concern": "HIGH",
+    "note": "Synthetic red azo dye; suspected trigger for hyperactivity and adverse reactions in aspirin-sensitive individuals.",
+    "aliases": [
+      "FD&C Red No. 40",
+      "Red 40",
+      "INS 129",
+      "CI 16035",
+      "food red 17"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E131",
+    "name": "Patent Blue V",
+    "concern": "MEDIUM",
+    "note": "Synthetic dark blue triphenylmethane dye; not permitted for food use in the US and Australia due to allergy concerns.",
+    "aliases": [
+      "food blue 5",
+      "INS 131",
+      "CI 42051",
+      "sulphan blue"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E132",
+    "name": "Indigotine (Indigo Carmine)",
+    "concern": "MEDIUM",
+    "note": "Synthetic blue coal tar derivative; regulated with established ADI by EFSA and FDA for food and pharmaceutical use.",
+    "aliases": [
+      "FD&C Blue No. 2",
+      "Blue 2",
+      "indigo carmine",
+      "INS 132",
+      "CI 73015"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E133",
+    "name": "Brilliant Blue FCF",
+    "concern": "MEDIUM",
+    "note": "Synthetic triphenylmethane dye; poorly absorbed in the gastrointestinal tract, potential allergen.",
+    "aliases": [
+      "FD&C Blue No. 1",
+      "Blue 1",
+      "INS 133",
+      "CI 42090",
+      "acid blue 9"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E140",
+    "name": "Chlorophylls",
+    "concern": "LOW",
+    "note": "Natural green photosynthetic pigment extracted from grass, alfalfa, or nettles; evaluated as safe by JECFA and EFSA.",
+    "aliases": [
+      "chlorophyll a",
+      "chlorophyll b",
+      "natural green 3",
+      "INS 140",
+      "INS 140i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E141",
+    "name": "Copper Complexes of Chlorophylls",
+    "concern": "LOW",
+    "note": "Semi-synthetic green colourant where magnesium is replaced with copper to enhance heat and light stability.",
+    "aliases": [
+      "copper chlorophyll",
+      "sodium copper chlorophyllin",
+      "INS 141",
+      "INS 141i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E142",
+    "name": "Green S",
+    "concern": "MEDIUM",
+    "note": "Synthetic triarylmethane green dye; banned in the United States, Canada, and Japan due to potential hypersensitivity reactions.",
+    "aliases": [
+      "acid green 50",
+      "lissamine green",
+      "INS 142",
+      "CI 44090"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E143",
+    "name": "Fast Green FCF",
+    "concern": "MEDIUM",
+    "note": "Synthetic sea-green triarylmethane dye permitted in the US (FD&C Green No. 3) but restricted in the EU.",
+    "aliases": [
+      "FD&C Green No. 3",
+      "Green 3",
+      "food green 3",
+      "INS 143",
+      "CI 42053"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E150a",
+    "name": "Plain Caramel",
+    "concern": "LOW",
+    "note": "Class I caramel colour produced by controlled heating of carbohydrates without ammonium or sulphite compounds.",
+    "aliases": [
+      "caramel I",
+      "spirit caramel",
+      "caustic caramel",
+      "INS 150a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E150b",
+    "name": "Caustic Sulphite Caramel",
+    "concern": "MEDIUM",
+    "note": "Class II caramel colour prepared with sulphite compounds; used in fortified wines, vinegars, and liqueurs.",
+    "aliases": [
+      "caramel II",
+      "sulphite caramel",
+      "INS 150b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E150c",
+    "name": "Ammonia Caramel",
+    "concern": "MEDIUM",
+    "note": "Class III caramel colour prepared using ammonium compounds; contains trace THI by-product.",
+    "aliases": [
+      "caramel III",
+      "beer caramel",
+      "bakers caramel",
+      "INS 150c"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E150d",
+    "name": "Sulphite Ammonia Caramel (Caramel IV)",
+    "concern": "HIGH",
+    "note": "Class IV caramel colour; industrial manufacturing produces trace 4-MEI, a potential carcinogen.",
+    "aliases": [
+      "caramel IV",
+      "soft drink caramel",
+      "ammonia sulphite caramel",
+      "INS 150d"
+    ],
+    "source": "IARC, EFSA"
+  },
+  {
+    "code": "E151",
+    "name": "Brilliant Black BN",
+    "concern": "MEDIUM",
+    "note": "Synthetic black diazo dye; not approved in the United States or Canada, permitted in the EU and India with strict limits.",
+    "aliases": [
+      "black PN",
+      "food black 1",
+      "INS 151",
+      "CI 28440"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E153",
+    "name": "Vegetable Carbon",
+    "concern": "LOW",
+    "note": "Insoluble carbon black pigment produced by carbonising plant material; permitted in confectionery and cheeses.",
+    "aliases": [
+      "carbon black",
+      "vegetable charcoal",
+      "medicinal charcoal",
+      "INS 153"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E155",
+    "name": "Brown HT",
+    "concern": "MEDIUM",
+    "note": "Synthetic brown diazo dye widely used in chocolate cakes and confectionery in the UK and India; banned in the US and Canada.",
+    "aliases": [
+      "chocolate brown HT",
+      "food brown 1",
+      "INS 155",
+      "CI 20285"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E160a",
+    "name": "Beta-Carotene",
+    "concern": "LOW",
+    "note": "Natural orange-yellow plant pigment and provitamin A precursor with antioxidant properties.",
+    "aliases": [
+      "provitamin A",
+      "carotenes",
+      "INS 160a",
+      "INS 160a(i)"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E160b",
+    "name": "Annatto (Bixin, Norbixin)",
+    "concern": "LOW",
+    "note": "Natural reddish-orange carotenoid colour extracted from seeds of the achiote tree (Bixa orellana); widely used in cheddar cheese and butter.",
+    "aliases": [
+      "annatto extract",
+      "bixin",
+      "norbixin",
+      "INS 160b",
+      "rocou"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E160c",
+    "name": "Paprika Extract (Capsanthin)",
+    "concern": "LOW",
+    "note": "Natural orange-red colour extracted from the fruits of Capsicum annuum.",
+    "aliases": [
+      "capsanthin",
+      "capsorubin",
+      "paprika oleoresin",
+      "INS 160c"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E160d",
+    "name": "Lycopene",
+    "concern": "LOW",
+    "note": "Natural bright red carotenoid found abundantly in tomatoes, watermelon, and pink grapefruit; potent singlet oxygen quencher.",
+    "aliases": [
+      "tomato lycopene",
+      "natural lycopene",
+      "INS 160d",
+      "INS 160d(i)"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E160e",
+    "name": "Beta-Apo-8'-Carotenal",
+    "concern": "LOW",
+    "note": "Carotenoid colourant with orange-to-red shade occurring naturally in citrus fruits and spinach; synthetic analogue permitted under EFSA/FDA.",
+    "aliases": [
+      "apo-carotenal",
+      "trans-beta-apo-8'-carotenal",
+      "INS 160e"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E161b",
+    "name": "Lutein",
+    "concern": "LOW",
+    "note": "Natural yellow xanthophyll pigment isolated from marigold flowers (Tagetes erecta); recognized macular pigment.",
+    "aliases": [
+      "xanthophyll",
+      "marigold extract",
+      "vegetable lutein",
+      "INS 161b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E162",
+    "name": "Beetroot Red (Betanin)",
+    "concern": "LOW",
+    "note": "Natural red-purple glycosidic colourant extracted from red beetroots (Beta vulgaris); degrades readily upon high heating.",
+    "aliases": [
+      "betanin",
+      "beet red",
+      "beetroot extract",
+      "INS 162"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E163",
+    "name": "Anthocyanins",
+    "concern": "LOW",
+    "note": "Polyphenolic red, purple, and blue pigments extracted from grape skins, red cabbage, and blackcurrants; pH-sensitive.",
+    "aliases": [
+      "grape skin extract",
+      "enocianina",
+      "red cabbage extract",
+      "INS 163"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E170",
+    "name": "Calcium Carbonate",
+    "concern": "LOW",
+    "note": "Inorganic mineral compound used as a white surface colourant, dietary calcium source, and anti-caking agent.",
+    "aliases": [
+      "chalk",
+      "precipitated chalk",
+      "calcite",
+      "INS 170",
+      "INS 170i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E171",
+    "name": "Titanium Dioxide",
+    "concern": "HIGH",
+    "note": "White mineral pigment; banned as a food additive in the EU due to nanoparticle genotoxicity concerns.",
+    "aliases": [
+      "titania",
+      "titanium white",
+      "pigment white 6",
+      "INS 171",
+      "CI 77891"
+    ],
+    "source": "EFSA"
+  },
+  {
+    "code": "E172",
+    "name": "Iron Oxides and Hydroxides",
+    "concern": "LOW",
+    "note": "Mineral pigments providing yellow, red, and black coloration; commonly applied in sausage casings, confectionery, and pharmaceuticals.",
+    "aliases": [
+      "iron oxide red",
+      "iron oxide yellow",
+      "iron oxide black",
+      "INS 172"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E173",
+    "name": "Aluminium",
+    "concern": "MEDIUM",
+    "note": "Metallic silver surface colourant restricted exclusively to external decorative coatings on dragees and cake decorations.",
+    "aliases": [
+      "aluminium powder",
+      "pigment metal 1",
+      "INS 173",
+      "CI 77000"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E174",
+    "name": "Silver",
+    "concern": "LOW",
+    "note": "Precious metal used as food decoration in confectionery and traditional South Asian sweets (vark / varak).",
+    "aliases": [
+      "silver leaf",
+      "vark",
+      "varakh",
+      "argentum",
+      "INS 174"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E175",
+    "name": "Gold",
+    "concern": "LOW",
+    "note": "Inert metallic gold leaf used strictly for luxury food and confectionery gilding and festive alcoholic beverages.",
+    "aliases": [
+      "gold leaf",
+      "edible gold",
+      "aurum",
+      "INS 175"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E180",
+    "name": "Lithol Rubine BK",
+    "concern": "MEDIUM",
+    "note": "Synthetic azo dye permitted strictly for colouring edible and non-edible cheese rinds in the European Union.",
+    "aliases": [
+      "pigment rubine",
+      "carmine 6B",
+      "INS 180",
+      "CI 15850"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E200",
+    "name": "Sorbic Acid",
+    "concern": "LOW",
+    "note": "Naturally occurring antimicrobial preservative effective against yeasts, molds, and many fungi.",
+    "aliases": [
+      "2,4-hexadienoic acid",
+      "INS 200"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E201",
+    "name": "Sodium Sorbate",
+    "concern": "MEDIUM",
+    "note": "Sodium salt of sorbic acid; largely phased out in commercial food manufacturing due to potential oxidative instability.",
+    "aliases": [
+      "sodium 2,4-hexadienoate",
+      "INS 201"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E202",
+    "name": "Potassium Sorbate",
+    "concern": "LOW",
+    "note": "Widely used food and beverage antimicrobial preservative with an established safety track record.",
+    "aliases": [
+      "potassium (E,E)-hexa-2,4-dienoate",
+      "INS 202",
+      "sorbistat potassium"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E203",
+    "name": "Calcium Sorbate",
+    "concern": "LOW",
+    "note": "Calcium salt of sorbic acid used in cheese wrappings and fermented dairy; re-evaluated by EFSA with safety confirmed.",
+    "aliases": [
+      "calcium sorbate",
+      "calcium dihexadienoate",
+      "INS 203"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E210",
+    "name": "Benzoic Acid",
+    "concern": "MEDIUM",
+    "note": "Aromatic preservative naturally found in berries; acts against yeasts and molds in acidic conditions (pH < 4.5).",
+    "aliases": [
+      "benzenecarboxylic acid",
+      "dracylic acid",
+      "INS 210"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E211",
+    "name": "Sodium Benzoate",
+    "concern": "HIGH",
+    "note": "Antimicrobial preservative; can react with ascorbic acid (vitamin C) to form carcinogenic benzene.",
+    "aliases": [
+      "benzoate of soda",
+      "antimol",
+      "INS 211"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E212",
+    "name": "Potassium Benzoate",
+    "concern": "MEDIUM",
+    "note": "Potassium salt of benzoic acid used in low-sodium beverages and syrups; risk of benzene formation with ascorbic acid.",
+    "aliases": [
+      "potassium benzenecarboxylate",
+      "INS 212"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E213",
+    "name": "Calcium Benzoate",
+    "concern": "MEDIUM",
+    "note": "Calcium salt of benzoic acid; used in carbonated soft drinks, concentrates, and fruit preserves.",
+    "aliases": [
+      "calcium dibenzoate",
+      "INS 213"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E214",
+    "name": "Ethyl p-Hydroxybenzoate",
+    "concern": "HIGH",
+    "note": "Synthetic paraben preservative; suspected of mild estrogenic endocrine-disrupting activity in mammalian assays.",
+    "aliases": [
+      "ethylparaben",
+      "ethyl parahydroxybenzoate",
+      "INS 214"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E215",
+    "name": "Sodium Ethyl p-Hydroxybenzoate",
+    "concern": "HIGH",
+    "note": "Water-soluble sodium salt of ethylparaben used in glazes, jellies, and meat paste preservatives.",
+    "aliases": [
+      "sodium ethylparaben",
+      "sodium ethyl 4-hydroxybenzoate",
+      "INS 215"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E218",
+    "name": "Methyl p-Hydroxybenzoate",
+    "concern": "HIGH",
+    "note": "Synthetic methylparaben preservative; scrutinized by EFSA for potential endocrine disruption and contact sensitization.",
+    "aliases": [
+      "methylparaben",
+      "methyl 4-hydroxybenzoate",
+      "nipagin M",
+      "INS 218"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E219",
+    "name": "Sodium Methyl p-Hydroxybenzoate",
+    "concern": "HIGH",
+    "note": "Sodium methylparaben salt used as an antifungal agent in fruit juices, confectionery, and medicinal formulations.",
+    "aliases": [
+      "sodium methylparaben",
+      "sodium methyl 4-hydroxybenzoate",
+      "INS 219"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E220",
+    "name": "Sulphur Dioxide",
+    "concern": "HIGH",
+    "note": "Preservative and antioxidant; major allergen and respiratory irritant capable of triggering severe asthma.",
+    "aliases": [
+      "sulfur dioxide",
+      "sulfurous acid anhydride",
+      "INS 220"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E221",
+    "name": "Sodium Sulphite",
+    "concern": "HIGH",
+    "note": "Inorganic sulphite antioxidant and bleaching agent used in dried fruits, wines, and potato processing.",
+    "aliases": [
+      "sodium sulfite",
+      "disodium sulfite",
+      "INS 221"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E222",
+    "name": "Sodium Hydrogen Sulphite",
+    "concern": "HIGH",
+    "note": "Acidic sulphite salt used to inhibit browning and microbial spoilage; potent trigger for sulfite-sensitive individuals.",
+    "aliases": [
+      "sodium bisulphite",
+      "sodium bisulfite",
+      "INS 222"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E223",
+    "name": "Sodium Metabisulphite",
+    "concern": "HIGH",
+    "note": "Inorganic sulphite preservative used in dried fruits, wines, and dough conditioners; potent allergen.",
+    "aliases": [
+      "sodium metabisulfite",
+      "sodium pyrosulphite",
+      "disodium disulfite",
+      "INS 223"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E224",
+    "name": "Potassium Metabisulphite",
+    "concern": "HIGH",
+    "note": "Primary preservative and sterilising agent in commercial winemaking and brewing; releases active sulfur dioxide.",
+    "aliases": [
+      "potassium metabisulfite",
+      "potassium pyrosulfite",
+      "INS 224",
+      "campden tablets"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E226",
+    "name": "Calcium Sulphite",
+    "concern": "HIGH",
+    "note": "Sulphite preservative used in ciders, fruit juices, and sugar refining; capable of causing acute bronchospasm.",
+    "aliases": [
+      "calcium sulfite",
+      "INS 226"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E227",
+    "name": "Calcium Hydrogen Sulphite",
+    "concern": "HIGH",
+    "note": "Acidic calcium bisulphite preservative applied primarily in brewing and fermented beverage stabilization.",
+    "aliases": [
+      "calcium bisulphite",
+      "calcium bisulfite",
+      "INS 227"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E228",
+    "name": "Potassium Hydrogen Sulphite",
+    "concern": "HIGH",
+    "note": "Potassium bisulphite salt used in European winemaking for preservation and antioxidant protection.",
+    "aliases": [
+      "potassium bisulphite",
+      "potassium bisulfite",
+      "INS 228"
+    ],
+    "source": "EFSA, JECFA, FSSAI"
+  },
+  {
+    "code": "E234",
+    "name": "Nisin",
+    "concern": "LOW",
+    "note": "Naturally occurring polycyclic antibacterial peptide produced by Lactococcus lactis; highly effective against Gram-positive sporeformers.",
+    "aliases": [
+      "nisaplin",
+      "INS 234"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E235",
+    "name": "Natamycin (Pimaricin)",
+    "concern": "LOW",
+    "note": "Antifungal macrolide polyene produced by Streptomyces natalensis; permitted for surface treatment of hard cheeses and dried sausages.",
+    "aliases": [
+      "pimaricin",
+      "natacyn",
+      "INS 235"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E239",
+    "name": "Hexamethylene Tetramine",
+    "concern": "HIGH",
+    "note": "Preservative restricted exclusively to Provolone cheese; slowly decomposes to release formaldehyde in acidic environments.",
+    "aliases": [
+      "hexamine",
+      "methenamine",
+      "urotropin",
+      "INS 239"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E242",
+    "name": "Dimethyl Dicarbonate (DMDC)",
+    "concern": "LOW",
+    "note": "Cold pasteurisation sterilant for wines and ready-to-drink teas; completely hydrolyses into carbon dioxide and trace methanol within hours.",
+    "aliases": [
+      "velcorin",
+      "DMDC",
+      "dicarbonic acid dimethyl ester",
+      "INS 242"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E249",
+    "name": "Potassium Nitrite",
+    "concern": "HIGH",
+    "note": "Curing agent in processed meats; forms carcinogenic N-nitroso compounds in cooking and digestion.",
+    "aliases": [
+      "potassium salt of nitrous acid",
+      "INS 249"
+    ],
+    "source": "EFSA, IARC, JECFA"
+  },
+  {
+    "code": "E250",
+    "name": "Sodium Nitrite",
+    "concern": "HIGH",
+    "note": "Curing salt used to prevent botulism; reacts with amines to form carcinogenic nitrosamines.",
+    "aliases": [
+      "prague powder #1",
+      "pink curing salt",
+      "INS 250"
+    ],
+    "source": "EFSA, IARC, JECFA"
+  },
+  {
+    "code": "E251",
+    "name": "Sodium Nitrate",
+    "concern": "MEDIUM",
+    "note": "Preservative converted by bacterial enzymes to nitrite in cured foods.",
+    "aliases": [
+      "chile saltpetre",
+      "soda niter",
+      "INS 251"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E252",
+    "name": "Potassium Nitrate",
+    "concern": "MEDIUM",
+    "note": "Traditional meat curing salt and cheese preservative (saltpetre); slowly reduced to nitrite during dry-curing.",
+    "aliases": [
+      "saltpetre",
+      "nitre",
+      "potassium salt of nitric acid",
+      "INS 252"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E260",
+    "name": "Acetic Acid",
+    "concern": "LOW",
+    "note": "Natural organic carboxylic acid and chief acid constituent of vinegar; GRAS buffer, preservative, and flavouring agent.",
+    "aliases": [
+      "ethanoic acid",
+      "glacial acetic acid",
+      "vinegar acid",
+      "INS 260"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E261",
+    "name": "Potassium Acetate",
+    "concern": "LOW",
+    "note": "Potassium salt of acetic acid used as a preservative, buffering agent, and low-sodium alternative in cured meats and snacks.",
+    "aliases": [
+      "potassium ethanoate",
+      "diuretic salt",
+      "INS 261",
+      "INS 261i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E262",
+    "name": "Sodium Acetates",
+    "concern": "LOW",
+    "note": "Buffering and seasoning salts (including sodium diacetate) responsible for the salt-and-vinegar potato chip flavouring.",
+    "aliases": [
+      "sodium diacetate",
+      "sodium ethanoate",
+      "sodium hydrogen diacetate",
+      "INS 262",
+      "INS 262i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E263",
+    "name": "Calcium Acetate",
+    "concern": "LOW",
+    "note": "Calcium salt of acetic acid used as a rope-spoilage inhibitor in commercial bread baking and firming agent in vegetables.",
+    "aliases": [
+      "calcium ethanoate",
+      "acetate of lime",
+      "INS 263"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E270",
+    "name": "Lactic Acid",
+    "concern": "LOW",
+    "note": "Naturally occurring alpha-hydroxy acid produced by lactic fermentation; widely used as an acidulant and antimicrobial wash.",
+    "aliases": [
+      "2-hydroxypropanoic acid",
+      "milk acid",
+      "INS 270"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E280",
+    "name": "Propionic Acid",
+    "concern": "LOW",
+    "note": "Short-chain fatty acid naturally occurring in Swiss cheese; potent mold and bacterial inhibitor in bakery products.",
+    "aliases": [
+      "propanoic acid",
+      "methylacetic acid",
+      "INS 280"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E281",
+    "name": "Sodium Propionate",
+    "concern": "LOW",
+    "note": "Sodium salt of propionic acid widely added to tortillas, pastries, and bread to suppress Bacillus subtilis and molds.",
+    "aliases": [
+      "sodium propanoate",
+      "mycoban sodium",
+      "INS 281"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E282",
+    "name": "Calcium Propionate",
+    "concern": "LOW",
+    "note": "Common mold inhibitor used in commercial breads and baked products; widely recognized as safe.",
+    "aliases": [
+      "calcium propanoate",
+      "mycoban calcium",
+      "INS 282"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E283",
+    "name": "Potassium Propionate",
+    "concern": "LOW",
+    "note": "Antimicrobial preservative used in baked goods, cheeses, and processed meat as a low-sodium mold inhibitor.",
+    "aliases": [
+      "potassium propanoate",
+      "INS 283"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E284",
+    "name": "Boric Acid",
+    "concern": "HIGH",
+    "note": "Boron compound permitted exclusively in the EU for traditional caviar preservation; reprotoxic at higher systemic exposures.",
+    "aliases": [
+      "boracic acid",
+      "hydrogen borate",
+      "INS 284"
+    ],
+    "source": "EFSA"
+  },
+  {
+    "code": "E285",
+    "name": "Sodium Tetraborate (Borax)",
+    "concern": "HIGH",
+    "note": "Sodium borate salt permitted strictly for authentic sturgeon caviar preservation; classified as toxic for reproduction.",
+    "aliases": [
+      "borax",
+      "disodium tetraborate",
+      "INS 285"
+    ],
+    "source": "EFSA"
+  },
+  {
+    "code": "E290",
+    "name": "Carbon Dioxide",
+    "concern": "LOW",
+    "note": "Inert atmospheric gas used for beverage carbonation, modified atmosphere packaging (MAP), and pressure dispensing.",
+    "aliases": [
+      "carbonic acid gas",
+      "dry ice gas",
+      "INS 290"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E296",
+    "name": "Malic Acid",
+    "concern": "LOW",
+    "note": "Naturally occurring dicarboxylic acid imparting the characteristic sour taste to green apples and sour candies.",
+    "aliases": [
+      "hydroxybutanedioic acid",
+      "apple acid",
+      "INS 296"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E297",
+    "name": "Fumaric Acid",
+    "concern": "LOW",
+    "note": "Hydrophobic organic fruit acid with strong antioxidant power and low moisture absorption used in dry dessert mixes and tortillas.",
+    "aliases": [
+      "trans-butenedioic acid",
+      "boletic acid",
+      "INS 297"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E300",
+    "name": "Ascorbic Acid (Vitamin C)",
+    "concern": "LOW",
+    "note": "Essential nutrient and water-soluble antioxidant naturally found in fruits.",
+    "aliases": [
+      "L-ascorbic acid",
+      "vitamin C",
+      "ascorbate",
+      "INS 300"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E301",
+    "name": "Sodium Ascorbate",
+    "concern": "LOW",
+    "note": "Mineral salt of ascorbic acid used as an antioxidant and curing accelerator in processed meats and canned fruits.",
+    "aliases": [
+      "monosodium L-ascorbate",
+      "INS 301"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E302",
+    "name": "Calcium Ascorbate",
+    "concern": "LOW",
+    "note": "Buffered non-acidic vitamin C salt used to prevent enzymatic browning in freshly sliced produce and preserves.",
+    "aliases": [
+      "calcium L-ascorbate",
+      "ester-c component",
+      "INS 302"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E304",
+    "name": "Fatty Acid Esters of Ascorbic Acid",
+    "concern": "LOW",
+    "note": "Lipid-soluble forms of vitamin C (ascorbyl palmitate and stearate) used to protect edible cooking oils and fats from rancidity.",
+    "aliases": [
+      "ascorbyl palmitate",
+      "ascorbyl stearate",
+      "INS 304",
+      "INS 304i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E306",
+    "name": "Tocopherol-Rich Extract",
+    "concern": "LOW",
+    "note": "Natural mixed tocopherols extracted from edible vegetable oils; provides vitamin E antioxidant protection against lipid peroxidation.",
+    "aliases": [
+      "mixed tocopherols",
+      "natural vitamin E extract",
+      "INS 306"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E307",
+    "name": "Alpha-Tocopherol",
+    "concern": "LOW",
+    "note": "Synthetic or purified d-alpha or dl-alpha tocopherol; highly bioavailable form of fat-soluble vitamin E.",
+    "aliases": [
+      "dl-alpha-tocopherol",
+      "synthetic vitamin E",
+      "INS 307",
+      "INS 307a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E308",
+    "name": "Gamma-Tocopherol",
+    "concern": "LOW",
+    "note": "Predominant tocopherol in corn and soybean oils; possesses exceptional lipid antioxidant activity at culinary temperatures.",
+    "aliases": [
+      "synthetic gamma-tocopherol",
+      "INS 308"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E309",
+    "name": "Delta-Tocopherol",
+    "concern": "LOW",
+    "note": "Natural and synthetic tocopherol isomer displaying highest relative chemical antioxidant efficacy in fats and oils.",
+    "aliases": [
+      "synthetic delta-tocopherol",
+      "INS 309"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E310",
+    "name": "Propyl Gallate",
+    "concern": "HIGH",
+    "note": "Synthetic phenolic antioxidant used in edible oils and fats; scrutinized for potential endocrine disruption and allergic sensitization.",
+    "aliases": [
+      "propyl 3,4,5-trihydroxybenzoate",
+      "gallate of propyl",
+      "INS 310"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E311",
+    "name": "Octyl Gallate",
+    "concern": "HIGH",
+    "note": "Synthetic ester antioxidant for oils and shortenings; recognized contact allergen capable of inducing dermatitis.",
+    "aliases": [
+      "octyl 3,4,5-trihydroxybenzoate",
+      "INS 311"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E312",
+    "name": "Dodecyl Gallate",
+    "concern": "HIGH",
+    "note": "Synthetic antioxidant used in margarines, soups, and snack foods; known contact allergen restricted in EU.",
+    "aliases": [
+      "lauryl gallate",
+      "dodecyl 3,4,5-trihydroxybenzoate",
+      "INS 312"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E315",
+    "name": "Erythorbic Acid",
+    "concern": "LOW",
+    "note": "Optical stereoisomer of ascorbic acid produced by fermentation of food starches; strong non-caloric antioxidant.",
+    "aliases": [
+      "isoascorbic acid",
+      "D-araboascorbic acid",
+      "INS 315"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E316",
+    "name": "Sodium Erythorbate",
+    "concern": "LOW",
+    "note": "Sodium salt of erythorbic acid; widely used in cured deli meats to accelerate color development and inhibit nitrosamine formation.",
+    "aliases": [
+      "sodium isoascorbate",
+      "erythorbate of sodium",
+      "INS 316"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E319",
+    "name": "Tertiary Butylhydroquinone (TBHQ)",
+    "concern": "HIGH",
+    "note": "Synthetic aromatic antioxidant used to prevent rancidity in vegetable oils; linked to immunotoxicity.",
+    "aliases": [
+      "TBHQ",
+      "tert-butylhydroquinone",
+      "mono-tert-butylhydroquinone",
+      "INS 319"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E320",
+    "name": "Butylated Hydroxyanisole (BHA)",
+    "concern": "HIGH",
+    "note": "Synthetic phenolic antioxidant; suspected endocrine disruptor and categorized as a possible human carcinogen.",
+    "aliases": [
+      "BHA",
+      "butylated hydroxyanisole",
+      "tert-butyl-4-hydroxyanisole",
+      "INS 320"
+    ],
+    "source": "IARC, EFSA, JECFA"
+  },
+  {
+    "code": "E321",
+    "name": "Butylated Hydroxytoluene (BHT)",
+    "concern": "HIGH",
+    "note": "Synthetic antioxidant closely related to BHA; shown to cause organ and metabolic toxicity in animal models.",
+    "aliases": [
+      "BHT",
+      "butylated hydroxytoluene",
+      "2,6-di-tert-butyl-p-cresol",
+      "INS 321"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E322",
+    "name": "Lecithin",
+    "concern": "LOW",
+    "note": "Naturally derived phospholipid emulsifier sourced from soybeans or sunflower seeds.",
+    "aliases": [
+      "soy lecithin",
+      "sunflower lecithin",
+      "egg lecithin",
+      "phosphatidylcholine",
+      "INS 322",
+      "INS 322i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E325",
+    "name": "Sodium Lactate",
+    "concern": "LOW",
+    "note": "Sodium salt of lactic acid; used as a water-binding humectant and antimicrobial agent in ready-to-eat meats.",
+    "aliases": [
+      "monosodium lactate",
+      "lactic acid sodium salt",
+      "INS 325"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E326",
+    "name": "Potassium Lactate",
+    "concern": "LOW",
+    "note": "Low-sodium lactate salt applied widely in meat preservation to inhibit Listeria monocytogenes growth.",
+    "aliases": [
+      "monopotassium lactate",
+      "potassium 2-hydroxypropanoate",
+      "INS 326"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E327",
+    "name": "Calcium Lactate",
+    "concern": "LOW",
+    "note": "Soluble calcium salt used as a firming agent in canned fruits and vegetables, and in molecular gastronomy.",
+    "aliases": [
+      "calcium dilactate",
+      "calcium 2-hydroxypropanoate",
+      "INS 327"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E330",
+    "name": "Citric Acid",
+    "concern": "LOW",
+    "note": "Natural organic acid and chelating agent universally present in citrus fruits.",
+    "aliases": [
+      "2-hydroxypropane-1,2,3-tricarboxylic acid",
+      "sour salt",
+      "INS 330"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E331",
+    "name": "Sodium Citrates",
+    "concern": "LOW",
+    "note": "Sodium salts of citric acid (chiefly trisodium citrate) acting as emulsifying salts in processed cheese and buffers in sodas.",
+    "aliases": [
+      "trisodium citrate",
+      "disodium citrate",
+      "monosodium citrate",
+      "INS 331",
+      "INS 331iii"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E332",
+    "name": "Potassium Citrates",
+    "concern": "LOW",
+    "note": "Buffering and chelating salts used in reduced-sodium foods, soft drinks, and electrolyte formulations.",
+    "aliases": [
+      "tripotassium citrate",
+      "monopotassium citrate",
+      "potassium citrate",
+      "INS 332",
+      "INS 332ii"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E333",
+    "name": "Calcium Citrates",
+    "concern": "LOW",
+    "note": "Highly bioavailable calcium salt and food stabilizer used in dietary supplements, breakfast cereals, and tofu coagulation.",
+    "aliases": [
+      "tricalcium citrate",
+      "calcium citrate",
+      "INS 333",
+      "INS 333iii"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E334",
+    "name": "Tartaric Acid",
+    "concern": "LOW",
+    "note": "Natural dicarboxylic acid found in grapes and tamarind; provides sharp, tart acidity in wines and confectionery.",
+    "aliases": [
+      "L(+)-tartaric acid",
+      "dihydroxysuccinic acid",
+      "INS 334"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E335",
+    "name": "Sodium Tartrates",
+    "concern": "LOW",
+    "note": "Sodium salts of tartaric acid acting as sequestering and buffering agents in fruit jellies and jams.",
+    "aliases": [
+      "disodium tartrate",
+      "monosodium tartrate",
+      "INS 335"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E336",
+    "name": "Potassium Tartrates",
+    "concern": "LOW",
+    "note": "Potassium bitartrate, also known as cream of tartar; essential leavening acid in baking powders and stabilizer for whipped egg whites.",
+    "aliases": [
+      "cream of tartar",
+      "potassium bitartrate",
+      "potassium hydrogen tartrate",
+      "INS 336",
+      "INS 336i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E337",
+    "name": "Sodium Potassium Tartrate",
+    "concern": "LOW",
+    "note": "Double salt of tartaric acid; used as an emulsifying stabilizer in processed cheeses and gelatine desserts.",
+    "aliases": [
+      "rochelle salt",
+      "seignette salt",
+      "potassium sodium tartrate",
+      "INS 337"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E338",
+    "name": "Phosphoric Acid",
+    "concern": "MEDIUM",
+    "note": "Inorganic mineral acid providing the characteristic tangy taste of cola soft drinks; excessive phosphorus intake linked to bone demineralisation.",
+    "aliases": [
+      "orthophosphoric acid",
+      "white phosphoric acid",
+      "INS 338"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E339",
+    "name": "Sodium Phosphates",
+    "concern": "MEDIUM",
+    "note": "Sodium salts of orthophosphoric acid (mono-, di-, and trisodium) used as leavening buffers, moisture retainers, and emulsifiers.",
+    "aliases": [
+      "trisodium phosphate",
+      "disodium phosphate",
+      "monosodium phosphate",
+      "TSP",
+      "DSP",
+      "MSP",
+      "INS 339"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E340",
+    "name": "Potassium Phosphates",
+    "concern": "MEDIUM",
+    "note": "Potassium orthophosphate buffering salts used widely as coffee creamer stabilizers to prevent protein coagulation.",
+    "aliases": [
+      "dipotassium phosphate",
+      "monopotassium phosphate",
+      "tripotassium phosphate",
+      "DKP",
+      "MKP",
+      "INS 340"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E341",
+    "name": "Calcium Phosphates",
+    "concern": "LOW",
+    "note": "Calcium salts of phosphoric acid (MCP, DCP, TCP) used universally as baking powder leavening acids and free-flow agents.",
+    "aliases": [
+      "monocalcium phosphate",
+      "dicalcium phosphate",
+      "tricalcium phosphate",
+      "MCP",
+      "TCP",
+      "INS 341"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E343",
+    "name": "Magnesium Phosphates",
+    "concern": "LOW",
+    "note": "Magnesium salts of orthophosphoric acid functioning as dietary mineral supplements and anti-caking agents in food powders.",
+    "aliases": [
+      "monomagnesium phosphate",
+      "dimagnesium phosphate",
+      "trimagnesium phosphate",
+      "INS 343"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E350",
+    "name": "Sodium Malates",
+    "concern": "LOW",
+    "note": "Sodium salts of malic acid providing balanced sour taste and buffering in carbonated beverages and sweets.",
+    "aliases": [
+      "sodium hydrogen malate",
+      "disodium malate",
+      "INS 350"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E351",
+    "name": "Potassium Malate",
+    "concern": "LOW",
+    "note": "Potassium salt of malic acid used as an acid regulator in canned fruit pie fillings and reduced-sodium preserves.",
+    "aliases": [
+      "dipotassium malate",
+      "potassium hydrogen malate",
+      "INS 351"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E352",
+    "name": "Calcium Malates",
+    "concern": "LOW",
+    "note": "Calcium salt of malic acid acting as a vegetable firming agent and nutritional calcium fortifier in fortified juices.",
+    "aliases": [
+      "calcium hydrogen malate",
+      "calcium dimalate",
+      "INS 352"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E353",
+    "name": "Metatartaric Acid",
+    "concern": "LOW",
+    "note": "Polymerized tartaric acid used by winemakers to temporarily prevent tartrate crystal precipitation in bottled wines.",
+    "aliases": [
+      "ditartaric acid",
+      "INS 353"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E354",
+    "name": "Calcium Tartrate",
+    "concern": "LOW",
+    "note": "Insoluble calcium salt of tartaric acid utilized as a food preservative and acidity regulator.",
+    "aliases": [
+      "calcium L-tartrate",
+      "INS 354"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E355",
+    "name": "Adipic Acid",
+    "concern": "LOW",
+    "note": "Synthetic dicarboxylic acid giving prolonged tartness in powdered drink crystals, gelatine desserts, and baking powders.",
+    "aliases": [
+      "hexanedioic acid",
+      "1,4-butanedicarboxylic acid",
+      "INS 355"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E356",
+    "name": "Sodium Adipate",
+    "concern": "LOW",
+    "note": "Sodium salt of adipic acid used as an acidity regulator and low-hygroscopic buffering agent in dry food blends.",
+    "aliases": [
+      "disodium adipate",
+      "INS 356"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E357",
+    "name": "Potassium Adipate",
+    "concern": "LOW",
+    "note": "Potassium salt of adipic acid employed as an acidulant and low-sodium salt substitute in specialized dietary foods.",
+    "aliases": [
+      "dipotassium adipate",
+      "INS 357"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E363",
+    "name": "Succinic Acid",
+    "concern": "LOW",
+    "note": "Naturally occurring metabolic dicarboxylic acid imparting mild acidic and umami-compatible flavor in edible pastes and broths.",
+    "aliases": [
+      "butanedioic acid",
+      "amber acid",
+      "INS 363"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E380",
+    "name": "Triammonium Citrate",
+    "concern": "LOW",
+    "note": "Ammonium salt of citric acid used as an emulsifying and buffering agent in confectionery and cheeses.",
+    "aliases": [
+      "ammonium citrate",
+      "triammonium 2-hydroxypropane-1,2,3-tricarboxylate",
+      "INS 380"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E385",
+    "name": "Calcium Disodium EDTA",
+    "concern": "MEDIUM",
+    "note": "Synthetic chelating agent that binds trace heavy metal ions to prevent discoloration, oxidation, and off-flavors in canned foods and mayonnaise.",
+    "aliases": [
+      "calcium disodium ethylenediaminetetraacetate",
+      "EDTA",
+      "versene CA",
+      "INS 385"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E392",
+    "name": "Extracts of Rosemary",
+    "concern": "LOW",
+    "note": "Natural antioxidant preparation containing carnosic acid and carnosol extracted from Rosmarinus officinalis leaves.",
+    "aliases": [
+      "rosemary extract",
+      "carnosic acid extract",
+      "INS 392"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E400",
+    "name": "Alginic Acid",
+    "concern": "LOW",
+    "note": "Natural hydrophilic polysaccharide extracted from brown seaweeds (Phaeophyceae); forms firm gels upon calcium contact.",
+    "aliases": [
+      "algin",
+      "brown seaweed extract",
+      "INS 400"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E401",
+    "name": "Sodium Alginate",
+    "concern": "LOW",
+    "note": "Soluble sodium salt of alginic acid used universally for spherification, ice cream stabilization, and onion ring restructuring.",
+    "aliases": [
+      "sodium polymannuronate",
+      "kelgin",
+      "alginate de sodium",
+      "INS 401"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E402",
+    "name": "Potassium Alginate",
+    "concern": "LOW",
+    "note": "Potassium salt of alginic acid used as a low-sodium gelling agent and stabilizer in reduced-sodium dairy desserts.",
+    "aliases": [
+      "potassium polymannuronate",
+      "INS 402"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E403",
+    "name": "Ammonium Alginate",
+    "concern": "LOW",
+    "note": "Ammonium alginate salt used in edible coatings, bakery frostings, and brewing foam stabilization.",
+    "aliases": [
+      "ammonium polymannuronate",
+      "INS 403"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E404",
+    "name": "Calcium Alginate",
+    "concern": "LOW",
+    "note": "Water-insoluble calcium salt of alginic acid formed in situ to create edible synthetic casing films and restructured foods.",
+    "aliases": [
+      "calcium polymannuronate",
+      "INS 404"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E405",
+    "name": "Propane-1,2-diol Alginate",
+    "concern": "LOW",
+    "note": "Propylene glycol ester of alginate stable under acidic conditions; widely used as a beer head retention agent and salad dressing stabilizer.",
+    "aliases": [
+      "propylene glycol alginate",
+      "PGA",
+      "INS 405"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E406",
+    "name": "Agar",
+    "concern": "LOW",
+    "note": "Traditional hydrocolloid polysaccharide extracted from red algae (Gelidium and Gracilaria); thermo-reversible plant-based gelatin substitute.",
+    "aliases": [
+      "agar-agar",
+      "kanten",
+      "china grass",
+      "INS 406"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E407",
+    "name": "Carrageenan",
+    "concern": "MEDIUM",
+    "note": "Red seaweed extract used as a gelling agent; degraded forms associated with gastrointestinal inflammation.",
+    "aliases": [
+      "irish moss extract",
+      "kappa carrageenan",
+      "iota carrageenan",
+      "lambda carrageenan",
+      "INS 407"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E407a",
+    "name": "Processed Eucheuma Seaweed",
+    "concern": "MEDIUM",
+    "note": "Semi-refined carrageenan derived from Eucheuma cottonii and spinosum seaweeds containing higher cellulose content.",
+    "aliases": [
+      "PES",
+      "semi-refined carrageenan",
+      "INS 407a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E410",
+    "name": "Locust Bean Gum",
+    "concern": "LOW",
+    "note": "Natural galactomannan hydrocolloid extracted from carob tree seeds (Ceratonia siliqua); imparts creaminess to ice cream.",
+    "aliases": [
+      "carob gum",
+      "carob bean gum",
+      "INS 410"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E412",
+    "name": "Guar Gum",
+    "concern": "LOW",
+    "note": "Natural galactomannan polysaccharide extracted from cluster beans; safe soluble dietary fiber.",
+    "aliases": [
+      "guaran",
+      "cluster bean gum",
+      "INS 412"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E413",
+    "name": "Tragacanth Gum",
+    "concern": "LOW",
+    "note": "Natural dried exudate from Middle Eastern Astralagus shrubs; imparts superior acid and heat stability in confectionery pastes.",
+    "aliases": [
+      "gum tragacanth",
+      "goat's thorn gum",
+      "INS 413"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E414",
+    "name": "Acacia Gum (Gum Arabic)",
+    "concern": "LOW",
+    "note": "Natural dried sap of Senegalia senegal trees; highly water-soluble prebiotic fiber and flavor emulsion stabilizer in soft drinks.",
+    "aliases": [
+      "gum arabic",
+      "acacia gum",
+      "senegal gum",
+      "INS 414"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E415",
+    "name": "Xanthan Gum",
+    "concern": "LOW",
+    "note": "Polysaccharide produced by bacterial fermentation of simple sugars; effective stabilizer and thickener.",
+    "aliases": [
+      "xanthan",
+      "corn sugar gum",
+      "INS 415"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E416",
+    "name": "Karaya Gum",
+    "concern": "LOW",
+    "note": "Natural gum exudate from Sterculia urens trees indigenous to India; highly swelling acid-resistant water binder.",
+    "aliases": [
+      "gum karaya",
+      "sterculia gum",
+      "indian tragacanth",
+      "INS 416"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E417",
+    "name": "Tara Gum",
+    "concern": "LOW",
+    "note": "Galactomannan gum from seeds of the Peruvian Caesalpinia spinosa spiny shrub; bridge between guar and locust bean gum.",
+    "aliases": [
+      "peruvian carob gum",
+      "caesalpinia spinosa gum",
+      "INS 417"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E418",
+    "name": "Gellan Gum",
+    "concern": "LOW",
+    "note": "Microbial exopolysaccharide produced by Sphingomonas elodea; forms crystal-clear fluid gels suspending calcium in plant milks.",
+    "aliases": [
+      "kelcogel",
+      "high acyl gellan",
+      "low acyl gellan",
+      "INS 418"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E420",
+    "name": "Sorbitol",
+    "concern": "LOW",
+    "note": "Naturally occurring polyol (sugar alcohol); non-cariogenic but can exert a laxative effect at higher doses.",
+    "aliases": [
+      "D-sorbitol",
+      "D-glucitol",
+      "sorbitol syrup",
+      "INS 420",
+      "INS 420i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E421",
+    "name": "Mannitol",
+    "concern": "LOW",
+    "note": "Naturally occurring hexitol polyol; non-hygroscopic dusting powder for chewing gums and sugar-free mints.",
+    "aliases": [
+      "D-mannitol",
+      "mannite",
+      "INS 421",
+      "INS 421i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E422",
+    "name": "Glycerol",
+    "concern": "LOW",
+    "note": "Naturally derived trihydroxy alcohol used as a humectant in soft-baked goods and solvent for food flavorings.",
+    "aliases": [
+      "glycerin",
+      "glycerine",
+      "propane-1,2,3-triol",
+      "INS 422"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E425",
+    "name": "Konjac",
+    "concern": "MEDIUM",
+    "note": "Water-soluble glucomannan polysaccharide from Amorphophallus konjac tubers; choking hazard in mini jelly cups banned in EU.",
+    "aliases": [
+      "konjac gum",
+      "konjac glucomannan",
+      "shirataki flour",
+      "INS 425",
+      "INS 425i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E426",
+    "name": "Soybean Hemicellulose",
+    "concern": "LOW",
+    "note": "Water-soluble dietary fiber refined from soybean okara; suppresses starch retrogradation and stabilizes acidic milk drinks.",
+    "aliases": [
+      "soluble soybean polysaccharide",
+      "SSPS",
+      "INS 426"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E427",
+    "name": "Cassia Gum",
+    "concern": "LOW",
+    "note": "Natural galactomannan extracted from seeds of Senna obtusifolia; synergetic gelling agent with carrageenan and xanthan.",
+    "aliases": [
+      "senna obtusifolia gum",
+      "INS 427"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E431",
+    "name": "Polyoxyethylene (40) Stearate",
+    "concern": "MEDIUM",
+    "note": "Synthetic non-ionic surfactant used in commercial bakeries as an anti-staling crumb softener.",
+    "aliases": [
+      "polyoxyl 40 stearate",
+      "myrj 52",
+      "INS 431"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E432",
+    "name": "Polysorbate 20",
+    "concern": "MEDIUM",
+    "note": "Synthetic ethoxylated sorbitan monolaurate surfactant used to solubilise essential oils and citrus flavor oils in drinks.",
+    "aliases": [
+      "polyoxyethylene sorbitan monolaurate",
+      "tween 20",
+      "INS 432"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E433",
+    "name": "Polysorbate 80",
+    "concern": "MEDIUM",
+    "note": "Synthetic ethoxylated sorbitan monooleate emulsifier; maintains smooth texture in commercial ice cream, linked to gut inflammation in animal models.",
+    "aliases": [
+      "polyoxyethylene sorbitan monooleate",
+      "tween 80",
+      "INS 433"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E434",
+    "name": "Polysorbate 40",
+    "concern": "MEDIUM",
+    "note": "Synthetic ethoxylated sorbitan monopalmitate used as a dough conditioner and confectionery emulsifier.",
+    "aliases": [
+      "polyoxyethylene sorbitan monopalmitate",
+      "tween 40",
+      "INS 434"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E435",
+    "name": "Polysorbate 60",
+    "concern": "MEDIUM",
+    "note": "Synthetic ethoxylated sorbitan monostearate used widely in non-dairy whipped toppings and cake mixes.",
+    "aliases": [
+      "polyoxyethylene sorbitan monostearate",
+      "tween 60",
+      "INS 435"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E436",
+    "name": "Polysorbate 65",
+    "concern": "MEDIUM",
+    "note": "Synthetic ethoxylated sorbitan tristearate antifoaming and emulsifying agent used in frozen desserts and shortenings.",
+    "aliases": [
+      "polyoxyethylene sorbitan tristearate",
+      "tween 65",
+      "INS 436"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E440",
+    "name": "Pectin",
+    "concern": "LOW",
+    "note": "Natural structural heteropolysaccharide extracted from citrus peels or apple pomace; universally used to set jams and fruit jellies.",
+    "aliases": [
+      "citrus pectin",
+      "apple pectin",
+      "amidated pectin",
+      "INS 440",
+      "INS 440i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E442",
+    "name": "Ammonium Phosphatides",
+    "concern": "LOW",
+    "note": "Phosphorylated glyceride synthetic replacement for lecithin in chocolate manufacturing to adjust yield value and viscosity.",
+    "aliases": [
+      "emulsifier YN",
+      "ammonium salts of phosphatidic acids",
+      "INS 442"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E444",
+    "name": "Sucrose Acetate Isobutyrate",
+    "concern": "LOW",
+    "note": "Emulsified weighting agent used in citrus-flavored cloudy beverages to keep essential flavoring oils suspended.",
+    "aliases": [
+      "SAIB",
+      "sucrose diacetate hexaisobutyrate",
+      "INS 444"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E445",
+    "name": "Glycerol Esters of Wood Rosins",
+    "concern": "LOW",
+    "note": "Purified food-grade pine rosin ester acting as a beverage weighting agent in citrus carbonated soft drinks.",
+    "aliases": [
+      "ester gum",
+      "glyceryl abietate",
+      "INS 445"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E450",
+    "name": "Diphosphates",
+    "concern": "MEDIUM",
+    "note": "Inorganic pyrophosphate salts (including SAPP) acting as slow chemical leavening acids and meat emulsion binders.",
+    "aliases": [
+      "sodium acid pyrophosphate",
+      "SAPP",
+      "disodium diphosphate",
+      "tetrasodium pyrophosphate",
+      "INS 450",
+      "INS 450i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E451",
+    "name": "Triphosphates",
+    "concern": "MEDIUM",
+    "note": "Sodium and potassium tripolyphosphates utilized in seafood and poultry processing to retain natural moisture and tenderness.",
+    "aliases": [
+      "sodium tripolyphosphate",
+      "STPP",
+      "pentasodium triphosphate",
+      "INS 451",
+      "INS 451i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E452",
+    "name": "Polyphosphates",
+    "concern": "MEDIUM",
+    "note": "Long-chain condensed metaphosphates (including sodium hexametaphosphate) functioning as water softeners and protein dispersants.",
+    "aliases": [
+      "sodium hexametaphosphate",
+      "SHMP",
+      "graham's salt",
+      "INS 452",
+      "INS 452i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E459",
+    "name": "Beta-Cyclodextrin",
+    "concern": "LOW",
+    "note": "Cyclic oligosaccharide cavity molecule used to encapsulate, stabilize, and protect volatile food flavours and fat-soluble vitamins.",
+    "aliases": [
+      "betadex",
+      "beta-cycloamylose",
+      "INS 459"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E460",
+    "name": "Microcrystalline Cellulose",
+    "concern": "LOW",
+    "note": "Purified insoluble wood pulp cellulose used as an anti-caking agent in grated cheese and calorie-free fat replacer.",
+    "aliases": [
+      "cellulose gel",
+      "cellulose powder",
+      "MCC",
+      "avicel",
+      "INS 460",
+      "INS 460i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E461",
+    "name": "Methyl Cellulose",
+    "concern": "LOW",
+    "note": "Thermogelating cellulose ether that gels upon heating and liquefies on cooling; key structural binder in vegan burger patties.",
+    "aliases": [
+      "methylcellulose",
+      "methocel",
+      "INS 461"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E462",
+    "name": "Ethyl Cellulose",
+    "concern": "LOW",
+    "note": "Hydrophobic water-insoluble ethyl ether of cellulose used for moisture-barrier food encapsulation and capsule coatings.",
+    "aliases": [
+      "ethylcellulose",
+      "ethocel",
+      "INS 462"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E463",
+    "name": "Hydroxypropyl Cellulose",
+    "concern": "LOW",
+    "note": "Modified cellulose polymer with excellent film-forming and whipping properties used in whipped non-dairy toppings.",
+    "aliases": [
+      "hydroxypropylcellulose",
+      "klucel",
+      "INS 463"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E464",
+    "name": "Hydroxypropyl Methyl Cellulose",
+    "concern": "LOW",
+    "note": "Plant-derived cellulose ether used widely for vegetarian gelatin-free capsule shells and gluten-free bread structure.",
+    "aliases": [
+      "HPMC",
+      "hypromellose",
+      "hydroxypropylmethylcellulose",
+      "INS 464"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E465",
+    "name": "Ethyl Methyl Cellulose",
+    "concern": "LOW",
+    "note": "Modified cellulose ether combining ethyl and methyl substituents; stabilizing and aerating agent for aerated frostings.",
+    "aliases": [
+      "methylethylcellulose",
+      "INS 465"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E466",
+    "name": "Carboxymethylcellulose (Sodium CMC)",
+    "concern": "MEDIUM",
+    "note": "Modified cellulose polymer; linked in clinical studies to alterations in gut microbiome and intestinal mucus layer.",
+    "aliases": [
+      "sodium carboxymethyl cellulose",
+      "sodium CMC",
+      "cellulose gum",
+      "carmellose sodium",
+      "INS 466"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E467",
+    "name": "Ethyl Hydroxyethyl Cellulose",
+    "concern": "LOW",
+    "note": "Non-ionic cellulose derivative functioning as a binding agent in gluten-free bakery doughs.",
+    "aliases": [
+      "EHEC",
+      "ethylhydroxyethylcellulose",
+      "INS 467"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E468",
+    "name": "Crosslinked Sodium CMC",
+    "concern": "LOW",
+    "note": "Internally cross-linked sodium carboxymethylcellulose; superdisintegrant facilitating rapid water absorption in dietary tablets.",
+    "aliases": [
+      "croscarmellose sodium",
+      "crosslinked cellulose gum",
+      "INS 468"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E469",
+    "name": "Enzymatically Hydrolysed Carboxymethylcellulose",
+    "concern": "LOW",
+    "note": "Low-viscosity enzymatically depolymerized cellulose gum used as a fiber fortifier and stabilizer.",
+    "aliases": [
+      "enzymatically hydrolysed cellulose gum",
+      "INS 469"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E470a",
+    "name": "Sodium, Potassium and Calcium Salts of Fatty Acids",
+    "concern": "LOW",
+    "note": "Metallic soaps of natural stearic and oleic acids functioning as anti-caking lubricants in confectionery tableting.",
+    "aliases": [
+      "calcium stearate",
+      "sodium stearate",
+      "potassium stearate",
+      "INS 470a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E470b",
+    "name": "Magnesium Salts of Fatty Acids",
+    "concern": "LOW",
+    "note": "Food-grade magnesium stearate universally employed as a lubricating release agent in tablet compression and hard candies.",
+    "aliases": [
+      "magnesium stearate",
+      "magnesium distearate",
+      "INS 470b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E471",
+    "name": "Mono- and Diglycerides of Fatty Acids",
+    "concern": "MEDIUM",
+    "note": "Ubiquitous plant/animal emulsifier; may contain small amounts of industrial trans-fatty acid contaminants.",
+    "aliases": [
+      "glycerol monostearate",
+      "GMS",
+      "glyceryl distearate",
+      "INS 471"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E472a",
+    "name": "Acetic Acid Esters of Mono- and Diglycerides",
+    "concern": "LOW",
+    "note": "Acetylated monoglycerides used as flexible edible coatings on sausages and aerating agents in cake shortening.",
+    "aliases": [
+      "ACETEM",
+      "acetylated monoglycerides",
+      "INS 472a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E472b",
+    "name": "Lactic Acid Esters of Mono- and Diglycerides",
+    "concern": "LOW",
+    "note": "Lactylated emulsifier providing high overrun and airy texture in whipped toppings, mousses, and sponge cakes.",
+    "aliases": [
+      "LACTEM",
+      "lactyl monoglycerides",
+      "INS 472b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E472c",
+    "name": "Citric Acid Esters of Mono- and Diglycerides",
+    "concern": "LOW",
+    "note": "Citrated vegetable emulsifier and synergist for fat antioxidants in margarines, baby formulas, and mayonnaise.",
+    "aliases": [
+      "CITREM",
+      "citroglycerides",
+      "INS 472c"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E472d",
+    "name": "Tartaric Acid Esters of Mono- and Diglycerides",
+    "concern": "LOW",
+    "note": "Tartrate ester emulsifier used occasionally in bread improvers and specialty baking pastes.",
+    "aliases": [
+      "TATEM",
+      "tartaric monoglycerides",
+      "INS 472d"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E472e",
+    "name": "Diacetyltartaric Acid Esters of Mono- and Diglycerides",
+    "concern": "LOW",
+    "note": "Premier commercial dough strengthener (DATEM) that interacts with wheat gluten proteins to maximise oven spring loaf volume.",
+    "aliases": [
+      "DATEM",
+      "diacetyl tartaric acid ester",
+      "panodan",
+      "INS 472e"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E473",
+    "name": "Sucrose Esters of Fatty Acids",
+    "concern": "LOW",
+    "note": "High-HLB non-ionic emulsifiers synthesized from sucrose and vegetable fatty acids; inhibits heat-resistant bacterial spore growth.",
+    "aliases": [
+      "sucrose fatty acid esters",
+      "sucroesters",
+      "INS 473"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E474",
+    "name": "Sucroglycerides",
+    "concern": "LOW",
+    "note": "Composite emulsifiers formed by reacting sucrose with edible triglycerides; used in dairy drinks and canned soups.",
+    "aliases": [
+      "sucrose glycerides",
+      "INS 474"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E475",
+    "name": "Polyglycerol Esters of Fatty Acids",
+    "concern": "LOW",
+    "note": "Polyglycerol esters (PGE) offering broad emulsification properties in low-fat spreads, baked goods, and non-dairy creamers.",
+    "aliases": [
+      "PGE",
+      "polyglycerol fatty acid esters",
+      "INS 475"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E476",
+    "name": "Polyglycerol Polyricinoleate (PGPR)",
+    "concern": "MEDIUM",
+    "note": "Synthetic ricinoleic acid polymer emulsifier used to optimize chocolate viscosity and reduce cocoa butter.",
+    "aliases": [
+      "PGPR",
+      "polyglycerol polyricinoleate",
+      "polymuls",
+      "INS 476"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E477",
+    "name": "Propane-1,2-diol Esters of Fatty Acids",
+    "concern": "LOW",
+    "note": "Propylene glycol monoesters of fatty acids serving as crystal modifiers and aerating aids in cake batters.",
+    "aliases": [
+      "propylene glycol fatty acid esters",
+      "PGMS",
+      "INS 477"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E479b",
+    "name": "Thermally Oxidised Soya Bean Oil with Mono-Diglycerides",
+    "concern": "MEDIUM",
+    "note": "Heat-treated refined soybean oil reacted with mono-diglycerides (TOSOM); anti-spattering agent for commercial frying fats.",
+    "aliases": [
+      "TOSOM",
+      "thermally oxidized soybean oil",
+      "INS 479b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E481",
+    "name": "Sodium Stearoyl-2-Lactylate",
+    "concern": "LOW",
+    "note": "Widely used ionic dough conditioner (SSL) that complexes with starch amylose to delay staling in commercial sandwich breads.",
+    "aliases": [
+      "sodium stearoyl lactylate",
+      "SSL",
+      "INS 481",
+      "INS 481i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E482",
+    "name": "Calcium Stearoyl-2-Lactylate",
+    "concern": "LOW",
+    "note": "Calcium salt of stearoyl lactylic acid (CSL) functioning as an effective bread dough strengthener and pancake mix conditioner.",
+    "aliases": [
+      "calcium stearoyl lactylate",
+      "CSL",
+      "INS 482",
+      "INS 482i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E483",
+    "name": "Stearyl Tartrate",
+    "concern": "LOW",
+    "note": "Ester of stearyl alcohol and tartaric acid used as a secondary flour treatment agent in European bread-making.",
+    "aliases": [
+      "stearyl tartrate",
+      "INS 483"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E491",
+    "name": "Sorbitan Monostearate",
+    "concern": "LOW",
+    "note": "Synthetic lipophilic surfactant (Span 60) used universally to protect yeast cells during rehydration in active dry yeast.",
+    "aliases": [
+      "span 60",
+      "sorbitan stearate",
+      "INS 491"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E492",
+    "name": "Sorbitan Tristearate",
+    "concern": "LOW",
+    "note": "Hydrophobic sorbitan ester (Span 65) added to chocolate compound coatings to delay fat bloom crystallization.",
+    "aliases": [
+      "span 65",
+      "sorbitan tristearate",
+      "INS 492"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E493",
+    "name": "Sorbitan Monolaurate",
+    "concern": "LOW",
+    "note": "Liquid non-ionic emulsifier (Span 20) used as an antifoaming agent and water-in-oil stabilizer.",
+    "aliases": [
+      "span 20",
+      "sorbitan laurate",
+      "INS 493"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E494",
+    "name": "Sorbitan Monooleate",
+    "concern": "LOW",
+    "note": "Oily lipophilic surfactant (Span 80) employed in aerosol cooking oil sprays and vitamin oil emulsifications.",
+    "aliases": [
+      "span 80",
+      "sorbitan oleate",
+      "INS 494"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E495",
+    "name": "Sorbitan Monopalmitate",
+    "concern": "LOW",
+    "note": "Waxy solid non-ionic surfactant (Span 40) utilized in confectionery fat stabilization and dessert creamer blends.",
+    "aliases": [
+      "span 40",
+      "sorbitan palmitate",
+      "INS 495"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E500",
+    "name": "Sodium Carbonates",
+    "concern": "LOW",
+    "note": "Inorganic alkaline salts including sodium bicarbonate (baking soda); premier leavening base, ramen noodle alkali (kansui), and buffer.",
+    "aliases": [
+      "sodium bicarbonate",
+      "baking soda",
+      "soda ash",
+      "sodium sesquicarbonate",
+      "INS 500",
+      "INS 500ii"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E501",
+    "name": "Potassium Carbonates",
+    "concern": "LOW",
+    "note": "Alkaline potassium salts used in chocolate Dutching (alkalization), gingerbread dough, and traditional wine de-acidification.",
+    "aliases": [
+      "potassium bicarbonate",
+      "potassium carbonate",
+      "pearl ash",
+      "potash",
+      "INS 501",
+      "INS 501i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E503",
+    "name": "Ammonium Carbonates",
+    "concern": "LOW",
+    "note": "Baker's ammonia leavening salts yielding ultra-crisp crackers and biscuits; completely evaporates upon dry oven baking.",
+    "aliases": [
+      "ammonium bicarbonate",
+      "baker's ammonia",
+      "hartshorn",
+      "ammonium carbonate",
+      "INS 503",
+      "INS 503ii"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E504",
+    "name": "Magnesium Carbonates",
+    "concern": "LOW",
+    "note": "Insoluble mineral compound acting as an anti-caking agent in table salt, color retention agent in green vegetables, and antacid.",
+    "aliases": [
+      "magnesium carbonate",
+      "magnesite",
+      "INS 504",
+      "INS 504i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E507",
+    "name": "Hydrochloric Acid",
+    "concern": "LOW",
+    "note": "Strong mineral acid used for industrial starch hydrolysis, high-fructose corn syrup production, and pH neutralization.",
+    "aliases": [
+      "muriatic acid",
+      "hydrogen chloride aqueous",
+      "INS 507"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E508",
+    "name": "Potassium Chloride",
+    "concern": "LOW",
+    "note": "Naturally occurring mineral salt; predominant sodium-free mineral replacement for sodium chloride in low-sodium foods.",
+    "aliases": [
+      "sylvite",
+      "muriate of potash",
+      "potassium salt",
+      "INS 508"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E509",
+    "name": "Calcium Chloride",
+    "concern": "LOW",
+    "note": "Mineral salt indispensable as a firming agent in canned tomatoes, pickle pickling brine, and cheese curd coagulation.",
+    "aliases": [
+      "calcium dichloride",
+      "pickle crisp",
+      "INS 509"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E511",
+    "name": "Magnesium Chloride",
+    "concern": "LOW",
+    "note": "Natural seawater mineral (nigari) universally utilized as the traditional coagulant for making silken and firm tofu.",
+    "aliases": [
+      "nigari",
+      "magnesium dichloride",
+      "INS 511"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E512",
+    "name": "Stannous Chloride",
+    "concern": "MEDIUM",
+    "note": "Tin compound permitted in canned asparagus and bottled white carbonated drinks as an antioxidant to preserve color.",
+    "aliases": [
+      "tin dichloride",
+      "stannous salt",
+      "INS 512"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E513",
+    "name": "Sulphuric Acid",
+    "concern": "LOW",
+    "note": "Strong inorganic acid employed in industrial starch modification, alcoholic beverage wash neutralization, and cheese whey processing.",
+    "aliases": [
+      "sulfuric acid",
+      "oil of vitriol",
+      "INS 513"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E514",
+    "name": "Sodium Sulphates",
+    "concern": "LOW",
+    "note": "Neutral mineral salts utilized in caramel color manufacture and chewing gum base formulations.",
+    "aliases": [
+      "sodium sulfate",
+      "glauber's salt",
+      "disodium sulfate",
+      "INS 514"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E515",
+    "name": "Potassium Sulphates",
+    "concern": "LOW",
+    "note": "Inorganic potassium salts used in mineral-water formulation and low-sodium salt blend condiments.",
+    "aliases": [
+      "potassium sulfate",
+      "dipotassium sulfate",
+      "arcanite",
+      "INS 515"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E516",
+    "name": "Calcium Sulphate",
+    "concern": "LOW",
+    "note": "Naturally occurring mineral (gypsum); traditional firming tofu coagulant and essential calcium bread-dough conditioner.",
+    "aliases": [
+      "gypsum",
+      "plaster of paris mineral",
+      "calcium sulfate",
+      "INS 516"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E520",
+    "name": "Aluminium Sulphate",
+    "concern": "MEDIUM",
+    "note": "Aluminium salt acting as a firming agent in pickle processing and liquid egg white whipping aid.",
+    "aliases": [
+      "aluminum sulfate",
+      "cake alum",
+      "INS 520"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E521",
+    "name": "Aluminium Sodium Sulphate",
+    "concern": "MEDIUM",
+    "note": "Double sulfate salt (sodium alum) used as a slow-acting leavening acid in institutional double-acting baking powders.",
+    "aliases": [
+      "sodium alum",
+      "soda alum",
+      "SAS",
+      "INS 521"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E522",
+    "name": "Aluminium Potassium Sulphate",
+    "concern": "MEDIUM",
+    "note": "Traditional potassium alum used in home pickling for crispness, maraschino cherries, and water purification.",
+    "aliases": [
+      "potassium alum",
+      "common alum",
+      "potash alum",
+      "INS 522"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E523",
+    "name": "Aluminium Ammonium Sulphate",
+    "concern": "MEDIUM",
+    "note": "Ammonium alum salt utilized as a crisping agent in commercial pickled vegetables.",
+    "aliases": [
+      "ammonium alum",
+      "INS 523"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E524",
+    "name": "Sodium Hydroxide",
+    "concern": "LOW",
+    "note": "Strong caustic alkali used for traditional pretzel dipping lye baths, hominy processing (nixtamalization), and cocoa Dutching.",
+    "aliases": [
+      "caustic soda",
+      "lye",
+      "sodium hydrate",
+      "INS 524"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E525",
+    "name": "Potassium Hydroxide",
+    "concern": "LOW",
+    "note": "Alkaline processing aid employed in vegetable peeling, cocoa bean alkalization, and caramel color synthesis.",
+    "aliases": [
+      "caustic potash",
+      "potassium hydrate",
+      "INS 525"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E526",
+    "name": "Calcium Hydroxide",
+    "concern": "LOW",
+    "note": "Slaked lime indispensable for authentic corn nixtamalization (making masa for tortillas and corn chips) and pickling lime.",
+    "aliases": [
+      "slaked lime",
+      "pickling lime",
+      "cal hydrated lime",
+      "chuna",
+      "INS 526"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E527",
+    "name": "Ammonium Hydroxide",
+    "concern": "LOW",
+    "note": "Aqueous ammonia processing aid used for microbial control and pH adjustment in meat processing and cocoa bean alkalization.",
+    "aliases": [
+      "aqueous ammonia",
+      "ammonia water",
+      "INS 527"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E528",
+    "name": "Magnesium Hydroxide",
+    "concern": "LOW",
+    "note": "Inorganic alkaline mineral used for canned vegetable color retention and dietary magnesium fortification.",
+    "aliases": [
+      "milk of magnesia mineral",
+      "magnesium hydrate",
+      "INS 528"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E529",
+    "name": "Calcium Oxide",
+    "concern": "LOW",
+    "note": "Quicklime used as an alkaline dough conditioner, sugar refining flocculant, and nixtamalization precursor.",
+    "aliases": [
+      "quicklime",
+      "burnt lime",
+      "calcium monoxide",
+      "INS 529"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E530",
+    "name": "Magnesium Oxide",
+    "concern": "LOW",
+    "note": "Calcined magnesia used as an effective anti-caking agent in powdered drink mixes, cocoa, and confectionery powders.",
+    "aliases": [
+      "magnesia",
+      "calcined magnesia",
+      "INS 530"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E535",
+    "name": "Sodium Ferrocyanide",
+    "concern": "LOW",
+    "note": "Anti-caking crystal modifier added to iodized and free-flowing table salts; strongly bound cyanide does not decompose at culinary temperatures.",
+    "aliases": [
+      "yellow prussiate of soda",
+      "YPS",
+      "sodium hexacyanoferrate",
+      "INS 535"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E536",
+    "name": "Potassium Ferrocyanide",
+    "concern": "LOW",
+    "note": "Potassium salt anti-caking agent in table salt and clarifier for European white wines; evaluated as safe by EFSA within ADI.",
+    "aliases": [
+      "yellow prussiate of potash",
+      "potassium hexacyanoferrate",
+      "INS 536"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E541",
+    "name": "Sodium Aluminium Phosphate",
+    "concern": "MEDIUM",
+    "note": "Slow heat-activated leavening acid (SALP) in pancake mixes, refrigerated doughs, and processed cheese melting salts.",
+    "aliases": [
+      "SALP",
+      "sodium aluminum phosphate",
+      "levair",
+      "INS 541",
+      "INS 541i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E551",
+    "name": "Silicon Dioxide",
+    "concern": "LOW",
+    "note": "Insoluble amorphous silica widely added to spice powders, coffee creamers, and seasoning packets to ensure free-flowing behavior.",
+    "aliases": [
+      "silica",
+      "amorphous silica",
+      "silica gel",
+      "aerosil",
+      "INS 551"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E552",
+    "name": "Calcium Silicate",
+    "concern": "LOW",
+    "note": "Highly absorbent synthetic silicate anti-caking agent added to table salt, baking powder, and dry seasoning blends.",
+    "aliases": [
+      "synthetic calcium silicate",
+      "INS 552"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E553a",
+    "name": "Magnesium Silicate",
+    "concern": "LOW",
+    "note": "Synthetic magnesium silicate powder used as a clarification filter aid in frying oil reclamation and anti-caking agent.",
+    "aliases": [
+      "synthetic magnesium silicate",
+      "magnesol",
+      "INS 553a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E553b",
+    "name": "Talc",
+    "concern": "LOW",
+    "note": "Purified asbestos-free hydrous magnesium silicate mineral used as a surface dusting agent on chewing gum and confectionery.",
+    "aliases": [
+      "purified talc",
+      "talcum powder",
+      "french chalk",
+      "INS 553b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E554",
+    "name": "Sodium Aluminium Silicate",
+    "concern": "MEDIUM",
+    "note": "Aluminosilicate anti-caking agent in powdered foods; intake monitored for cumulative dietary aluminium exposure.",
+    "aliases": [
+      "sodium silicoaluminate",
+      "INS 554"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E555",
+    "name": "Potassium Aluminium Silicate",
+    "concern": "LOW",
+    "note": "Inert natural mica platelet mineral carrier substrate for pearlescent metallic food colours in cake decorations.",
+    "aliases": [
+      "potassium silicoaluminate",
+      "potassium aluminium silicate",
+      "mica carrier",
+      "INS 555"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E556",
+    "name": "Calcium Aluminium Silicate",
+    "concern": "MEDIUM",
+    "note": "Synthetic mineral anti-caking agent used in salt and dry seasonings.",
+    "aliases": [
+      "calcium aluminosilicate",
+      "INS 556"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E570",
+    "name": "Stearic Acid",
+    "concern": "LOW",
+    "note": "Natural saturated 18-carbon vegetable fatty acid used as an antifoaming agent, chewing gum plasticizer, and lubricant.",
+    "aliases": [
+      "octadecanoic acid",
+      "stearate",
+      "INS 570"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E574",
+    "name": "Gluconic Acid",
+    "concern": "LOW",
+    "note": "Mild organic hydroxy acid produced by enzymatic fermentation of glucose; gentle souring and sequestering agent.",
+    "aliases": [
+      "D-gluconic acid",
+      "dextronic acid",
+      "INS 574"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E575",
+    "name": "Glucono Delta-Lactone",
+    "concern": "LOW",
+    "note": "Neutral ester that hydrolyses slowly in water to release gluconic acid; premier coagulant for silken tofu and controlled chemical leavener.",
+    "aliases": [
+      "GDL",
+      "gluconolactone",
+      "D-glucono-1,5-lactone",
+      "INS 575"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E579",
+    "name": "Ferrous Gluconate",
+    "concern": "LOW",
+    "note": "Iron salt used to stabilize and darken the uniform black color of commercially cured ripe black olives.",
+    "aliases": [
+      "iron(II) gluconate",
+      "ferro-glucon",
+      "INS 579"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E585",
+    "name": "Ferrous Lactate",
+    "concern": "LOW",
+    "note": "Iron salt applied as an olive darkening agent and dietary iron fortification source in baby foods.",
+    "aliases": [
+      "iron(II) lactate",
+      "ferro-lactate",
+      "INS 585"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E620",
+    "name": "Glutamic Acid",
+    "concern": "LOW",
+    "note": "Naturally occurring proteinogenic non-essential amino acid responsible for the primary savory umami taste perception.",
+    "aliases": [
+      "L-glutamic acid",
+      "glutamate",
+      "2-aminopentanedioic acid",
+      "INS 620"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E621",
+    "name": "Monosodium Glutamate (MSG)",
+    "concern": "MEDIUM",
+    "note": "Sodium salt of glutamic acid producing umami taste; can trigger mild temporary sensitivities in vulnerable people.",
+    "aliases": [
+      "MSG",
+      "monosodium glutamate",
+      "ajinomoto",
+      "sodium glutamate",
+      "ve-tsin",
+      "INS 621"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E622",
+    "name": "Monopotassium Glutamate",
+    "concern": "LOW",
+    "note": "Potassium salt of glutamic acid used as a savory umami flavour enhancer in reduced-sodium soups and sauces.",
+    "aliases": [
+      "MPG",
+      "potassium glutamate",
+      "monopotassium L-glutamate",
+      "INS 622"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E623",
+    "name": "Calcium Diglutamate",
+    "concern": "LOW",
+    "note": "Calcium salt of glutamic acid serving as a mineral-enriching umami enhancer in dietary foods.",
+    "aliases": [
+      "calcium glutamate",
+      "CDG",
+      "calcium di-L-glutamate",
+      "INS 623"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E624",
+    "name": "Monoammonium Glutamate",
+    "concern": "LOW",
+    "note": "Ammonium glutamate salt utilized as a sodium-free umami seasoning in specialized low-sodium foods.",
+    "aliases": [
+      "ammonium glutamate",
+      "MAG",
+      "monoammonium L-glutamate",
+      "INS 624"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E625",
+    "name": "Magnesium Diglutamate",
+    "concern": "LOW",
+    "note": "Magnesium glutamate salt functioning as an umami flavor booster and bioavailable magnesium source.",
+    "aliases": [
+      "magnesium glutamate",
+      "dimagnesium glutamate",
+      "INS 625"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E626",
+    "name": "Guanylic Acid",
+    "concern": "LOW",
+    "note": "Natural purine ribonucleotide found in shiitake mushrooms; precursor to savory guanylate flavor enhancers.",
+    "aliases": [
+      "GMP",
+      "guanosine monophosphate",
+      "guanosine-5'-monophosphoric acid",
+      "INS 626"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E627",
+    "name": "Disodium Guanylate",
+    "concern": "LOW",
+    "note": "Nucleotide flavor enhancer often combined with MSG to amplify savory perception.",
+    "aliases": [
+      "sodium guanylate",
+      "disodium 5'-guanylate",
+      "GMP sodium",
+      "INS 627"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E628",
+    "name": "Dipotassium Guanylate",
+    "concern": "LOW",
+    "note": "Potassium nucleotide salt functioning as a sodium-free synergistic savory flavor intensifier.",
+    "aliases": [
+      "potassium guanylate",
+      "dipotassium 5'-guanylate",
+      "INS 628"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E629",
+    "name": "Calcium Guanylate",
+    "concern": "LOW",
+    "note": "Calcium salt of guanylic acid used in seasoning blends to synergize and deepen umami profiles.",
+    "aliases": [
+      "calcium 5'-guanylate",
+      "INS 629"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E630",
+    "name": "Inosinic Acid",
+    "concern": "LOW",
+    "note": "Natural nucleotide found predominantly in animal muscle tissue and fish; precursor to disodium inosinate.",
+    "aliases": [
+      "IMP",
+      "inosine monophosphate",
+      "inosine-5'-monophosphoric acid",
+      "INS 630"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E631",
+    "name": "Disodium Inosinate",
+    "concern": "LOW",
+    "note": "Purine nucleotide flavor enhancer; naturally present in meats and fish.",
+    "aliases": [
+      "sodium inosinate",
+      "disodium 5'-inosinate",
+      "IMP sodium",
+      "INS 631"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E632",
+    "name": "Dipotassium Inosinate",
+    "concern": "LOW",
+    "note": "Potassium salt of inosinic acid utilized in low-sodium bouillons and savoury seasonings.",
+    "aliases": [
+      "potassium inosinate",
+      "dipotassium 5'-inosinate",
+      "INS 632"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E633",
+    "name": "Calcium Inosinate",
+    "concern": "LOW",
+    "note": "Calcium inosinate nucleotide used to amplify savory broth tastes in snack food seasonings.",
+    "aliases": [
+      "calcium 5'-inosinate",
+      "INS 633"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E634",
+    "name": "Calcium 5'-Ribonucleotides",
+    "concern": "LOW",
+    "note": "Synergistic equal blend of calcium inosinate and calcium guanylate; potent umami amplifier.",
+    "aliases": [
+      "calcium ribonucleotides",
+      "INS 634"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E635",
+    "name": "Disodium 5'-Ribonucleotides",
+    "concern": "LOW",
+    "note": "Equimolar mixture of disodium inosinate and disodium guanylate (I+G); synergistically multiplies MSG umami flavor manifold.",
+    "aliases": [
+      "disodium ribonucleotides",
+      "I+G",
+      "ribotide",
+      "INS 635"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E640",
+    "name": "Glycine and its Sodium Salt",
+    "concern": "LOW",
+    "note": "Simplest amino acid; adds mild sweetness, masks metallic aftertastes of artificial sweeteners, and enhances savory richness.",
+    "aliases": [
+      "aminoacetic acid",
+      "glycocoll",
+      "sodium glycinate",
+      "INS 640"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E900",
+    "name": "Dimethylpolysiloxane",
+    "concern": "LOW",
+    "note": "Silicone polymer antifoaming agent added to commercial deep-frying oils and pineapple juice to suppress hazardous boiling foam.",
+    "aliases": [
+      "polydimethylsiloxane",
+      "PDMS",
+      "dimethicone food grade",
+      "INS 900",
+      "INS 900a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E901",
+    "name": "Beeswax",
+    "concern": "LOW",
+    "note": "Natural insect wax secreted by honeybees (Apis mellifera); provides a high-gloss protective glaze on gummies, chocolates, and citrus fruit.",
+    "aliases": [
+      "white beeswax",
+      "yellow beeswax",
+      "cera alba",
+      "cera flava",
+      "INS 901"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E902",
+    "name": "Candelilla Wax",
+    "concern": "LOW",
+    "note": "Natural plant wax harvested from the leaves of the northern Mexican Euphorbia antisyphilitica shrub; hard vegan glazing agent and gum base.",
+    "aliases": [
+      "candelilla",
+      "euphorbia wax",
+      "INS 902"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E903",
+    "name": "Carnauba Wax",
+    "concern": "LOW",
+    "note": "Hard vegetable wax from Brazilian palm fronds (Copernicia prunifera); gives the shiny, non-sticky coating on hard-shelled candies and apples.",
+    "aliases": [
+      "brazil wax",
+      "palm wax",
+      "carnauba",
+      "INS 903"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E904",
+    "name": "Shellac",
+    "concern": "LOW",
+    "note": "Natural resin secreted by the female lac insect (Kerria lacca); produces a durable moisture-barrier confectioner's glaze on jelly beans and chocolate panned items.",
+    "aliases": [
+      "confectioner's glaze",
+      "lac resin",
+      "candy glaze",
+      "pure food glaze",
+      "INS 904"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E905",
+    "name": "Microcrystalline Wax",
+    "concern": "LOW",
+    "note": "Refined petroleum hydrocarbon wax used as a protective coating on cheese rinds and chewing gum base.",
+    "aliases": [
+      "petroleum wax",
+      "micro wax",
+      "INS 905",
+      "INS 905c"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E914",
+    "name": "Oxidised Polyethylene Wax",
+    "concern": "LOW",
+    "note": "Synthetic polar wax approved in the EU strictly as a post-harvest surface coating on tropical fruits (melons, pineapples, bananas).",
+    "aliases": [
+      "oxidized PE wax",
+      "polyethylene wax oxidized",
+      "INS 914"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E920",
+    "name": "L-Cysteine",
+    "concern": "LOW",
+    "note": "Naturally occurring sulfur amino acid used as a dough conditioner in commercial bakeries to improve stretchability and reduce mixing time.",
+    "aliases": [
+      "cysteine",
+      "L-cysteine hydrochloride",
+      "INS 920"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E927b",
+    "name": "Carbamide (Urea)",
+    "concern": "LOW",
+    "note": "Synthetic compound added to sugar-free chewing gum to neutralize oral plaque acids and enhance tooth enamel remineralisation.",
+    "aliases": [
+      "carbamide",
+      "urea food grade",
+      "INS 927b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E938",
+    "name": "Argon",
+    "concern": "LOW",
+    "note": "Inert noble atmospheric gas used for sparging and oxygen displacement in premium bottled wines and edible specialty oils.",
+    "aliases": [
+      "argon gas",
+      "INS 938"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E939",
+    "name": "Helium",
+    "concern": "LOW",
+    "note": "Inert noble gas occasionally utilized for pressure checking and package seal integrity testing in food processing.",
+    "aliases": [
+      "helium gas",
+      "INS 939"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E941",
+    "name": "Nitrogen",
+    "concern": "LOW",
+    "note": "Inert diatomic gas used universally for headspace flushing in potato chip bags, liquid nitrogen dosing in beverages, and draught beer.",
+    "aliases": [
+      "nitrogen gas",
+      "liquid nitrogen",
+      "INS 941"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E942",
+    "name": "Nitrous Oxide",
+    "concern": "LOW",
+    "note": "Lipid-soluble aerosol propellant universally used in pressurized whipped cream cans.",
+    "aliases": [
+      "whippet gas",
+      "dinitrogen monoxide",
+      "INS 942"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E943a",
+    "name": "Butane",
+    "concern": "LOW",
+    "note": "Hydrocarbon aerosol propellant used in commercial non-stick pan release cooking oil sprays.",
+    "aliases": [
+      "n-butane",
+      "INS 943a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E943b",
+    "name": "Isobutane",
+    "concern": "LOW",
+    "note": "Branched hydrocarbon aerosol propellant utilized in pressurized cooking spray canisters.",
+    "aliases": [
+      "2-methylpropane",
+      "isobutane propellant",
+      "INS 943b"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E944",
+    "name": "Propane",
+    "concern": "LOW",
+    "note": "Clean-burning hydrocarbon propellant blended in commercial culinary aerosol oil canisters.",
+    "aliases": [
+      "propane propellant",
+      "INS 944"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E948",
+    "name": "Oxygen",
+    "concern": "LOW",
+    "note": "Atmospheric oxygen used in controlled-atmosphere fresh meat packaging to maintain bright red oxymyoglobin bloom.",
+    "aliases": [
+      "oxygen gas",
+      "INS 948"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E949",
+    "name": "Hydrogen",
+    "concern": "LOW",
+    "note": "Food-grade diatomic gas utilized in industrial catalytic hydrogenation of vegetable oils into margarines and shortenings.",
+    "aliases": [
+      "hydrogen gas",
+      "INS 949"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E950",
+    "name": "Acesulfame Potassium (Ace-K)",
+    "concern": "HIGH",
+    "note": "Calorie-free artificial sweetener; concerns raised over purity and potential methylene chloride manufacturing residues.",
+    "aliases": [
+      "acesulfame K",
+      "ace-K",
+      "sunett",
+      "sweet one",
+      "INS 950"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E951",
+    "name": "Aspartame",
+    "concern": "HIGH",
+    "note": "Intense artificial dipeptide sweetener; classified by WHO/IARC as possibly carcinogenic (Group 2B).",
+    "aliases": [
+      "nutrasweet",
+      "equal sweetener",
+      "aspartyl-phenylalanine-1-methyl ester",
+      "INS 951"
+    ],
+    "source": "IARC, JECFA, EFSA"
+  },
+  {
+    "code": "E952",
+    "name": "Cyclamic Acid and Salts",
+    "concern": "HIGH",
+    "note": "Non-caloric synthetic sweetener banned by US FDA since 1969 over animal bladder tumor concerns; permitted in EU and India.",
+    "aliases": [
+      "sodium cyclamate",
+      "cyclamate",
+      "calcium cyclamate",
+      "sucaryl",
+      "INS 952"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E953",
+    "name": "Isomalt",
+    "concern": "LOW",
+    "note": "Sugar alcohol derived from beet sugar; non-cariogenic and stable against caramelization, making it the premier medium for hard candy showpieces.",
+    "aliases": [
+      "isomaltitol",
+      "palatinit",
+      "hydrogenated isomaltulose",
+      "INS 953"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E954",
+    "name": "Saccharin and Salts",
+    "concern": "MEDIUM",
+    "note": "Oldest synthetic non-nutritive sweetener (300-400x sweeter than sucrose); exhibits metallic aftertaste, historically de-listed as human carcinogen by NTP.",
+    "aliases": [
+      "sodium saccharin",
+      "sweet'n low",
+      "benzoic sulfimide",
+      "calcium saccharin",
+      "INS 954"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E955",
+    "name": "Sucralose",
+    "concern": "MEDIUM",
+    "note": "Chlorinated sucrose derivative; stable non-caloric sweetener, questions remain over gut microbiome impact.",
+    "aliases": [
+      "splenda",
+      "trichlorogalactosucrose",
+      "1',6'-dichloro-1',6'-dideoxy-beta-D-fructofuranosyl-4-chloro-4-deoxy-alpha-D-galactopyranoside",
+      "INS 955"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E956",
+    "name": "Alitame",
+    "concern": "LOW",
+    "note": "High-intensity aspartic acid dipeptide sweetener (~2,000x sweeter than sugar); safe profile without phenylalanine release issues of aspartame.",
+    "aliases": [
+      "aclame",
+      "L-alpha-aspartyl-N-(2,2,4,4-tetramethyl-3-thietanyl)-D-alaninamide",
+      "INS 956"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E957",
+    "name": "Thaumatin",
+    "concern": "LOW",
+    "note": "Natural sweet protein isolated from the katemfe fruit of West Africa (Thaumatococcus daniellii); up to 2,000x sweeter than sugar.",
+    "aliases": [
+      "talin",
+      "katemfe sweet protein",
+      "INS 957"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E958",
+    "name": "Glycyrrhizin",
+    "concern": "MEDIUM",
+    "note": "Naturally sweet triterpene saponin glycoside extracted from licorice root (Glycyrrhiza glabra); excessive intake can provoke hypokalemia and hypertension.",
+    "aliases": [
+      "liquorice extract",
+      "glycyrrhizic acid",
+      "ammoniated glycyrrhizin",
+      "INS 958"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E959",
+    "name": "Neohesperidine DC",
+    "concern": "LOW",
+    "note": "Intense flavanone sweetener derived from bitter Seville oranges; exhibits potent flavor-modifying and bitterness-masking synergy.",
+    "aliases": [
+      "neohesperidin dihydrochalcone",
+      "NHDC",
+      "INS 959"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E960",
+    "name": "Steviol Glycosides",
+    "concern": "LOW",
+    "note": "Natural zero-calorie sweeteners purified from the leaves of the Stevia rebaudiana plant.",
+    "aliases": [
+      "stevia",
+      "rebaudioside A",
+      "reb-A",
+      "stevioside",
+      "reb-M",
+      "INS 960",
+      "INS 960a"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E961",
+    "name": "Neotame",
+    "concern": "LOW",
+    "note": "Ultra-potent synthetic dipeptide sweetener (7,000 to 13,000x sweeter than sucrose); highly stable and does not metabolize into free phenylalanine.",
+    "aliases": [
+      "newtame",
+      "N-(N-(3,3-dimethylbutyl)-L-alpha-aspartyl)-L-phenylalanine 1-methyl ester",
+      "INS 961"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E962",
+    "name": "Salt of Aspartame-Acesulfame",
+    "concern": "HIGH",
+    "note": "Co-crystallized equimolar salt of aspartame and acesulfame providing rapid synchronized sweetness onset.",
+    "aliases": [
+      "twinsweet",
+      "aspartame-acesulfame salt",
+      "INS 962"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E964",
+    "name": "Polyglycitol Syrup",
+    "concern": "LOW",
+    "note": "Hydrogenated starch hydrolysate polyol mixture providing bulk, body, and mild sweetness in sugar-free syrups and sweets.",
+    "aliases": [
+      "hydrogenated starch hydrolysate",
+      "HSH",
+      "polyglycitol",
+      "INS 964"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E965",
+    "name": "Maltitol",
+    "concern": "LOW",
+    "note": "Hydrogenated maltose sugar alcohol with 75-90% sweetness of sugar; significant digestive laxative effect.",
+    "aliases": [
+      "maltitol syrup",
+      "hydrogenated high maltose glucose syrup",
+      "lesys",
+      "INS 965",
+      "INS 965i"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E966",
+    "name": "Lactitol",
+    "concern": "LOW",
+    "note": "Disaccharide polyol produced by hydrogenation of milk lactose; gentle calorie-reduced sweetener and prebiotic dietary bulking agent.",
+    "aliases": [
+      "lactit",
+      "lactobiosit",
+      "INS 966"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E967",
+    "name": "Xylitol",
+    "concern": "LOW",
+    "note": "Natural five-carbon pentitol polyol derived from birch wood or corn cobs; proven anti-cariogenic tooth protection, toxic to canines.",
+    "aliases": [
+      "birch sugar",
+      "wood sugar alcohol",
+      "INS 967"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E968",
+    "name": "Erythritol",
+    "concern": "LOW",
+    "note": "Four-carbon sugar alcohol produced by fermentation of glucose; 70% as sweet as sugar with near-zero calories and superior digestive tolerance.",
+    "aliases": [
+      "erythrite",
+      "zerose",
+      "meso-erythritol",
+      "INS 968"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E969",
+    "name": "Advantame",
+    "concern": "LOW",
+    "note": "Ultra-high potency aspartame-vanillin derivative sweetener (~20,000x sweeter than sugar); FDA and EFSA approved with extreme thermal stability.",
+    "aliases": [
+      "advantame sweetener",
+      "INS 969"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1404",
+    "name": "Oxidised Starch",
+    "concern": "LOW",
+    "note": "Food starch treated with sodium hypochlorite; yields low-viscosity paste with high clarity and film-forming strength in batters.",
+    "aliases": [
+      "oxidized starch",
+      "bleached starch",
+      "INS 1404"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1410",
+    "name": "Monostarch Phosphate",
+    "concern": "LOW",
+    "note": "Starch esterified with orthophosphoric acid to improve paste clarity, freeze-thaw stability, and water holding.",
+    "aliases": [
+      "monostarch phosphate ester",
+      "INS 1410"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1412",
+    "name": "Distarch Phosphate",
+    "concern": "LOW",
+    "note": "Cross-linked modified starch with high shear resistance and acid stability utilized in canned gravies and retort pouches.",
+    "aliases": [
+      "crosslinked starch phosphate",
+      "INS 1412"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1413",
+    "name": "Phosphated Distarch Phosphate",
+    "concern": "LOW",
+    "note": "Dual-modified starch combining cross-linking and esterification for heavy-duty commercial food processing stability.",
+    "aliases": [
+      "phosphated distarch phosphate",
+      "INS 1413"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1414",
+    "name": "Acetylated Distarch Phosphate",
+    "concern": "LOW",
+    "note": "Cross-linked and acetylated specialty modified food starch commonly used in refrigerated cream yogurts and baby food jars.",
+    "aliases": [
+      "acetylated distarch phosphate",
+      "INS 1414"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1420",
+    "name": "Acetylated Starch",
+    "concern": "LOW",
+    "note": "Starch esterified with acetic anhydride to lower gelatinisation temperature and prevent retrogradation in frozen noodles.",
+    "aliases": [
+      "starch acetate",
+      "INS 1420"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1422",
+    "name": "Acetylated Distarch Adipate",
+    "concern": "LOW",
+    "note": "Versatile modified starch cross-linked with adipic anhydride; exceptional freeze-thaw and high-heat acid resistance in sauces and fruit pie fillings.",
+    "aliases": [
+      "acetylated distarch adipate",
+      "clearam",
+      "INS 1422"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1440",
+    "name": "Hydroxypropyl Starch",
+    "concern": "LOW",
+    "note": "Starch etherified with propylene oxide to yield high water-binding capacity and superior low-temperature cold stability.",
+    "aliases": [
+      "hydroxypropyl starch ether",
+      "INS 1440"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1442",
+    "name": "Hydroxypropyl Distarch Phosphate",
+    "concern": "LOW",
+    "note": "Extensively modified food starch with outstanding thermal, shear, and acid tolerance widely present in dairy desserts and gravies.",
+    "aliases": [
+      "HDP starch",
+      "hydroxypropyl distarch phosphate",
+      "INS 1442"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1450",
+    "name": "Starch Sodium Octenyl Succinate",
+    "concern": "LOW",
+    "note": "Amphiphilic modified starch (OSA starch) combining lipophilic and hydrophilic groups; exceptional beverage flavor oil emulsion stabilizer.",
+    "aliases": [
+      "OSA starch",
+      "sodium octenyl succinate starch",
+      "purity gum",
+      "INS 1450"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1451",
+    "name": "Acetylated Oxidised Starch",
+    "concern": "LOW",
+    "note": "Combined oxidized and acetylated starch used as a gelatin replacement in gum confections and jelly sweets.",
+    "aliases": [
+      "acetylated oxidized starch",
+      "INS 1451"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1452",
+    "name": "Starch Aluminium Octenyl Succinate",
+    "concern": "MEDIUM",
+    "note": "Aluminium-modified starch used for microencapsulation of vitamin preparations and dry food concentrates.",
+    "aliases": [
+      "aluminum octenyl succinate starch",
+      "INS 1452"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1505",
+    "name": "Triethyl Citrate",
+    "concern": "LOW",
+    "note": "Ethyl ester of citric acid used as a whipping aid for dried egg white powder and flavor oil carrier.",
+    "aliases": [
+      "ethyl citrate",
+      "citroflex 2",
+      "INS 1505"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1518",
+    "name": "Triacetin",
+    "concern": "LOW",
+    "note": "Triglyceride ester of glycerol and acetic acid used as a solvent and plasticizer in chewing gum and fruit flavor extracts.",
+    "aliases": [
+      "glyceryl triacetate",
+      "triacetyl glycerine",
+      "INS 1518"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1520",
+    "name": "Propylene Glycol",
+    "concern": "LOW",
+    "note": "Synthetic diol liquid used as a flavor extraction carrier, humectant in shredded coconut, and color solvent.",
+    "aliases": [
+      "propane-1,2-diol",
+      "1,2-dihydroxypropane",
+      "INS 1520"
+    ],
+    "source": "EFSA, JECFA"
+  },
+  {
+    "code": "E1521",
+    "name": "Polyethylene Glycol",
+    "concern": "LOW",
+    "note": "Synthetic hydrophilic polyether (PEG) used as a tablet binder, coating plasticizer, and antifoaming agent.",
+    "aliases": [
+      "PEG",
+      "macrogol",
+      "polyoxyethylene",
+      "INS 1521"
+    ],
+    "source": "EFSA, JECFA"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "productName": "Creamy Roasted Peanut Butter",
+  "category": "spreads",
+  "ingredients": [
+    { "name": "Roasted Peanuts", "percentage": 95.0 },
+    { "name": "Hydrogenated Vegetable Oil", "percentage": 3.5 },
+    { "name": "Iodised Salt", "percentage": 1.5 }
+  ],
+  "claims": [],
+  "declaredAllergens": ["Peanuts"],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "32g",
+    "servingsPerPackage": 15.0,
+    "energyKcal": 590.0,
+    "proteinG": 25.0,
+    "carbohydratesG": 20.0,
+    "totalSugarG": 6.0,
+    "addedSugarG": 0.0,
+    "totalFatG": 50.0,
+    "saturatedFatG": 10.0,
+    "transFatG": 0.0,
+    "fibreG": 6.0,
+    "sodiumMg": 350.0
+  }
+}

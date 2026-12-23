@@ -1,0 +1,30 @@
+{
+  "productName": "Spicy Masala Noodles with INS Additives",
+  "category": "noodles",
+  "ingredients": [
+    { "name": "Refined Wheat Flour (Maida)", "percentage": 70.0 },
+    { "name": "Edible Vegetable Oil (Palm Oil)", "percentage": 18.0 },
+    { "name": "Iodised Salt", "percentage": 4.0 },
+    { "name": "Emulsifier (INS 322)", "percentage": 1.0 },
+    { "name": "Acidity Regulator (INS 330)", "percentage": 1.0 },
+    { "name": "Preservative (INS 211)", "percentage": 0.5 },
+    { "name": "Flavour Enhancers (INS 627, INS 631)", "percentage": 0.5 }
+  ],
+  "claims": [],
+  "declaredAllergens": ["Gluten"],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "70g",
+    "servingsPerPackage": 1.0,
+    "energyKcal": 440.0,
+    "proteinG": 8.5,
+    "carbohydratesG": 62.0,
+    "totalSugarG": 2.5,
+    "addedSugarG": 0.5,
+    "totalFatG": 18.0,
+    "saturatedFatG": 8.0,
+    "transFatG": 0.1,
+    "fibreG": 3.0,
+    "sodiumMg": 780.0
+  }
+}

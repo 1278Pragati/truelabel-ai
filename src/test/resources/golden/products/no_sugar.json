@@ -1,0 +1,24 @@
+{
+  "productName": "Plain Rolled Quinoa Flakes",
+  "category": "cereals",
+  "ingredients": [
+    { "name": "Organic Quinoa Flakes", "percentage": 100.0 }
+  ],
+  "claims": [],
+  "declaredAllergens": [],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "100g",
+    "servingsPerPackage": 10.0,
+    "energyKcal": 368.0,
+    "proteinG": 14.1,
+    "carbohydratesG": 64.2,
+    "totalSugarG": null,
+    "addedSugarG": 0.0,
+    "totalFatG": 6.1,
+    "saturatedFatG": 0.5,
+    "transFatG": 0.0,
+    "fibreG": 7.0,
+    "sodiumMg": 5.0
+  }
+}

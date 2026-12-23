@@ -1,0 +1,428 @@
+[
+  {
+    "ingredient": "Wheat flour (atta), water, salt",
+    "expectedAllergens": ["Gluten"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Refined wheat flour (maida), sugar, palm oil",
+    "expectedAllergens": ["Gluten"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Desi ghee, chickpea flour (besan), sugar",
+    "expectedAllergens": ["Lupin", "Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Fresh paneer, tomato gravy, spices",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Roasted peanuts (moongfali), salt",
+    "expectedAllergens": ["Peanuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Singdana (peanuts), red chili powder, salt",
+    "expectedAllergens": ["Peanuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Shengdana chikki with jaggery",
+    "expectedAllergens": ["Peanuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Coconut milk, water, guar gum",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Organic soy milk, cane sugar, sea salt",
+    "expectedAllergens": ["Soybeans"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Almond milk, calcium carbonate, sea salt",
+    "expectedAllergens": ["Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Oat milk, sunflower oil, sea salt",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Cashew milk, filtered water, sea salt",
+    "expectedAllergens": ["Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Rice milk, cocoa powder, vanilla extract",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Cocoa butter, cocoa mass, unrefined cane sugar",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Shea butter, sugar, vanilla bean",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Cream of tartar, sodium bicarbonate, cornstarch",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Coconut cream, mango puree, sugar",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Roasted peanut butter, pink salt",
+    "expectedAllergens": ["Peanuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Creamy almond butter, sea salt",
+    "expectedAllergens": ["Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Dairy butter, sugar, wheat flour",
+    "expectedAllergens": ["Gluten", "Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Pure makkhan, water, salt",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Skimmed milk solids, cocoa butter, sugar",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Whey protein isolate, stevia, cocoa powder",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Vanilla ice cream (milk, cream, sugar)",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Fresh malai, cardamom, saffron",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Dahi (curd), water, roasted cumin, black salt",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Spiced chaas (buttermilk), mint, salt",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Mawa (khoya), sugar, pistachios",
+    "expectedAllergens": ["Milk", "Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Chhena rasgulla in sugar syrup",
+    "expectedAllergens": ["Milk"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Egg white powder, sugar, vanilla extract",
+    "expectedAllergens": ["Eggs"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Boiled anda (egg), black pepper, salt",
+    "expectedAllergens": ["Eggs"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Chicken broth, carrots, celery, black pepper",
+    "expectedAllergens": ["Celery"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Fish sauce (anchovy, salt), water, sugar",
+    "expectedAllergens": ["Fish"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Rohu fish fillet, turmeric, mustard oil",
+    "expectedAllergens": ["Fish", "Mustard"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Dried shrimp (jhinga), red chili, garlic",
+    "expectedAllergens": ["Crustaceans"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Kekda (crab meat), black pepper, coconut oil",
+    "expectedAllergens": ["Crustaceans"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Gelatin (E441), sugar, water, citric acid",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Sugar, colour (carmine E120), natural flavours",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Glazing agent (shellac E904), confectioner glaze",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Sugar, cocoa butter, emulsifier (E322)",
+    "expectedAllergens": ["Soybeans"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Cocoa mass, sugar, emulsifier (INS 322)",
+    "expectedAllergens": ["Soybeans"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Dark chocolate, sunflower lecithin (E322), vanilla",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Cocoa butter, emulsifier (INS 322 (sunflower)), sugar",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Bread with emulsifier (E471), yeast, sugar",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": null, "VEGETARIAN": null, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Biscuits with emulsifier (INS 471), sugar, salt",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": null, "VEGETARIAN": null, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Seasoning with flavour enhancer (E631), salt, spices",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": null, "VEGETARIAN": null, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Soup mix with flavour enhancer (E627), onion powder",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": null, "VEGETARIAN": null, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Mineral powder with bone phosphate (E542)",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": false, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Flour treatment agent (L-cysteine E920), salt",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": null, "VEGETARIAN": null, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Rice flakes, sugar. Contains: Milk, Soy.",
+    "expectedAllergens": ["Milk", "Soybeans"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Corn grits, oil, salt. Allergen advice: Contains Wheat and Barley.",
+    "expectedAllergens": ["Gluten"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Rice puffs, sugar. Contains: Tree nuts (Almonds).",
+    "expectedAllergens": ["Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Rolled oats, dried cranberries. May contain peanuts.",
+    "expectedAllergens": [],
+    "expectedMayContain": ["Peanuts"],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Dark chocolate bar. Allergen advice: May contain traces of milk.",
+    "expectedAllergens": [],
+    "expectedMayContain": ["Milk"],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Chickpea flour, sesame oil. May contain: Gluten.",
+    "expectedAllergens": ["Sesame"],
+    "expectedMayContain": ["Gluten"],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Gluten-free oats, chia seeds, maple syrup",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Gluten free rolled oats, pumpkin seeds",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Barley malt extract, cocoa powder, sugar",
+    "expectedAllergens": ["Gluten"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Malt extract, sugar, palm kernel oil",
+    "expectedAllergens": ["Gluten"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Dalia (broken wheat), turmeric, ginger",
+    "expectedAllergens": ["Gluten"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Roasted suji (semolina), green chilies, curry leaves",
+    "expectedAllergens": ["Gluten"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Sooji, mustard seeds, curry leaves, oil",
+    "expectedAllergens": ["Gluten", "Mustard"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Rawa laddu (rawa, sugar, cashew, ghee)",
+    "expectedAllergens": ["Gluten", "Milk", "Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": false, "VEGAN": false, "VEGETARIAN": true, "DAIRY_FREE": false }
+  },
+  {
+    "ingredient": "Soya chunks (bari), onion, cumin, turmeric",
+    "expectedAllergens": ["Soybeans"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Kaju katli (cashews, sugar, water)",
+    "expectedAllergens": ["Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Badam milk (almonds, saffron, sugar)",
+    "expectedAllergens": ["Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Akhrot (walnuts), jaggery, cardamom",
+    "expectedAllergens": ["Tree Nuts"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "White sesame seeds (til), jaggery, cardamom",
+    "expectedAllergens": ["Sesame"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Pure cold-pressed mustard oil (sarson ka tel)",
+    "expectedAllergens": ["Mustard"],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Roasted eggplant (baingan), garlic, olive oil",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  },
+  {
+    "ingredient": "Roasted butternut squash, olive oil, rosemary",
+    "expectedAllergens": [],
+    "expectedMayContain": [],
+    "expectedDietTags": { "GLUTEN_FREE": true, "VEGAN": true, "VEGETARIAN": true, "DAIRY_FREE": true }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "productName": "Artisanal Roasted Chickpea Mix",
+  "category": "snacks",
+  "ingredients": [
+    { "name": "Roasted Chickpeas", "percentage": 90.0 },
+    { "name": "Olive Oil", "percentage": 8.0 },
+    { "name": "Sea Salt", "percentage": 2.0 }
+  ],
+  "claims": [],
+  "declaredAllergens": [],
+  "mayContain": [],
+  "composition": {
+    "servingSize": "handful",
+    "servingsPerPackage": 1.0,
+    "energyKcal": 180.0,
+    "proteinG": 8.0,
+    "carbohydratesG": 22.0,
+    "totalSugarG": 1.5,
+    "addedSugarG": 0.0,
+    "totalFatG": 6.0,
+    "saturatedFatG": 0.8,
+    "transFatG": 0.0,
+    "fibreG": 5.0,
+    "sodiumMg": 150.0
+  }
+}

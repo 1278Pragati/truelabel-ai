@@ -1,0 +1,45 @@
+# Build outputs and dependencies
+target/
+.mvn/
+mvnw
+mvnw.cmd
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+dist/
+.angular/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# IDE & Editor artifacts
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+__MACOSX/
+ehthumbs.db
+Thumbs.db
+
+# Markdown & documentation
+HELP.md
+README.md
