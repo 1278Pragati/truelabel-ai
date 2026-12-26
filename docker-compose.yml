@@ -43,6 +43,7 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       AUTH_COOKIE_REFRESH: ${AUTH_COOKIE_REFRESH:-true}
       AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-true}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       MAIL_ENABLED: ${MAIL_ENABLED:-false}
       FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:4200}
       SMTP_HOST: ${SMTP_HOST:-}
@@ -85,6 +86,7 @@ services:
       - "4200:8080"
     environment:
       API_BASE_URL: ${API_BASE_URL:-http://localhost:8080}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       FEATURE_URL_SCAN: ${FEATURE_URL_SCAN:-false}
     depends_on:
       - app

@@ -14,6 +14,8 @@ describe('RegisterComponent', () => {
 
   const mockAuthService = {
     register: vi.fn(),
+    getAuthProviders: vi.fn(),
+    loginWithGoogle: vi.fn(),
   };
 
   const mockToastService = {
@@ -23,6 +25,9 @@ describe('RegisterComponent', () => {
 
   beforeEach(async () => {
     vi.resetAllMocks();
+    mockAuthService.getAuthProviders.mockReturnValue(
+      of({ googleEnabled: false, googleClientId: null }),
+    );
 
     await TestBed.configureTestingModule({
       imports: [RegisterComponent],
@@ -116,5 +121,11 @@ describe('RegisterComponent', () => {
     const link = (fixture.nativeElement as HTMLElement).querySelector('a[href="/privacy"]');
     expect(link).toBeTruthy();
     expect(link?.textContent).toContain('Privacy Notice');
+  });
+
+  it('should notify and navigate to /scan on Google authentication success', () => {
+    component.onGoogleAuthenticated();
+    expect(mockToastService.success).toHaveBeenCalledWith('Signed in with Google!');
+    expect(router.navigate).toHaveBeenCalledWith(['/scan']);
   });
 });

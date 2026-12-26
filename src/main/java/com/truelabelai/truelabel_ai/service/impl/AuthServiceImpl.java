@@ -2,9 +2,11 @@ package com.truelabelai.truelabel_ai.service.impl;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
+import com.truelabelai.truelabel_ai.dto.request.GoogleLoginRequest;
 import com.truelabelai.truelabel_ai.dto.request.LoginRequest;
 import com.truelabelai.truelabel_ai.dto.request.RefreshTokenRequest;
 import com.truelabelai.truelabel_ai.dto.request.RegisterRequest;
+import com.truelabelai.truelabel_ai.dto.response.AuthProvidersResponse;
 import com.truelabelai.truelabel_ai.dto.response.AuthResponse;
 import com.truelabelai.truelabel_ai.entity.RefreshToken;
 import com.truelabelai.truelabel_ai.entity.User;
@@ -18,6 +20,7 @@ import com.truelabelai.truelabel_ai.repository.RefreshTokenRepository;
 import com.truelabelai.truelabel_ai.repository.UserRepository;
 import com.truelabelai.truelabel_ai.service.AuthService;
 import com.truelabelai.truelabel_ai.service.CurrentUserProvider;
+import com.truelabelai.truelabel_ai.service.GoogleTokenVerifier;
 import com.truelabelai.truelabel_ai.service.MailSender;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,6 +65,7 @@ public class AuthServiceImpl implements AuthService {
     private final MailSender mailSender;
     private final com.truelabelai.truelabel_ai.config.TokenVersionValidator tokenVersionValidator;
     private final CurrentUserProvider currentUserProvider;
+    private final GoogleTokenVerifier googleTokenVerifier;
 
     @Autowired
     public AuthServiceImpl(
@@ -73,7 +77,8 @@ public class AuthServiceImpl implements AuthService {
             EmailVerificationTokenRepository emailVerificationTokenRepository,
             MailSender mailSender,
             com.truelabelai.truelabel_ai.config.TokenVersionValidator tokenVersionValidator,
-            @Autowired(required = false) CurrentUserProvider currentUserProvider) {
+            @Autowired(required = false) CurrentUserProvider currentUserProvider,
+            @Autowired(required = false) GoogleTokenVerifier googleTokenVerifier) {
         this.userRepository = userRepository;
         this.refreshTokenRepository = refreshTokenRepository;
         this.passwordEncoder = passwordEncoder;
@@ -83,6 +88,22 @@ public class AuthServiceImpl implements AuthService {
         this.mailSender = mailSender;
         this.tokenVersionValidator = tokenVersionValidator;
         this.currentUserProvider = currentUserProvider;
+        this.googleTokenVerifier = googleTokenVerifier;
+    }
+
+    public AuthServiceImpl(
+            UserRepository userRepository,
+            RefreshTokenRepository refreshTokenRepository,
+            PasswordEncoder passwordEncoder,
+            JwtEncoder jwtEncoder,
+            PasswordResetTokenRepository passwordResetTokenRepository,
+            EmailVerificationTokenRepository emailVerificationTokenRepository,
+            MailSender mailSender,
+            com.truelabelai.truelabel_ai.config.TokenVersionValidator tokenVersionValidator,
+            CurrentUserProvider currentUserProvider) {
+        this(userRepository, refreshTokenRepository, passwordEncoder, jwtEncoder,
+                passwordResetTokenRepository, emailVerificationTokenRepository,
+                mailSender, tokenVersionValidator, currentUserProvider, null);
     }
 
     public AuthServiceImpl(
@@ -96,7 +117,7 @@ public class AuthServiceImpl implements AuthService {
             com.truelabelai.truelabel_ai.config.TokenVersionValidator tokenVersionValidator) {
         this(userRepository, refreshTokenRepository, passwordEncoder, jwtEncoder,
                 passwordResetTokenRepository, emailVerificationTokenRepository,
-                mailSender, tokenVersionValidator, null);
+                mailSender, tokenVersionValidator, null, null);
     }
 
     private record FailureTracker(int attempts, Instant windowStart) {}
@@ -158,10 +179,10 @@ public class AuthServiceImpl implements AuthService {
         User user = userRepository.findByEmailIgnoreCase(normalizedEmail).orElse(null);
 
         boolean passwordMatches = false;
-        if (user != null) {
+        if (user != null && user.getPasswordHash() != null) {
             passwordMatches = passwordEncoder.matches(request.getPassword(), user.getPasswordHash());
         } else {
-            // Constant-time path: always run BCrypt even when user is missing
+            // Constant-time path: always run BCrypt even when user is missing or OAuth-only
             passwordEncoder.matches(request.getPassword() != null ? request.getPassword() : "", DUMMY_BCRYPT_HASH);
         }
 
@@ -185,6 +206,67 @@ public class AuthServiceImpl implements AuthService {
         String rawRefreshToken = createAndSaveRefreshToken(user);
 
         return buildAuthResponse(user, accessToken, rawRefreshToken);
+    }
+
+    @Override
+    @Transactional
+    public AuthResponse loginWithGoogle(GoogleLoginRequest request) {
+        if (googleTokenVerifier == null || !googleTokenVerifier.isEnabled()) {
+            throw new com.truelabelai.truelabel_ai.exception.ValidationFailedException("Google sign-in is not configured on this server.");
+        }
+
+        GoogleTokenVerifier.GoogleUserInfo googleUser = googleTokenVerifier.verify(request.getIdToken());
+
+        User user = userRepository.findByGoogleSub(googleUser.sub()).orElse(null);
+
+        if (user == null) {
+            User existingByEmail = userRepository.findByEmailIgnoreCase(googleUser.email()).orElse(null);
+            if (existingByEmail != null) {
+                if (existingByEmail.getGoogleSub() != null && !existingByEmail.getGoogleSub().equals(googleUser.sub())) {
+                    throw new UnauthorizedException("This email is linked to a different Google account.");
+                }
+                if (!Boolean.TRUE.equals(existingByEmail.getEmailVerified())) {
+                    throw new ConflictException(
+                            "An unverified account already exists with this email. Please sign in with your password and verify your email first, or use Forgot password.");
+                }
+                existingByEmail.setGoogleSub(googleUser.sub());
+                user = userRepository.save(existingByEmail);
+                log.info("Linked Google account to existing verified user id: {}", user.getId());
+            } else {
+                User newUser = User.builder()
+                        .email(googleUser.email())
+                        .passwordHash(null)
+                        .googleSub(googleUser.sub())
+                        .authProvider("GOOGLE")
+                        .displayName(googleUser.displayName())
+                        .role(Role.USER)
+                        .emailVerified(true)
+                        .enabled(true)
+                        .build();
+                user = userRepository.save(newUser);
+                log.info("Registered new Google OAuth user with id: {}", user.getId());
+            }
+        }
+
+        if (Boolean.FALSE.equals(user.getEnabled())) {
+            throw new UnauthorizedException("This account has been disabled.");
+        }
+
+        loginFailureCache.invalidate(user.getEmail().toLowerCase(Locale.ROOT));
+
+        String accessToken = generateAccessToken(user);
+        String rawRefreshToken = createAndSaveRefreshToken(user);
+
+        return buildAuthResponse(user, accessToken, rawRefreshToken);
+    }
+
+    @Override
+    public AuthProvidersResponse getAuthProviders() {
+        boolean googleEnabled = googleTokenVerifier != null && googleTokenVerifier.isEnabled();
+        return AuthProvidersResponse.builder()
+                .googleEnabled(googleEnabled)
+                .googleClientId(googleEnabled ? googleTokenVerifier.getClientId() : null)
+                .build();
     }
 
     @Override

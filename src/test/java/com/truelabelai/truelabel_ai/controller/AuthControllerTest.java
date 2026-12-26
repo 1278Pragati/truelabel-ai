@@ -2,8 +2,13 @@ package com.truelabelai.truelabel_ai.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.truelabelai.truelabel_ai.dto.request.ForgotPasswordRequest;
+import com.truelabelai.truelabel_ai.dto.request.GoogleLoginRequest;
 import com.truelabelai.truelabel_ai.dto.request.ResetPasswordRequest;
 import com.truelabelai.truelabel_ai.dto.request.VerifyEmailRequest;
+import com.truelabelai.truelabel_ai.dto.response.AuthProvidersResponse;
+import com.truelabelai.truelabel_ai.dto.response.AuthResponse;
+import com.truelabelai.truelabel_ai.dto.response.UserResponse;
+import com.truelabelai.truelabel_ai.enums.Role;
 import com.truelabelai.truelabel_ai.exception.ValidationFailedException;
 import com.truelabelai.truelabel_ai.service.AuthService;
 import org.junit.jupiter.api.DisplayName;
@@ -18,7 +23,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -168,5 +175,61 @@ class AuthControllerTest {
                         .with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("Email is already verified."));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/auth/providers returns Google OAuth config")
+    void testGetProviders() throws Exception {
+        when(authService.getAuthProviders()).thenReturn(AuthProvidersResponse.builder()
+                .googleEnabled(true)
+                .googleClientId("test-client.apps.googleusercontent.com")
+                .build());
+
+        mockMvc.perform(get("/api/v1/auth/providers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.googleEnabled").value(true))
+                .andExpect(jsonPath("$.googleClientId").value("test-client.apps.googleusercontent.com"));
+    }
+
+    @Test
+    @DisplayName("POST /api/v1/auth/google returns 200 with AuthResponse and refresh cookie")
+    void testGoogleLoginSuccess() throws Exception {
+        AuthResponse authResponse = AuthResponse.builder()
+                .accessToken("access-jwt")
+                .refreshToken("refresh-tok")
+                .tokenType("Bearer")
+                .expiresIn(900)
+                .user(UserResponse.builder()
+                        .id(5L)
+                        .email("reader@gmail.com")
+                        .role(Role.USER)
+                        .authProvider("GOOGLE")
+                        .hasPassword(false)
+                        .emailVerified(true)
+                        .build())
+                .build();
+        when(authService.loginWithGoogle(any(GoogleLoginRequest.class))).thenReturn(authResponse);
+
+        mockMvc.perform(post("/api/v1/auth/google")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new GoogleLoginRequest("google-id-token"))))
+                .andExpect(status().isOk())
+                .andExpect(header().exists("Set-Cookie"))
+                .andExpect(jsonPath("$.accessToken").value("access-jwt"))
+                .andExpect(jsonPath("$.user.email").value("reader@gmail.com"))
+                .andExpect(jsonPath("$.user.authProvider").value("GOOGLE"));
+    }
+
+    @Test
+    @DisplayName("POST /api/v1/auth/google with blank idToken returns 400")
+    void testGoogleLoginBlankTokenReturns400() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/google")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new GoogleLoginRequest(""))))
+                .andExpect(status().isBadRequest());
+
+        verify(authService, never()).loginWithGoogle(any());
     }
 }

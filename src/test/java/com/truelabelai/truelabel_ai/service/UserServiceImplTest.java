@@ -203,4 +203,42 @@ class UserServiceImplTest {
 
         verify(userRepository, never()).save(any());
     }
+
+    @Test
+    @DisplayName("deleteCurrentUser: Google-only user confirms deletion by typing DELETE")
+    void testDeleteGoogleOnlyUserRequiresDeleteConfirmation() {
+        User googleUser = User.builder()
+                .id(77L)
+                .email("google77@gmail.com")
+                .passwordHash(null)
+                .authProvider("GOOGLE")
+                .role(Role.USER)
+                .build();
+        when(currentUserProvider.getCurrentUser()).thenReturn(googleUser);
+
+        assertThrows(UnauthorizedException.class, () -> userService.deleteCurrentUser("wrong"));
+        verify(userRepository, never()).delete(any());
+
+        userService.deleteCurrentUser("DELETE");
+        verify(productAuditRepository).anonymizeUserId(77L);
+        verify(refreshTokenRepository).revokeAllByUserId(77L);
+        verify(userRepository).delete(googleUser);
+    }
+
+    @Test
+    @DisplayName("changeCurrentUserPassword: Google-only user receives ValidationFailedException")
+    void testChangePasswordRejectsGoogleOnlyUser() {
+        User googleUser = User.builder()
+                .id(78L)
+                .email("google78@gmail.com")
+                .passwordHash(null)
+                .authProvider("GOOGLE")
+                .role(Role.USER)
+                .build();
+        when(currentUserProvider.getCurrentUser()).thenReturn(googleUser);
+
+        assertThrows(ValidationFailedException.class,
+                () -> userService.changeCurrentUserPassword("OldPass123!", "NewSecret456!"));
+        verify(userRepository, never()).save(any());
+    }
 }

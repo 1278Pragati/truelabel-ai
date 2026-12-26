@@ -31,6 +31,12 @@ public class UserResponse {
     @Schema(description = "Whether the user's email address has been verified", example = "true")
     private Boolean emailVerified;
 
+    @Schema(description = "Primary authentication provider (LOCAL or GOOGLE)", example = "LOCAL")
+    private String authProvider;
+
+    @Schema(description = "Whether the account currently has a local password set", example = "true")
+    private Boolean hasPassword;
+
     @Schema(description = "Timestamp when the user account was created", example = "2026-10-25T19:50:00")
     private LocalDateTime createdAt;
 

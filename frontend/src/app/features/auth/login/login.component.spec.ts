@@ -14,6 +14,8 @@ describe('LoginComponent', () => {
 
   const mockAuthService = {
     login: vi.fn(),
+    getAuthProviders: vi.fn(),
+    loginWithGoogle: vi.fn(),
   };
 
   const mockToastService = {
@@ -23,6 +25,9 @@ describe('LoginComponent', () => {
 
   beforeEach(async () => {
     vi.resetAllMocks();
+    mockAuthService.getAuthProviders.mockReturnValue(
+      of({ googleEnabled: false, googleClientId: null }),
+    );
 
     await TestBed.configureTestingModule({
       imports: [LoginComponent],
@@ -115,5 +120,14 @@ describe('LoginComponent', () => {
     const link = fixture.nativeElement.querySelector('a[routerLink="/forgot-password"]');
     expect(link).toBeTruthy();
     expect(link.textContent).toContain('Forgot password?');
+  });
+
+  it('should notify and navigate on Google authentication success', () => {
+    component.generalError.set('previous error');
+    component.onGoogleAuthenticated();
+
+    expect(component.generalError()).toBeNull();
+    expect(mockToastService.success).toHaveBeenCalledWith('Logged in with Google');
+    expect(router.navigateByUrl).toHaveBeenCalledWith('/scan');
   });
 });

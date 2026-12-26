@@ -3,8 +3,10 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AppConfigService } from '../core/config/app-config.service';
 import {
+  AuthProvidersResponse,
   AuthResponse,
   ForgotPasswordRequest,
+  GoogleLoginRequest,
   LoginRequest,
   RefreshTokenRequest,
   RegisterRequest,
@@ -29,6 +31,16 @@ export class AuthApiService {
 
   login(payload: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/login`, payload);
+  }
+
+  loginWithGoogle(payload: GoogleLoginRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.baseUrl}/google`, payload, {
+      withCredentials: true,
+    });
+  }
+
+  getProviders(): Observable<AuthProvidersResponse> {
+    return this.http.get<AuthProvidersResponse>(`${this.baseUrl}/providers`);
   }
 
   refresh(payload: RefreshTokenRequest): Observable<AuthResponse> {

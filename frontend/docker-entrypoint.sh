@@ -3,12 +3,14 @@ set -e
 
 # Default API URL and feature flags if not provided
 TARGET_API_URL="${API_BASE_URL:-http://localhost:8080}"
+TARGET_GOOGLE_CLIENT_ID="${GOOGLE_CLIENT_ID:-}"
 TARGET_URL_SCAN="${FEATURE_URL_SCAN:-false}"
 
 # Generate runtime config.json for the Angular application
 cat <<EOF > /usr/share/nginx/html/config.json
 {
   "apiBaseUrl": "${TARGET_API_URL}",
+  "googleClientId": "${TARGET_GOOGLE_CLIENT_ID}",
   "features": {
     "urlScan": ${TARGET_URL_SCAN}
   }

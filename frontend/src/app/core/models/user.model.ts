@@ -1,11 +1,23 @@
 import { components } from '../../api/generated/schema';
 import { DietPreference } from '../constants/allergens.constant';
 
-export type UserResponse = components['schemas']['UserResponse'];
+export type UserResponse = components['schemas']['UserResponse'] & {
+  authProvider?: string;
+  hasPassword?: boolean;
+};
 export type AuthResponse = components['schemas']['AuthResponse'];
 export type RegisterRequest = components['schemas']['RegisterRequest'];
 export type LoginRequest = components['schemas']['LoginRequest'];
 export type RefreshTokenRequest = components['schemas']['RefreshTokenRequest'];
+
+export interface GoogleLoginRequest {
+  idToken: string;
+}
+
+export interface AuthProvidersResponse {
+  googleEnabled: boolean;
+  googleClientId: string | null;
+}
 export interface ScanResponse {
   scanId: number;
   productId: number;

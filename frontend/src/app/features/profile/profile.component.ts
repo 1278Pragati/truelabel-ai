@@ -398,21 +398,35 @@ import { ErrorStateComponent } from '../../shared/components/error-state/error-s
 
           <!-- Change Password Section -->
           <div class="border-2 border-[#21162B] p-4 bg-[#FFF5DC] dark:bg-[#191024] space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-[#21162B] dark:text-[#FFF5DC]">Change Password</h3>
-                <p class="text-2xs text-[#5C434B] dark:text-[#C9B7DE]">Update your account password</p>
+            @if (user()?.hasPassword === false) {
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-[#21162B] dark:text-[#FFF5DC]">Google Sign-In Account</h3>
+                  <p class="text-2xs text-[#5C434B] dark:text-[#C9B7DE]">
+                    You sign in with Google, so no local password is set. You can add one anytime via Forgot Password.
+                  </p>
+                </div>
+                <span class="manga-box-sm bg-[#54DCE0] text-[#21162B] px-2.5 py-1 font-mono-data text-[10px] font-bold uppercase shrink-0">
+                  Google
+                </span>
               </div>
-              <button
-                type="button"
-                (click)="showPasswordForm.set(!showPasswordForm())"
-                class="manga-btn bg-[#FFFDF5] text-[#21162B] px-3 py-1.5 font-mono-data text-[11px] font-bold uppercase"
-              >
-                {{ showPasswordForm() ? 'Cancel' : 'Change password' }}
-              </button>
-            </div>
+            } @else {
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-[#21162B] dark:text-[#FFF5DC]">Change Password</h3>
+                  <p class="text-2xs text-[#5C434B] dark:text-[#C9B7DE]">Update your account password</p>
+                </div>
+                <button
+                  type="button"
+                  (click)="showPasswordForm.set(!showPasswordForm())"
+                  class="manga-btn bg-[#FFFDF5] text-[#21162B] px-3 py-1.5 font-mono-data text-[11px] font-bold uppercase"
+                >
+                  {{ showPasswordForm() ? 'Cancel' : 'Change password' }}
+                </button>
+              </div>
+            }
 
-            @if (showPasswordForm()) {
+            @if (user()?.hasPassword !== false && showPasswordForm()) {
               <form [formGroup]="changePasswordForm" (ngSubmit)="onChangePassword()" class="space-y-4 pt-2">
                 @if (changePasswordError()) {
                   <div role="alert" class="border-2 border-[#21162B] bg-[#FF557C] p-3 text-xs font-bold text-[#21162B]">
@@ -500,7 +514,11 @@ import { ErrorStateComponent } from '../../shared/components/error-state/error-s
               <h2 id="delete-dialog-title" class="text-lg font-bold text-gray-900">Delete Account</h2>
               <p class="text-xs text-gray-600 leading-relaxed">
                 This action is <strong>permanent</strong>. Your profile, scans, and stored preferences will be completely deleted.
-                Please enter your password to confirm account deletion.
+                @if (user()?.hasPassword === false) {
+                  Please type <strong>DELETE</strong> to confirm account deletion.
+                } @else {
+                  Please enter your password to confirm account deletion.
+                }
               </p>
 
               @if (deleteError()) {
@@ -510,14 +528,25 @@ import { ErrorStateComponent } from '../../shared/components/error-state/error-s
               }
 
               <div>
-                <label for="delete-password" class="block text-xs font-medium text-gray-700">Confirm Current Password</label>
-                <input
-                  id="delete-password"
-                  type="password"
-                  [formControl]="deletePasswordControl"
-                  class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 shadow-xs focus:border-red-500 focus:outline-hidden focus:ring-1 focus:ring-red-500 text-sm"
-                  placeholder="Enter your current password"
-                />
+                @if (user()?.hasPassword === false) {
+                  <label for="delete-password" class="block text-xs font-medium text-gray-700">Type DELETE to confirm</label>
+                  <input
+                    id="delete-password"
+                    type="text"
+                    [formControl]="deletePasswordControl"
+                    class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 shadow-xs focus:border-red-500 focus:outline-hidden focus:ring-1 focus:ring-red-500 text-sm"
+                    placeholder="DELETE"
+                  />
+                } @else {
+                  <label for="delete-password" class="block text-xs font-medium text-gray-700">Confirm Current Password</label>
+                  <input
+                    id="delete-password"
+                    type="password"
+                    [formControl]="deletePasswordControl"
+                    class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 shadow-xs focus:border-red-500 focus:outline-hidden focus:ring-1 focus:ring-red-500 text-sm"
+                    placeholder="Enter your current password"
+                  />
+                }
               </div>
 
               <div class="mt-6 flex justify-end gap-3 pt-2">

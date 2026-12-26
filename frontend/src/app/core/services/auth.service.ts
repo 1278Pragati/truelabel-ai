@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Observable, catchError, map, of, tap } from 'rxjs';
 import { AppConfigService } from '../config/app-config.service';
 import {
+  AuthProvidersResponse,
   AuthResponse,
   LoginRequest,
   RegisterRequest,
@@ -24,6 +25,7 @@ export class AuthService {
   private readonly currentUserSignal = signal<UserResponse | null>(null);
   // Access token kept strictly in memory for security against persistence theft
   private readonly accessTokenSignal = signal<string | null>(null);
+  private cachedProviders: AuthProvidersResponse | null = null;
 
   readonly currentUser = this.currentUserSignal.asReadonly();
   readonly isAuthenticated = computed(() => this.currentUserSignal() !== null);
@@ -51,6 +53,42 @@ export class AuthService {
     return this.http
       .post<AuthResponse>(`${this.authBaseUrl}/login`, payload, { withCredentials: true })
       .pipe(tap((response) => this.handleAuthSuccess(response)));
+  }
+
+  loginWithGoogle(idToken: string): Observable<AuthResponse> {
+    return this.http
+      .post<AuthResponse>(
+        `${this.authBaseUrl}/google`,
+        { idToken },
+        { withCredentials: true },
+      )
+      .pipe(tap((response) => this.handleAuthSuccess(response)));
+  }
+
+  getAuthProviders(): Observable<AuthProvidersResponse> {
+    if (this.cachedProviders) {
+      return of(this.cachedProviders);
+    }
+
+    const fallbackClientId = this.configService.googleClientId?.trim() || '';
+    const fallback: AuthProvidersResponse = {
+      googleEnabled: fallbackClientId.length > 0,
+      googleClientId: fallbackClientId.length > 0 ? fallbackClientId : null,
+    };
+
+    return this.http.get<AuthProvidersResponse>(`${this.authBaseUrl}/providers`).pipe(
+      map((res) => {
+        const effectiveClientId = res.googleClientId?.trim() || fallbackClientId || null;
+        return {
+          googleEnabled: Boolean(res.googleEnabled && effectiveClientId),
+          googleClientId: res.googleEnabled ? effectiveClientId : null,
+        };
+      }),
+      tap((providers) => {
+        this.cachedProviders = providers;
+      }),
+      catchError(() => of(fallback)),
+    );
   }
 
   refreshSession(): Observable<AuthResponse> {

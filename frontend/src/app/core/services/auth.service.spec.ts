@@ -14,6 +14,7 @@ describe('AuthService', () => {
 
   const mockConfigService = {
     apiBaseUrl: 'http://localhost:8080',
+    googleClientId: '',
     loadConfig: vi.fn(),
     config: vi.fn(),
   };
@@ -160,5 +161,57 @@ describe('AuthService', () => {
     expect(service.getAccessToken()).toBeNull();
     expect(service.currentUser()).toBeNull();
     expect(router.navigate).toHaveBeenCalledWith(['/login']);
+  });
+
+  it('loginWithGoogle should post idToken with credentials and store session in memory', () => {
+    service.loginWithGoogle('google-id-token').subscribe((res) => {
+      expect(res).toEqual(dummyAuthResponse);
+    });
+
+    const req = httpMock.expectOne('http://localhost:8080/api/v1/auth/google');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.withCredentials).toBe(true);
+    expect(req.request.body).toEqual({ idToken: 'google-id-token' });
+    req.flush(dummyAuthResponse);
+
+    expect(service.getAccessToken()).toBe('sample-access-token');
+    expect(service.isAuthenticated()).toBe(true);
+  });
+
+  it('getAuthProviders should fetch and cache provider settings', () => {
+    let result: unknown;
+    service.getAuthProviders().subscribe((res) => (result = res));
+
+    const req = httpMock.expectOne('http://localhost:8080/api/v1/auth/providers');
+    expect(req.request.method).toBe('GET');
+    req.flush({ googleEnabled: true, googleClientId: 'cid-123.apps.googleusercontent.com' });
+
+    expect(result).toEqual({
+      googleEnabled: true,
+      googleClientId: 'cid-123.apps.googleusercontent.com',
+    });
+
+    // Second call uses cached value
+    service.getAuthProviders().subscribe((res) => (result = res));
+    httpMock.expectNone('http://localhost:8080/api/v1/auth/providers');
+    expect(result).toEqual({
+      googleEnabled: true,
+      googleClientId: 'cid-123.apps.googleusercontent.com',
+    });
+  });
+
+  it('getAuthProviders should fall back cleanly on error', () => {
+    mockConfigService.googleClientId = 'fallback-cid';
+    let result: unknown;
+    service.getAuthProviders().subscribe((res) => (result = res));
+
+    const req = httpMock.expectOne('http://localhost:8080/api/v1/auth/providers');
+    req.flush('error', { status: 500, statusText: 'Server Error' });
+
+    expect(result).toEqual({
+      googleEnabled: true,
+      googleClientId: 'fallback-cid',
+    });
+    mockConfigService.googleClientId = '';
   });
 });

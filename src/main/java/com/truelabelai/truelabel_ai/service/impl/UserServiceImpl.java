@@ -93,7 +93,11 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void deleteCurrentUser(String password) {
         User user = currentUserProvider.getCurrentUser();
-        if (password == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
+        if (user.getPasswordHash() == null) {
+            if (password == null || !"DELETE".equals(password.trim())) {
+                throw new UnauthorizedException("Please type DELETE to confirm account deletion");
+            }
+        } else if (password == null || !passwordEncoder.matches(password, user.getPasswordHash())) {
             throw new UnauthorizedException("Invalid password provided for account deletion");
         }
 
@@ -138,6 +142,10 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public void changeCurrentUserPassword(String currentPassword, String newPassword) {
         User user = currentUserProvider.getCurrentUser();
+        if (user.getPasswordHash() == null) {
+            throw new com.truelabelai.truelabel_ai.exception.ValidationFailedException(
+                    "This account uses Google Sign-In and does not have a password yet. Use 'Forgot password' to set one.");
+        }
         if (currentPassword == null || !passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
             throw new UnauthorizedException("Current password is incorrect");
         }
@@ -160,6 +168,8 @@ public class UserServiceImpl implements UserService {
                 .displayName(user.getDisplayName())
                 .role(user.getRole())
                 .emailVerified(Boolean.TRUE.equals(user.getEmailVerified()))
+                .authProvider(user.getAuthProvider() != null ? user.getAuthProvider() : "LOCAL")
+                .hasPassword(user.getPasswordHash() != null)
                 .createdAt(user.getCreatedAt())
                 .updatedAt(user.getUpdatedAt())
                 .build();

@@ -13,6 +13,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { ApiError } from '../../../core/models/api-error.model';
 import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
 import { MascotSnackComponent } from '../../../shared/components/zine/mascot-snack.component';
+import { GoogleSigninButtonComponent } from '../../../shared/components/google-signin-button/google-signin-button.component';
 
 interface RegisterForm {
   displayName: FormControl<string>;
@@ -39,7 +40,13 @@ export function passwordComplexityValidator(control: AbstractControl): Validatio
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, SpinnerComponent, MascotSnackComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    SpinnerComponent,
+    MascotSnackComponent,
+    GoogleSigninButtonComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen flex items-center justify-center px-4 py-10">
@@ -191,6 +198,12 @@ export function passwordComplexityValidator(control: AbstractControl): Validatio
             </p>
           </form>
 
+          <app-google-signin-button
+            buttonText="signup_with"
+            (authenticated)="onGoogleAuthenticated()"
+            (authError)="generalError.set($event)"
+          />
+
           <p class="text-center text-sm text-[#3F2B50] dark:text-[#E4D4F7] pt-3 border-t-2 border-dashed border-[#21162B]/20 dark:border-[#FFF5DC]/20">
             Already have an account?
             <a routerLink="/login" class="font-bold text-[#FF557C] dark:text-[#FFE58A] underline">
@@ -257,6 +270,12 @@ export class RegisterComponent {
     if (control.hasError('passwordPattern')) return control.getError('passwordPattern');
     if (control.hasError('serverError')) return control.getError('serverError');
     return 'Invalid password';
+  }
+
+  onGoogleAuthenticated(): void {
+    this.generalError.set(null);
+    this.toastService.success('Signed in with Google!');
+    this.router.navigate(['/scan']);
   }
 
   onSubmit(): void {

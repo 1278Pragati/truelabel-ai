@@ -1,11 +1,13 @@
 package com.truelabelai.truelabel_ai.controller;
 
 import com.truelabelai.truelabel_ai.dto.request.ForgotPasswordRequest;
+import com.truelabelai.truelabel_ai.dto.request.GoogleLoginRequest;
 import com.truelabelai.truelabel_ai.dto.request.LoginRequest;
 import com.truelabelai.truelabel_ai.dto.request.RefreshTokenRequest;
 import com.truelabelai.truelabel_ai.dto.request.RegisterRequest;
 import com.truelabelai.truelabel_ai.dto.request.ResetPasswordRequest;
 import com.truelabelai.truelabel_ai.dto.request.VerifyEmailRequest;
+import com.truelabelai.truelabel_ai.dto.response.AuthProvidersResponse;
 import com.truelabelai.truelabel_ai.dto.response.AuthResponse;
 import com.truelabelai.truelabel_ai.dto.response.ErrorResponse;
 import com.truelabelai.truelabel_ai.service.AuthService;
@@ -27,6 +29,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -109,6 +112,43 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         AuthResponse response = authService.login(request);
+        ResponseEntity.BodyBuilder builder = ResponseEntity.ok();
+        if (cookieRefresh && response.getRefreshToken() != null) {
+            builder.header(HttpHeaders.SET_COOKIE, createRefreshCookie(response.getRefreshToken()).toString());
+        }
+        return builder.body(response);
+    }
+
+    @Operation(
+            summary = "Get enabled authentication providers",
+            description = "Returns public configuration indicating whether Google OAuth Sign-In is enabled and its public Web Client ID."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Authentication providers returned",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = AuthProvidersResponse.class)))
+    })
+    @GetMapping("/providers")
+    public ResponseEntity<AuthProvidersResponse> getProviders() {
+        return ResponseEntity.ok(authService.getAuthProviders());
+    }
+
+    @Operation(
+            summary = "Authenticate or register with Google OAuth",
+            description = "Verifies a Google Identity Services ID token, links or creates the user account, and returns a 15-minute access token and 7-day refresh token."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Successfully authenticated with Google",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = AuthResponse.class))),
+            @ApiResponse(responseCode = "400", description = "Missing token or Google Sign-In not configured",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "401", description = "Invalid, expired, or unverified Google ID token",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class))),
+            @ApiResponse(responseCode = "409", description = "An unverified local account already exists with the same email",
+                    content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ErrorResponse.class)))
+    })
+    @PostMapping("/google")
+    public ResponseEntity<AuthResponse> googleLogin(@Valid @RequestBody GoogleLoginRequest request) {
+        AuthResponse response = authService.loginWithGoogle(request);
         ResponseEntity.BodyBuilder builder = ResponseEntity.ok();
         if (cookieRefresh && response.getRefreshToken() != null) {
             builder.header(HttpHeaders.SET_COOKIE, createRefreshCookie(response.getRefreshToken()).toString());
