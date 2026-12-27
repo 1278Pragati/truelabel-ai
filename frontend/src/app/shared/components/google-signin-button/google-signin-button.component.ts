@@ -21,35 +21,38 @@ import { SpinnerComponent } from '../spinner/spinner.component';
   imports: [SpinnerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (enabled()) {
-      <div class="space-y-4">
-        <div class="flex items-center gap-3" aria-hidden="true">
-          <div class="flex-1 h-0.5 bg-[#21162B]/20 dark:bg-[#FFF5DC]/20"></div>
-          <span class="font-mono-data text-[10px] font-bold uppercase tracking-[0.2em] text-[#6C567C] dark:text-[#C9B7DE]">
-            OR
-          </span>
-          <div class="flex-1 h-0.5 bg-[#21162B]/20 dark:bg-[#FFF5DC]/20"></div>
-        </div>
-
-        <div class="flex flex-col items-center gap-2">
-          @if (authenticating()) {
-            <div class="w-full manga-box-sm bg-[#FFF5DC] dark:bg-[#191024] py-2.5 px-4 flex items-center justify-center gap-2 text-xs font-mono-data font-bold uppercase text-[#21162B] dark:text-[#FFE58A]">
-              <app-spinner size="sm" label="Signing in with Google..." />
-              <span>Signing in with Google...</span>
-            </div>
-          }
-          <div
-            #buttonContainer
-            class="w-full flex justify-center min-h-[44px]"
-            [class.hidden]="authenticating()"
-            data-testid="google-signin-container"
-          ></div>
-          @if (loadFailed()) {
-            <p class="text-[11px] font-mono-data text-[#6C567C] dark:text-[#C9B7DE] text-center">
-              Google Sign-In could not be loaded right now. Use email &amp; password instead.
-            </p>
-          }
-        </div>
+    @if (checking()) {
+      <div class="w-full manga-box-sm bg-[#FFF5DC] dark:bg-[#191024] py-2.5 px-4 flex items-center justify-center gap-2 text-xs font-mono-data font-bold uppercase text-[#21162B] dark:text-[#FFE58A]">
+        <app-spinner size="sm" label="Loading Google Sign-In..." />
+        <span>Loading Google Sign-In...</span>
+      </div>
+    } @else if (enabled()) {
+      <div class="flex flex-col items-center gap-2">
+        @if (authenticating()) {
+          <div class="w-full manga-box-sm bg-[#FFF5DC] dark:bg-[#191024] py-2.5 px-4 flex items-center justify-center gap-2 text-xs font-mono-data font-bold uppercase text-[#21162B] dark:text-[#FFE58A]">
+            <app-spinner size="sm" label="Signing in with Google..." />
+            <span>Signing in with Google...</span>
+          </div>
+        }
+        <div
+          #buttonContainer
+          class="w-full flex justify-center min-h-[44px]"
+          [class.hidden]="authenticating()"
+          data-testid="google-signin-container"
+        ></div>
+        @if (loadFailed()) {
+          <p role="alert" class="text-[11px] font-mono-data text-[#FF557C] font-bold text-center">
+            Google Sign-In could not be loaded right now. Please refresh or try again later.
+          </p>
+        }
+      </div>
+    } @else {
+      <div
+        role="alert"
+        data-testid="google-signin-unavailable"
+        class="w-full manga-box-sm bg-[#FFE58A] text-[#21162B] p-3.5 text-xs font-bold text-center"
+      >
+        Google Sign-In is currently unavailable. Please contact the administrator.
       </div>
     }
   `,
@@ -63,6 +66,7 @@ export class GoogleSigninButtonComponent implements OnInit {
   readonly authenticated = output<void>();
   readonly authError = output<string>();
 
+  readonly checking = signal<boolean>(true);
   readonly enabled = signal<boolean>(false);
   readonly authenticating = signal<boolean>(false);
   readonly loadFailed = signal<boolean>(false);
@@ -78,12 +82,18 @@ export class GoogleSigninButtonComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.getAuthProviders().subscribe((providers) => {
-      if (providers.googleEnabled && providers.googleClientId) {
-        this.activeClientId = providers.googleClientId;
-        this.enabled.set(true);
-        this.tryRenderButton();
-      }
+    this.authService.getAuthProviders().subscribe({
+      next: (providers) => {
+        this.checking.set(false);
+        if (providers.googleEnabled && providers.googleClientId) {
+          this.activeClientId = providers.googleClientId;
+          this.enabled.set(true);
+          this.tryRenderButton();
+        }
+      },
+      error: () => {
+        this.checking.set(false);
+      },
     });
   }
 

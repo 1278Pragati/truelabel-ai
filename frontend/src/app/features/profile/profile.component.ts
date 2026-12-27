@@ -403,7 +403,7 @@ import { ErrorStateComponent } from '../../shared/components/error-state/error-s
                 <div>
                   <h3 class="text-sm font-bold text-[#21162B] dark:text-[#FFF5DC]">Google Sign-In Account</h3>
                   <p class="text-2xs text-[#5C434B] dark:text-[#C9B7DE]">
-                    You sign in with Google, so no local password is set. You can add one anytime via Forgot Password.
+                    You sign in with Google. No local password is used for this account.
                   </p>
                 </div>
                 <span class="manga-box-sm bg-[#54DCE0] text-[#21162B] px-2.5 py-1 font-mono-data text-[10px] font-bold uppercase shrink-0">

@@ -20,10 +20,10 @@ import { AuthService } from '../../core/services/auth.service';
             </p>
           </div>
           <a
-            [routerLink]="isAuthenticated() ? '/scan' : '/register'"
+            [routerLink]="isAuthenticated() ? '/scan' : '/login'"
             class="text-xs font-semibold text-primary-600 hover:text-primary-700 underline"
           >
-            {{ isAuthenticated() ? '← Back to App' : '← Back to Registration' }}
+            {{ isAuthenticated() ? '← Back to App' : '← Back to Sign In' }}
           </a>
         </div>
 
@@ -37,7 +37,7 @@ import { AuthService } from '../../core/services/auth.service';
         <section class="space-y-2 text-sm text-gray-700 leading-relaxed">
           <h2 class="text-base font-bold text-gray-900">2. Data We Store</h2>
           <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
-            <li><strong>Account Identity:</strong> Email address, optional display name, account role, verification status, and salted BCrypt password hash.</li>
+            <li><strong>Account Identity:</strong> Email address, Google account subject identifier, optional display name, account role, and verification status.</li>
             <li><strong>Health & Dietary Profile:</strong> Declared allergens, dietary preference, health conditions, and custom per-100g nutrient thresholds you explicitly save.</li>
             <li><strong>Scan History:</strong> Products you scan via barcode, label photo, or URL along with timestamps.</li>
           </ul>

@@ -13,28 +13,18 @@ export const routes: Routes = [
   },
   {
     path: 'register',
-    title: 'Create Account',
-    canActivate: [guestGuard],
-    loadComponent: () =>
-      import('./features/auth/register/register.component').then((m) => m.RegisterComponent),
+    pathMatch: 'full',
+    redirectTo: 'login',
   },
   {
     path: 'forgot-password',
-    title: 'Forgot Password',
-    canActivate: [guestGuard],
-    loadComponent: () =>
-      import('./features/auth/forgot-password/forgot-password.component').then(
-        (m) => m.ForgotPasswordComponent,
-      ),
+    pathMatch: 'full',
+    redirectTo: 'login',
   },
   {
     path: 'reset-password',
-    title: 'Reset Password',
-    canActivate: [guestGuard],
-    loadComponent: () =>
-      import('./features/auth/reset-password/reset-password.component').then(
-        (m) => m.ResetPasswordComponent,
-      ),
+    pathMatch: 'full',
+    redirectTo: 'login',
   },
   {
     path: 'verify-email',

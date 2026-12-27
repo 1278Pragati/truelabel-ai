@@ -46,15 +46,26 @@ describe('GoogleSigninButtonComponent', () => {
     fixture.detectChanges();
   }
 
-  it('should stay hidden when Google OAuth is disabled', () => {
+  it('should show unavailable notice when Google OAuth is disabled', () => {
     mockAuthService.getAuthProviders.mockReturnValue(
       of({ googleEnabled: false, googleClientId: null }),
     );
     createComponent();
 
+    expect(component.checking()).toBe(false);
     expect(component.enabled()).toBe(false);
     expect(fixture.nativeElement.querySelector('[data-testid="google-signin-container"]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-testid="google-signin-unavailable"]')).toBeTruthy();
     expect(mockGoogleIdentity.loadScript).not.toHaveBeenCalled();
+  });
+
+  it('should show unavailable notice when loading auth providers fails', () => {
+    mockAuthService.getAuthProviders.mockReturnValue(throwError(() => new Error('network error')));
+    createComponent();
+
+    expect(component.checking()).toBe(false);
+    expect(component.enabled()).toBe(false);
+    expect(fixture.nativeElement.querySelector('[data-testid="google-signin-unavailable"]')).toBeTruthy();
   });
 
   it('should load GIS script, render button, and emit authenticated on valid credential', async () => {
@@ -123,5 +134,6 @@ describe('GoogleSigninButtonComponent', () => {
     fixture.detectChanges();
 
     expect(component.loadFailed()).toBe(true);
+    expect(fixture.nativeElement.textContent).not.toContain('email & password');
   });
 });

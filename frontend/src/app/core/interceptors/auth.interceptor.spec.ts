@@ -72,6 +72,17 @@ describe('authInterceptor', () => {
     expect(loginReq.request.withCredentials).toBe(true);
     loginReq.flush({});
 
+    http.post('http://localhost:8080/api/v1/auth/google', {}).subscribe();
+    const googleReq = httpMock.expectOne('http://localhost:8080/api/v1/auth/google');
+    expect(googleReq.request.headers.has('Authorization')).toBe(false);
+    expect(googleReq.request.withCredentials).toBe(true);
+    googleReq.flush({});
+
+    http.get('http://localhost:8080/api/v1/auth/providers').subscribe();
+    const providersReq = httpMock.expectOne('http://localhost:8080/api/v1/auth/providers');
+    expect(providersReq.request.headers.has('Authorization')).toBe(false);
+    providersReq.flush({});
+
     http.post('http://localhost:8080/api/v1/auth/refresh', {}).subscribe();
     const refreshReq = httpMock.expectOne('http://localhost:8080/api/v1/auth/refresh');
     expect(refreshReq.request.headers.has('Authorization')).toBe(false);

@@ -44,6 +44,9 @@ public class SecurityConfig {
     @Value("${app.docs.public:false}")
     private boolean appDocsPublic;
 
+    @Value("${app.auth.local-enabled:false}")
+    private boolean localAuthEnabled;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtDecoder jwtDecoder) throws Exception {
         http
@@ -65,24 +68,40 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers(
-                            "/api/v1/auth/register",
-                            "/api/v1/auth/login",
                             "/api/v1/auth/google",
                             "/api/v1/auth/providers",
                             "/api/v1/auth/refresh",
-                            "/api/v1/auth/forgot-password",
-                            "/api/v1/auth/reset-password",
                             "/api/v1/auth/verify-email",
-                            "/auth/register",
-                            "/auth/login",
                             "/auth/google",
                             "/auth/providers",
                             "/auth/refresh",
-                            "/auth/forgot-password",
-                            "/auth/reset-password",
                             "/auth/verify-email",
                             "/actuator/health/**"
                     ).permitAll();
+
+                    if (localAuthEnabled) {
+                        auth.requestMatchers(
+                                "/api/v1/auth/register",
+                                "/api/v1/auth/login",
+                                "/api/v1/auth/forgot-password",
+                                "/api/v1/auth/reset-password",
+                                "/auth/register",
+                                "/auth/login",
+                                "/auth/forgot-password",
+                                "/auth/reset-password"
+                        ).permitAll();
+                    } else {
+                        auth.requestMatchers(
+                                "/api/v1/auth/register",
+                                "/api/v1/auth/login",
+                                "/api/v1/auth/forgot-password",
+                                "/api/v1/auth/reset-password",
+                                "/auth/register",
+                                "/auth/login",
+                                "/auth/forgot-password",
+                                "/auth/reset-password"
+                        ).denyAll();
+                    }
 
                     if (appDocsPublic) {
                         auth.requestMatchers(

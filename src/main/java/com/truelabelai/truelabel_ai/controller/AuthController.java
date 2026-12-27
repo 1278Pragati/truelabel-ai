@@ -55,6 +55,15 @@ public class AuthController {
     @Value("${app.auth.cookie-secure:true}")
     private boolean cookieSecure;
 
+    @Value("${app.auth.local-enabled:false}")
+    private boolean localAuthEnabled;
+
+    private void requireLocalAuthEnabled() {
+        if (!localAuthEnabled) {
+            throw new AccessDeniedException("Email and password authentication is disabled. Please sign in with Google.");
+        }
+    }
+
     private ResponseCookie createRefreshCookie(String token) {
         return ResponseCookie.from(REFRESH_COOKIE_NAME, token)
                 .httpOnly(true)
@@ -89,6 +98,7 @@ public class AuthController {
     })
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
+        requireLocalAuthEnabled();
         AuthResponse response = authService.register(request);
         ResponseEntity.BodyBuilder builder = ResponseEntity.status(HttpStatus.CREATED);
         if (cookieRefresh && response.getRefreshToken() != null) {
@@ -111,6 +121,7 @@ public class AuthController {
     })
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        requireLocalAuthEnabled();
         AuthResponse response = authService.login(request);
         ResponseEntity.BodyBuilder builder = ResponseEntity.ok();
         if (cookieRefresh && response.getRefreshToken() != null) {
@@ -263,6 +274,7 @@ public class AuthController {
     })
     @PostMapping("/forgot-password")
     public ResponseEntity<Map<String, String>> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        requireLocalAuthEnabled();
         authService.forgotPassword(request);
         return ResponseEntity.status(HttpStatus.ACCEPTED)
                 .body(Map.of("message", "If your email is registered, you will receive a password reset link shortly."));
@@ -279,6 +291,7 @@ public class AuthController {
     })
     @PostMapping("/reset-password")
     public ResponseEntity<Map<String, String>> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        requireLocalAuthEnabled();
         authService.resetPassword(request);
         return ResponseEntity.ok(Map.of("message", "Password has been successfully reset."));
     }

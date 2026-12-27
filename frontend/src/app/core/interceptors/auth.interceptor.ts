@@ -40,6 +40,8 @@ export const authInterceptor: HttpInterceptorFn = (
   const isAuthEndpoint =
     req.url.includes('/api/v1/auth/login') ||
     req.url.includes('/api/v1/auth/register') ||
+    req.url.includes('/api/v1/auth/google') ||
+    req.url.includes('/api/v1/auth/providers') ||
     req.url.includes('/api/v1/auth/refresh') ||
     req.url.includes('/api/v1/auth/forgot-password') ||
     req.url.includes('/api/v1/auth/reset-password') ||
