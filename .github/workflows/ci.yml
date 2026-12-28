@@ -80,7 +80,7 @@ jobs:
       # ── Surefire (unit tests) ──────────────────────────────────
       - name: Upload Surefire Reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: surefire-reports
           path: target/surefire-reports/
@@ -89,7 +89,7 @@ jobs:
       # ── Failsafe (integration tests) ─────────────────────────
       - name: Upload Failsafe Reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: failsafe-reports
           path: target/failsafe-reports/
@@ -98,7 +98,7 @@ jobs:
       # ── JaCoCo coverage report ────────────────────────────────
       - name: Upload JaCoCo HTML Report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jacoco-report
           path: target/site/jacoco/
